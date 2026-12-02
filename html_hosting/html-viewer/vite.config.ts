@@ -86,14 +86,22 @@ export default defineConfig({
               const normalizedRootDir = path.normalize(rootDir);
               const normalizedFullPath = path.normalize(fullPath);
               
-              // Security check - ensure the file is within rootDir and is an HTML file
-              if (!normalizedFullPath.startsWith(normalizedRootDir) || !normalizedFullPath.endsWith('.html')) {
+              // 配信してよい拡張子と Content-Type（pdf は iframe 表示、pptx はダウンロード用）
+              const contentTypes: Record<string, string> = {
+                '.html': 'text/html; charset=utf-8',
+                '.pdf': 'application/pdf',
+                '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+              };
+              const contentType = contentTypes[path.extname(normalizedFullPath).toLowerCase()];
+
+              // Security check - ensure the file is within rootDir and is an allowed type
+              if (!normalizedFullPath.startsWith(normalizedRootDir) || !contentType) {
                  res.statusCode = 403;
                  res.end('Forbidden');
                  return;
               }
               if (fs.existsSync(fullPath)) {
-                res.setHeader('Content-Type', 'text/html; charset=utf-8');
+                res.setHeader('Content-Type', contentType);
                 fs.createReadStream(fullPath).pipe(res);
               } else {
                 res.statusCode = 404;

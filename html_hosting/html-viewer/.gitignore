@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# pptxから生成するスライド画像（ビルド時に作る）
+public/slides/

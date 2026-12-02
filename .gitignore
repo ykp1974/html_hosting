@@ -6,3 +6,6 @@ tmp.mmd
 ts_errors.txt
 html-viewer/node_modules/
 .env
+
+# Officeの一時ファイル
+~$*

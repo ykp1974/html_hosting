@@ -7,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '../../'); // html_hosting folder
 const docsDir = path.join(rootDir, 'Docs');
 const outputFile = path.join(__dirname, '../public/files.json');
+// 一覧に載せる拡張子（pptxは generate-slides.mjs で画像化して表示する）
+const TARGET_EXTS = ['.html', '.pptx', '.pdf'];
 
 async function scanDocs(dir) {
   const results = [];
@@ -17,7 +19,11 @@ async function scanDocs(dir) {
     if (entry.isDirectory()) {
       const subFiles = await scanDocs(fullPath);
       results.push(...subFiles);
-    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+    } else if (
+      entry.isFile() &&
+      TARGET_EXTS.some(ext => entry.name.toLowerCase().endsWith(ext)) &&
+      !entry.name.startsWith('~$') // Officeの一時ファイルは除外
+    ) {
       // Store path relative to rootDir
       results.push(path.relative(rootDir, fullPath).replace(/\\/g, '/'));
     }

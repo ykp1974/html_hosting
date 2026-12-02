@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Circle } from 'lucide-react';
+import SlideViewer from './SlideViewer';
+import { getFileKind, stripExt } from '../fileKind';
 
 const GAS_URL = import.meta.env.VITE_GAS_API_URL;
 
@@ -82,7 +84,8 @@ export default function HtmlViewer() {
   const isDev = import.meta.env.DEV;
   const fileUrl = isDev
     ? `/api/serve-html?file=${encodeURIComponent(file)}`
-    : `/${file}`;
+    : `/${file.split('/').map(encodeURIComponent).join('/')}`;
+  const kind = getFileKind(file);
 
   return (
     <div className="flex flex-col h-screen bg-slate-100">
@@ -95,7 +98,7 @@ export default function HtmlViewer() {
           Back to List
         </button>
         <h1 className="text-lg font-semibold text-slate-800 truncate px-4 max-w-xl text-center">
-          {file.split('/').pop()}
+          {stripExt(file.split('/').pop() || file)}
         </h1>
         <button
           onClick={toggleCheck}
@@ -111,11 +114,17 @@ export default function HtmlViewer() {
 
       <main className="flex-1 p-6 overflow-hidden">
         <div className="w-full h-full bg-white rounded-2xl shadow-xl border overflow-hidden p-0 relative">
-          <iframe
-            src={fileUrl}
-            className="w-full h-full border-none absolute inset-0 rounded-2xl bg-white"
-            title="HTML Document Viewer"
-          />
+          {kind === 'slides' ? (
+            // pptx はビルド時に画像化したスライドで表示する
+            <SlideViewer key={file} file={file} downloadUrl={fileUrl} />
+          ) : (
+            // html と pdf はブラウザでそのまま表示できる
+            <iframe
+              src={fileUrl}
+              className="w-full h-full border-none absolute inset-0 rounded-2xl bg-white"
+              title="Document Viewer"
+            />
+          )}
         </div>
       </main>
     </div>

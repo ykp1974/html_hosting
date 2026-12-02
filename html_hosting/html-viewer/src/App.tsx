@@ -1,7 +1,15 @@
 import { useEffect, useState, useMemo } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
-import { CheckCircle2, Circle, FileText, FolderOpen, LayoutTemplate, Search, Zap } from 'lucide-react';
+import { CheckCircle2, Circle, FileText, FileType2, FolderOpen, LayoutTemplate, Presentation, Search, Zap } from 'lucide-react';
 import HtmlViewer from './components/HtmlViewer';
+import { getFileKind, stripExt, type FileKind } from './fileKind';
+
+// 一覧で使うファイル種類ごとのアイコン
+const KIND_ICON: Record<FileKind, typeof FileText> = {
+  html: FileText,
+  slides: Presentation,
+  pdf: FileType2,
+};
 
 type StatusMap = Record<string, boolean>;
 
@@ -280,7 +288,7 @@ function FileList() {
 
       {Object.keys(filesByDir).length === 0 ? (
         <div className="text-center py-20 bg-white rounded-2xl border border-slate-200 border-dashed">
-          <p className="text-slate-500 text-lg">No visible HTML files found. Try a different search.</p>
+          <p className="text-slate-500 text-lg">No visible files found. Try a different search.</p>
         </div>
       ) : (
         <div className="space-y-8">
@@ -309,6 +317,8 @@ function FileList() {
                   {dirFiles.map(file => {
                     const isChecked = !!status[file];
                     const fileName = file.split('/').pop() || file;
+                    const kind = getFileKind(file);
+                    const KindIcon = KIND_ICON[kind];
                     return (
                       <div
                         key={file}
@@ -324,11 +334,16 @@ function FileList() {
                           className="flex items-center gap-3 flex-1 min-w-0"
                         >
                           <div className={`p-2 rounded-lg ${isChecked ? 'bg-green-100' : 'bg-indigo-50'}`}>
-                            <FileText className={`w-5 h-5 flex-shrink-0 ${isChecked ? 'text-green-600' : 'text-indigo-600'}`} />
+                            <KindIcon className={`w-5 h-5 flex-shrink-0 ${isChecked ? 'text-green-600' : 'text-indigo-600'}`} />
                           </div>
                           <span className={`truncate font-medium text-sm md:text-base ${isChecked ? 'text-slate-400 line-through' : 'text-slate-700'}`}>
-                            {fileName.replace(/\.html$/, '')}
+                            {stripExt(fileName)}
                           </span>
+                          {kind !== 'html' && (
+                            <span className="flex-shrink-0 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">
+                              {kind === 'slides' ? 'Slides' : 'PDF'}
+                            </span>
+                          )}
                         </Link>
                         <button
                           onClick={() => toggleCheck(file, isChecked)}
