@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>スケーリング則・中心極限定理・マルコフ過程｜G検定対策</title>
+<style>
+:root{
+ --bg:#080d18;--panel:#111a2b;--panel2:#17243a;--line:#293a55;
+ --text:#eaf0fb;--muted:#9baac1;--cyan:#65e5dc;--blue:#82b1ff;
+ --violet:#c0a0ff;--amber:#ffca78;--green:#8fe0ae;--red:#ff8999;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#172e4c 0,transparent 36%),radial-gradient(ellipse at 95% 15%,#2a2148 0,transparent 31%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+.page{max-width:1120px;margin:auto;padding:34px 22px 60px}
+.hero{position:relative;overflow:hidden;border:1px solid #3b5275;background:linear-gradient(120deg,#142640,#1a3150 55%,#30254d);border-radius:23px;padding:35px 38px;box-shadow:0 20px 55px #0008}
+.hero:after{content:"N · D · C";position:absolute;right:25px;bottom:3px;font-size:clamp(35px,7vw,75px);font-weight:900;letter-spacing:.05em;color:#d5e7ff0c}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:850}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.27;margin:10px 0 12px;max-width:850px}
+.hero p{color:#c6d4e9;margin:0;max-width:850px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tags span{font-size:11px;color:#dce9fa;border:1px solid #8097b866;background:#ffffff08;border-radius:99px;padding:4px 10px}
+section{margin-top:30px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#173b55;border:1px solid #34768b;color:var(--cyan);font-size:13px;font-weight:900;flex:none}
+h2{font-size:21px;margin:0}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#141f33,#101827);border:1px solid var(--line);border-radius:15px;padding:18px 20px;box-shadow:0 7px 20px #0002}
+.card h3{font-size:16px;margin:0 0 7px;color:#f1f5ff}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.cyan{border-top:3px solid var(--cyan)}.blue{border-top:3px solid var(--blue)}.violet{border-top:3px solid var(--violet)}.amber{border-top:3px solid var(--amber)}
+table{width:100%;border-collapse:collapse;background:#111a2a;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #29384f;vertical-align:top}
+th{background:#1b2a42;color:#c1d1e8;font-weight:800}
+td{color:#ccd7e7}td:first-child{font-weight:750;color:#f0f5ff;width:25%}
+tr:last-child td{border-bottom:0}
+.key{color:var(--cyan);font-weight:850}.vkey{color:var(--violet);font-weight:850}.akey{color:var(--amber);font-weight:850}
+.callout{border:1px solid #276a70;background:linear-gradient(110deg,#10333b,#122536);border-left:4px solid var(--cyan);padding:14px 17px;border-radius:11px;margin-top:13px;font-size:14px;color:#d8e9f2}
+.callout.warn{border-color:#76532b;border-left-color:var(--amber);background:linear-gradient(110deg,#382a18,#211d1b)}
+.callout.purple{border-color:#59447f;border-left-color:var(--violet);background:linear-gradient(110deg,#2b2040,#1b1b2d)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}
+.metric{background:#101c2d;border:1px solid #30435f;border-radius:14px;padding:17px;text-align:center}
+.metric .symbol{font-size:30px;font-weight:900;color:var(--cyan);line-height:1.2}
+.metric h3{margin:7px 0 3px;font-size:15px}
+.metric p{margin:0;color:var(--muted);font-size:12px}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;background:#0b1422;border:1px solid #344864;border-radius:12px;padding:17px 12px;margin-top:13px;color:#d9e9ff;font-size:clamp(15px,2vw,20px);overflow-wrap:anywhere}
+.formula small{display:block;font-family:inherit;color:var(--muted);font-size:11px;margin-top:8px}
+.balance{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
+.balance span{padding:10px 17px;border:1px solid #3a5878;background:#182b45;border-radius:10px;font-weight:850;color:#e2eeff}
+.balance b{color:var(--cyan);font-size:20px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.law{background:#111b2b;border:1px solid var(--line);border-radius:15px;padding:19px}
+.law h3{margin:0 0 7px;font-size:17px}
+.law p{margin:0;color:var(--muted);font-size:14px}
+.law .big{font-size:14px;font-weight:850;margin-top:11px;color:var(--cyan)}
+.normal-graphic{background:#101a2a;border:1px solid #2b3c57;border-radius:15px;padding:18px;margin-top:13px}
+.normal-graphic h3{font-size:15px;margin:0 0 5px}
+.normal-graphic p{font-size:12px;color:var(--muted);margin:0 0 10px}
+svg{display:block;width:100%;height:auto;max-height:220px}
+.markov{background:#101a2a;border:1px solid #2b3c57;border-radius:15px;padding:19px;margin-top:13px}
+.markov .equation{font-family:ui-monospace,Consolas,monospace;text-align:center;color:#e1edff;font-size:clamp(14px,2.2vw,20px);padding:13px 5px;overflow-wrap:anywhere}
+.states{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:8px}
+.state{border:1px solid #3b6684;background:#172c42;border-radius:10px;padding:10px 15px;font-size:13px;font-weight:800}
+.state.current{border-color:#3e9a96;background:#123438;color:#a6f5e9}
+.arrow{color:var(--cyan);font-weight:900;font-size:20px}
+.footer{margin-top:30px;border:1px solid #344766;border-radius:17px;background:linear-gradient(130deg,#15243a,#1d1d38);padding:22px 24px}
+.footer h2{font-size:18px;margin-bottom:12px}
+.footer ul{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:7px 24px;font-size:14px;color:#d1ddec}
+.footer li::marker{color:var(--cyan)}
+.note{text-align:right;color:#71829d;font-size:11px;margin-top:18px}
+@media(max-width:720px){.page{padding:18px 13px 40px}.hero{padding:26px 22px}.grid,.split{grid-template-columns:1fr}.metrics{gap:7px}.metric{padding:13px 7px}.metric .symbol{font-size:25px}table{font-size:12px}th,td{padding:9px 10px}.footer ul{grid-template-columns:1fr}.head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+ <div class="eyebrow">G検定対策 / AI・機械学習の基礎理論</div>
+ <h1>スケーリング則・中心極限定理・<br>マルコフ過程</h1>
+ <p>LLMの性能向上を説明するスケーリング則、統計的推定を支える中心極限定理、強化学習の基礎となるマルコフ過程。3つの頻出テーマを対比しながら整理する。</p>
+ <div class="tags"><span>SCALING LAW</span><span>STATISTICS</span><span>MARKOV PROCESS</span><span>G検定 頻出</span></div>
+</header>
+
+<section>
+ <div class="head"><span class="num">01</span><div><h2>スケーリング則（Scaling Law）</h2><div class="sub">モデル・データ・計算量を増やすと、損失がべき乗則に従って改善するという経験則</div></div></div>
+ <div class="card cyan"><h3>定義</h3><p>モデルのパラメータ数、学習データ量、計算量を増やすと、モデルの損失（Loss）が<strong class="key">べき乗則</strong>に従って予測可能に改善するという経験則。大規模言語モデル（LLM）の設計・学習計画の重要な指針。</p></div>
+ <div class="metrics">
+  <div class="metric"><div class="symbol">N</div><h3>パラメータ数</h3><p>モデルの大きさ・表現能力</p></div>
+  <div class="metric"><div class="symbol">D</div><h3>データ量</h3><p>学習に使うトークン数</p></div>
+  <div class="metric"><div class="symbol">C</div><h3>計算量</h3><p>FLOPs（浮動小数点演算数）</p></div>
+ </div>
+ <div class="balance"><span>N：モデル</span><b>＋</b><span>D：データ</span><b>＋</b><span>C：計算</span></div>
+ <div class="callout">3つのスケールを<strong class="key">バランスよく増やす</strong>ことが、計算資源を効率的に使って性能を高めるうえで重要。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">02</span><div><h2>Kaplan則とChinchilla則</h2><div class="sub">モデルを大きくするだけでなく、学習データとの配分が重要</div></div></div>
+ <div class="split">
+  <div class="law" style="border-top:3px solid var(--blue)">
+   <div class="vkey">OpenAI / 2020</div><h3>Kaplan則</h3>
+   <p>モデルサイズを大きくすることを優先する方向性を示した初期のスケーリング則。</p>
+   <div class="big">モデル規模を重視</div>
+  </div>
+  <div class="law" style="border-top:3px solid var(--cyan)">
+   <div class="key">DeepMind / 2022</div><h3>Chinchilla則</h3>
+   <p>計算量が一定の条件では、パラメータ数と学習データ量を適切にバランスさせることが重要。</p>
+   <div class="big">パラメータ数とデータ量の均衡</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <h3>Chinchillaの代表的な比較</h3>
+  <p>約70B（700億）パラメータのChinchillaは、約175B（1,750億）パラメータのGPT-3と同等の計算予算で学習され、複数の評価でGPT-3を上回った。重要なのは「小さいモデルが常に勝つ」ことではなく、計算予算に対してモデルサイズと学習トークン数の配分が重要だという点。</p>
+ </div>
+ <div class="callout purple"><strong class="vkey">意義：</strong> 学習前に性能のスケーリングを見積もり、モデル規模・データ量・計算資源の配分を設計する根拠となる。GPTやLLaMAなどの大規模モデル設計を理解するうえで重要。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">03</span><div><h2>「正規化則」は実在しない</h2><div class="sub">正規化・正則化・Batch Normalizationを混同しない</div></div></div>
+ <table>
+  <thead><tr><th>用語</th><th>意味</th><th>代表例・目的</th></tr></thead>
+  <tbody>
+   <tr><td>正規化<br><small>Normalization</small></td><td>データを一定の範囲や分布に変換する</td><td>特徴量のスケール調整</td></tr>
+   <tr><td>正則化<br><small>Regularization</small></td><td>モデルの複雑さなどに制約を加え、過学習を防ぐ</td><td>L1・L2正則化、ドロップアウト</td></tr>
+   <tr><td>Batch Normalization</td><td>ミニバッチ単位で中間層の値を正規化する</td><td>学習を安定・効率化する手法</td></tr>
+  </tbody>
+ </table>
+ <div class="callout warn"><strong class="akey">ひっかけ注意：</strong> 「正規化則」は、この文脈で確立した機械学習の法則名ではない。スケーリング則と混同させる誤答選択肢として整理する。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">04</span><div><h2>中心極限定理（Central Limit Theorem）</h2><div class="sub">母集団の分布がどのような形でも、標本平均の分布は正規分布に近づく</div></div></div>
+ <div class="card blue"><h3>定義</h3><p>独立な標本を十分な数だけ取り、その<strong class="key">標本平均の分布</strong>を考えると、元の母集団の分布が正規分布でなくても、一定の条件のもとで正規分布に近づく。</p></div>
+ <div class="formula">標本平均の分布 ≈ 正規分布<small>母平均 μ、標準誤差 σ / √n（母分散が有限などの条件下）</small></div>
+ <div class="callout">実務や入門では<strong class="key">n ≥ 30程度</strong>を近似の目安として紹介することがある。ただし、必要な標本サイズは母集団の歪みや裾の重さなどに依存し、30は絶対的な基準ではない。</div>
+ <h3 style="font-size:16px;margin:18px 0 9px">大数の法則との違い（セットで暗記）</h3>
+ <div class="split">
+  <div class="law" style="border-top:3px solid var(--blue)">
+   <h3>大数の法則</h3><p>サンプル数を増やすと、標本平均が母平均に近づく。</p><div class="big">平均の「値」が近づく</div>
+  </div>
+  <div class="law" style="border-top:3px solid var(--violet)">
+   <h3>中心極限定理</h3><p>サンプル数を増やすと、標本平均の「分布」が正規分布に近づく。</p><div class="big" style="color:var(--violet)">平均の「分布」が近づく</div>
+  </div>
+ </div>
+ <div class="normal-graphic">
+  <h3>正規分布（ガウス分布）と68–95–99.7則</h3>
+  <p>平均 μ を中心に、標準偏差 σ の何倍の範囲にデータが含まれるかを示す。</p>
+  <svg viewBox="0 0 700 220" role="img" aria-label="正規分布と68、95、99.7パーセントの範囲">
+   <defs><linearGradient id="curve" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#65e5dc" stop-opacity=".5"/><stop offset="1" stop-color="#65e5dc" stop-opacity=".02"/></linearGradient></defs>
+   <path d="M40 174 C115 174 151 166 193 128 C235 90 258 26 350 18 C442 26 465 90 507 128 C549 166 585 174 660 174 L660 174 L40 174Z" fill="url(#curve)" stroke="none"/>
+   <path d="M40 174 C115 174 151 166 193 128 C235 90 258 26 350 18 C442 26 465 90 507 128 C549 166 585 174 660 174" fill="none" stroke="#65e5dc" stroke-width="3"/>
+   <path d="M40 174H660" stroke="#71839e" stroke-width="1.2"/>
+   <path d="M193 128V174 M258 48V174 M350 18V174 M442 48V174 M507 128V174" stroke="#8298b5" stroke-dasharray="4 4" stroke-width="1"/>
+   <g fill="#cbd8e9" font-size="12" text-anchor="middle"><text x="193" y="192">−2σ</text><text x="258" y="192">−1σ</text><text x="350" y="192">μ</text><text x="442" y="192">+1σ</text><text x="507" y="192">+2σ</text></g>
+   <g fill="#65e5dc" font-size="11" font-weight="700"><text x="350" y="82" text-anchor="middle">68%（±1σ）</text><text x="350" y="104" text-anchor="middle">95%（±2σ）</text><text x="350" y="126" text-anchor="middle">99.7%（±3σ）</text></g>
+  </svg>
+  <p style="margin:0">±1σ：約68% ／ ±2σ：約95% ／ ±3σ：約99.7%</p>
+ </div>
+</section>
+
+<section>
+ <div class="head"><span class="num">05</span><div><h2>マルコフ過程（Markov Process）</h2><div class="sub">未来は現在の状態だけで決まり、過去の履歴に依存しない</div></div></div>
+ <div class="card violet"><h3>定義：マルコフ性（無記憶性）</h3><p>次の状態の確率は現在の状態だけで決まり、それ以前の状態履歴には依存しないという性質を持つ確率過程。</p></div>
+ <div class="markov">
+  <div class="equation">P(Xₜ₊₁ | X₀, X₁, …, Xₜ) = P(Xₜ₊₁ | Xₜ)</div>
+  <div class="states"><span class="state">過去の状態 X₀, X₁, …</span><span class="arrow">→</span><span class="state current">現在 Xₜ</span><span class="arrow">→</span><span class="state">次の状態 Xₜ₊₁</span></div>
+  <p style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0">次の状態を決める条件として必要なのは、現在の状態 Xₜ</p>
+ </div>
+</section>
+
+<section>
+ <div class="head"><span class="num">06</span><div><h2>機械学習・AIにおけるマルコフ過程</h2><div class="sub">MDP・HMM・MCMCの3つを関連づけて覚える</div></div></div>
+ <div class="grid">
+  <div class="card cyan"><h3>MDP（マルコフ決定過程）</h3><p>強化学習の数学的フレームワーク。状態・行動・報酬・状態遷移などで環境を表現する。</p></div>
+  <div class="card blue"><h3>HMM（隠れマルコフモデル）</h3><p>状態が直接観測できず、観測値を通して状態を推定するモデル。音声認識・形態素解析などで利用。</p></div>
+  <div class="card violet"><h3>MCMC</h3><p>マルコフ連鎖を利用してサンプルを生成する方法。ベイズ推定などで複雑な確率分布からサンプリングする。</p></div>
+  <div class="card amber"><h3>共通するキーワード</h3><p>状態間の遷移、確率、現在の状態に基づく次状態の決定。マルコフ性が基礎にある。</p></div>
+ </div>
+ <h3 style="font-size:16px;margin:18px 0 9px">MDPの5要素（強化学習の基礎）</h3>
+ <table>
+  <thead><tr><th>記号</th><th>要素</th><th>意味</th></tr></thead>
+  <tbody>
+   <tr><td><strong class="key">S</strong></td><td>状態（State）</td><td>エージェントや環境の現在の状況</td></tr>
+   <tr><td><strong class="key">A</strong></td><td>行動（Action）</td><td>エージェントが選択できる行動</td></tr>
+   <tr><td><strong class="key">R</strong></td><td>報酬（Reward）</td><td>行動の結果として得られる評価</td></tr>
+   <tr><td><strong class="key">P</strong></td><td>遷移確率（Transition）</td><td>行動後に各状態へ移る確率</td></tr>
+   <tr><td><strong class="key">γ</strong></td><td>割引率（Discount）</td><td>将来の報酬をどの程度重視するかを表す値</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section>
+ <div class="head"><span class="num">07</span><div><h2>Q11の選択肢を整理</h2><div class="sub">「正規化則」という架空の用語を見抜く</div></div></div>
+ <table>
+  <thead><tr><th>選択肢</th><th>実在性</th><th>内容・判断</th></tr></thead>
+  <tbody>
+   <tr><td><strong class="key">A. スケーリング則</strong> ✓</td><td><span class="key">実在する</span></td><td>モデルサイズ・データ量・計算量と性能の関係を表す。正解。</td></tr>
+   <tr><td><strong style="color:var(--red)">B. 正規化則</strong> ✕</td><td style="color:var(--red)">この用語は該当しない</td><td>正規化・正則化との混同を誘う選択肢。</td></tr>
+   <tr><td>C. 中心極限定理</td><td><span class="key">実在する</span></td><td>標本平均の分布が正規分布に近づく統計学の定理。LLMのスケーリング則とは別概念。</td></tr>
+   <tr><td>D. マルコフ過程</td><td><span class="key">実在する</span></td><td>現在の状態が次の状態を決める確率過程。強化学習などの基礎。</td></tr>
+  </tbody>
+ </table>
+ <div class="callout warn"><strong class="akey">設問の見抜き方：</strong> 「モデル規模・データ量・計算量を増やすと性能が向上する」という説明なら、答えは<strong>スケーリング則</strong>。統計学の中心極限定理やマルコフ過程とは区別する。</div>
+</section>
+
+<div class="footer">
+ <h2>試験直前チェック｜ここを即答</h2>
+ <ul>
+  <li>Scaling Law：N・D・Cと損失のべき乗則</li>
+  <li>Chinchilla則：モデルサイズとデータ量の適切な均衡</li>
+  <li>Kaplan則：モデル規模を重視した初期のスケーリング則</li>
+  <li>「正規化則」：この文脈での確立した法則名ではない</li>
+  <li>中心極限定理：標本平均の分布 → 正規分布</li>
+  <li>大数の法則：標本平均 → 母平均</li>
+  <li>68–95–99.7則：±1σ・±2σ・±3σの包含率</li>
+  <li>マルコフ過程：現在の状態だけで次状態が決まる</li>
+  <li>MDP：強化学習の枠組み／S・A・R・P・γ</li>
+  <li>HMM：状態が隠れている／MCMC：マルコフ連鎖でサンプリング</li>
+ </ul>
+</div>
+<p class="note">G検定学習用まとめ｜提示されたMarkdownを比較表・数式・図解で整理したダークテーマHTML</p>
+</main>
+</body>
+</html>

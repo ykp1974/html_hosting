@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相関係数・偏相関係数・共分散・分散 | サマリ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-card: #1a1d27;
+      --bg-card-hover: #222633;
+      --border: #2d3348;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+      --orange: #fb923c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    section { margin-bottom: 2.5rem; }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      margin: 1.3rem 0 0.6rem;
+    }
+
+    p, li { color: var(--text); margin-bottom: 0.5rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover { background: var(--bg-card-hover); }
+    .card.highlight { border-left: 4px solid var(--accent); }
+    .card.green { border-left: 4px solid var(--green); }
+    .card.yellow { border-left: 4px solid var(--yellow); }
+    .card.red { border-left: 4px solid var(--red); }
+    .card.purple { border-left: 4px solid var(--purple); }
+    .card.orange { border-left: 4px solid var(--orange); }
+
+    .formula {
+      background: #161b27;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 0.9rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: #252a3a;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(96, 165, 250, 0.05); }
+
+    ul { padding-left: 1.35rem; margin: 0.5rem 0 0.8rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+
+    .tag-blue { background: rgba(96, 165, 250, 0.2); color: var(--accent); }
+    .tag-green { background: rgba(52, 211, 153, 0.2); color: var(--green); }
+    .tag-yellow { background: rgba(251, 191, 36, 0.2); color: var(--yellow); }
+    .tag-red { background: rgba(248, 113, 113, 0.2); color: var(--red); }
+    .tag-purple { background: rgba(167, 139, 250, 0.2); color: var(--purple); }
+    .tag-orange { background: rgba(251, 146, 60, 0.2); color: var(--orange); }
+    .tag-cyan { background: rgba(34, 211, 238, 0.2); color: var(--cyan); }
+
+    .note {
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: #93c5fd;
+    }
+
+    .warning {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: #fca5a5;
+    }
+
+    .example {
+      background: #161b27;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .example strong { color: var(--cyan); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .summary-item h4 {
+      font-size: 0.93rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-item p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.4rem; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 0.55rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>相関係数・偏相関係数・共分散・分散</h1>
+      <p>G検定対策向け 要点サマリ</p>
+    </header>
+
+    <!-- 1. 分散 -->
+    <section>
+      <h2>1. 分散（Variance）</h2>
+      <div class="card highlight">
+        <p><strong>定義</strong>：データが平均からどれだけばらついているかを表す指標。</p>
+      </div>
+
+      <div class="formula">
+        $$\sigma^2 = \frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})^2$$
+      </div>
+
+      <ul>
+        <li><strong>偏差</strong>：各データと平均の差 $(x_i - \bar{x})$</li>
+        <li>偏差をそのまま足すとゼロになるため、<strong>2乗してから平均</strong>をとる</li>
+        <li>単位が元データの<strong>2乗</strong>になる点に注意（身長cm → cm²）</li>
+      </ul>
+
+      <div class="card green">
+        <p><strong>標準偏差</strong>：分散の正の平方根 $\sigma = \sqrt{\sigma^2}$</p>
+        <p style="color: var(--text-muted); margin-top: 0.4rem;">単位が元データと同じになり解釈しやすい</p>
+      </div>
+    </section>
+
+    <!-- 2. 共分散 -->
+    <section>
+      <h2>2. 共分散（Covariance）</h2>
+      <div class="card">
+        <p><strong>定義</strong>：2つの変数 X, Y の<strong>同時変動の大きさとその方向</strong>を表す指標。</p>
+      </div>
+
+      <div class="formula">
+        $$\text{Cov}(X, Y) = \frac{1}{n}\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})$$
+      </div>
+
+      <ul>
+        <li>X が大きいとき Y も大きい → 共分散は<strong>正</strong></li>
+        <li>X が大きいとき Y が小さい → 共分散は<strong>負</strong></li>
+        <li>無関係 → 共分散は<strong>ゼロに近い</strong></li>
+      </ul>
+
+      <div class="warning">
+        <strong>欠点</strong>：単位が X×Y になり、スケールによって値が変わるため<strong>大きさで比較できない</strong><br>
+        例：身長(cm) × 体重(kg) → 値が大きくなる
+      </div>
+    </section>
+
+    <!-- 3. 相関係数 -->
+    <section>
+      <h2>3. 相関係数（Pearson Correlation Coefficient）<span class="tag tag-red">頻出</span></h2>
+      <div class="card highlight">
+        <p><strong>定義</strong>：共分散を両変数の標準偏差で割って<strong>正規化した</strong>指標。</p>
+      </div>
+
+      <div class="formula">
+        $$r = \frac{\text{Cov}(X, Y)}{\sigma_X \cdot \sigma_Y}$$
+      </div>
+
+      <p>範囲：$-1 \leq r \leq 1$（スケールに依存しない）</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>値</th>
+            <th>意味</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>$r = 1$</td>
+            <td>完全な正の相関（一直線に右上がり）</td>
+          </tr>
+          <tr>
+            <td>$0.7 \leq r < 1$</td>
+            <td>強い正の相関</td>
+          </tr>
+          <tr>
+            <td>$0 < r < 0.7$</td>
+            <td>弱い正の相関</td>
+          </tr>
+          <tr>
+            <td>$r = 0$</td>
+            <td>相関なし</td>
+          </tr>
+          <tr>
+            <td>$-0.7 < r < 0$</td>
+            <td>弱い負の相関</td>
+          </tr>
+          <tr>
+            <td>$r = -1$</td>
+            <td>完全な負の相関（一直線に右下がり）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>重要な注意点（頻出）</h3>
+
+      <div class="card red">
+        <p><strong>① 相関 ≠ 因果</strong></p>
+        <div class="example">
+          アイスの売上と水難事故に相関がある → 原因は「気温（第三の変数）」<br>
+          これを<strong>疑似相関（見かけの相関）</strong>と呼びます
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <p><strong>② 外れ値の影響を受けやすい</strong></p>
+        <p style="color: var(--text-muted);">1点の外れ値で相関係数が大きく変わることがあります</p>
+      </div>
+
+      <div class="card orange">
+        <p><strong>③ 線形の関係のみを測定</strong></p>
+        <p style="color: var(--text-muted);">非線形の関係（U字型など）は $r=0$ でも実は強い関係がある場合がある</p>
+      </div>
+    </section>
+
+    <!-- 4. 偏相関係数 -->
+    <section>
+      <h2>4. 偏相関係数（Partial Correlation Coefficient）<span class="tag tag-red">頻出</span></h2>
+      <div class="card purple">
+        <p><strong>定義</strong>：他の変数の影響を統計的に取り除いたうえで、2変数間の<strong>純粋な相関</strong>を測る指標。</p>
+      </div>
+
+      <h3>具体例</h3>
+      <div class="example">
+        「勉強時間」「睡眠時間」「テストの点数」の3変数を考える<br><br>
+        ・勉強時間と点数の<strong>単純な相関係数</strong> → 高い<br>
+        ・でも勉強時間が長い人は睡眠時間が短い傾向もある<br>
+        ・睡眠時間の影響を除いた「勉強時間と点数の<strong>偏相関係数</strong>」→ より正確な関係がわかる
+      </div>
+
+      <div class="card green">
+        <p><strong>目的</strong></p>
+        <ul>
+          <li>多変数データで、特定の2変数の<strong>純粋な関係</strong>を評価したいときに使用</li>
+          <li>疑似相関の判別にも使える（偏相関係数がゼロに近ければ本来の相関は薄い）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. スピアマン -->
+    <section>
+      <h2>5. スピアマンの順位相関係数（参考）</h2>
+      <div class="card">
+        <ul>
+          <li>データを<strong>順位に変換</strong>してから相関係数を計算</li>
+          <li>外れ値の影響を受けにくい（ロバスト）</li>
+          <li>非線形でも<strong>単調増加・単調減少</strong>なら検出できる</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- まとめ整理 -->
+    <section>
+      <h2>まとめ整理（頻出の比較）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>指標</th>
+            <th>測るもの</th>
+            <th>範囲</th>
+            <th>特徴</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>分散</td>
+            <td>1変数のばらつき</td>
+            <td>$0 \leq \sigma^2$</td>
+            <td>単位が2乗になる</td>
+          </tr>
+          <tr>
+            <td>標準偏差</td>
+            <td>1変数のばらつき</td>
+            <td>$0 \leq \sigma$</td>
+            <td>分散の正の平方根。単位が元データと同じ</td>
+          </tr>
+          <tr>
+            <td>共分散</td>
+            <td>2変数の同時変動</td>
+            <td>制限なし</td>
+            <td>スケール依存。方向（正負）はわかる</td>
+          </tr>
+          <tr>
+            <td>相関係数</td>
+            <td>2変数の線形関係</td>
+            <td>$-1 \sim 1$</td>
+            <td>共分散を正規化。スケール非依存</td>
+          </tr>
+          <tr>
+            <td>偏相関係数</td>
+            <td>2変数の純粋な関係</td>
+            <td>$-1 \sim 1$</td>
+            <td>他変数の影響を除去</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- G検定ポイント -->
+    <section>
+      <h2>G検定でよく問われるポイント</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <h4>相関係数の公式</h4>
+          <p>共分散 ÷ (Xの標準偏差 × Yの標準偏差)</p>
+        </div>
+        <div class="summary-item">
+          <h4>相関 ≠ 因果</h4>
+          <p>疑似相関・第三の変数（交絡変数）に注意</p>
+        </div>
+        <div class="summary-item">
+          <h4>偏相関係数の用途</h4>
+          <p>他変数の影響を取り除いた純粋な関係を測る</p>
+        </div>
+        <div class="summary-item">
+          <h4>分散と標準偏差</h4>
+          <p>標準偏差 = √分散</p>
+        </div>
+        <div class="summary-item">
+          <h4>$r=0$ の注意</h4>
+          <p>相関係数0でも非線形の関係が存在しうる</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      G検定対策メモ | ダークテーマサマリ
+    </footer>
+  </div>
+</body>
+</html>

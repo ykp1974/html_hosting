@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>誤差逆伝播・勾配消失と周辺知識（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+.header p{
+    color:#94a3b8;
+}
+.section-title{
+    margin:28px 0 12px;
+    color:#38bdf8;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+.card h3{
+    margin-top:0;
+}
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+.compare th{
+    background:#1e293b;
+}
+.compare th,
+.compare td{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    line-height:1.8;
+}
+.arrow{
+    color:#38bdf8;
+    font-weight:bold;
+    font-size:1.4rem;
+}
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+.danger{
+    color:#ef4444;
+    font-weight:bold;
+}
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+ul{
+    margin:0;
+    padding-left:18px;
+}
+li{
+    margin:6px 0;
+}
+.formula{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:10px;
+    padding:12px;
+    text-align:center;
+    font-family:Consolas, monospace;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>🔄 誤差逆伝播・勾配消失と周辺知識</h1>
+    <p>G検定頻出ポイントまとめ（Backpropagation・Vanishing Gradient・BatchNorm・ResNet）</p>
+</div>
+
+<!-- 誤差逆伝播 -->
+<div class="section-title">📚 誤差逆伝播法（Backpropagation）</div>
+
+<div class="card">
+
+<div class="flow">
+
+入力
+
+<br><span class="arrow">↓</span><br>
+
+順伝播（Forward）
+
+<br><span class="arrow">↓</span><br>
+
+出力
+
+<br><span class="arrow">↓</span><br>
+
+損失関数
+
+<br><span class="arrow">↓</span><br>
+
+逆伝播（Backward）
+
+<br><span class="arrow">↓</span><br>
+
+勾配計算・重み更新
+
+</div>
+
+<p style="margin-top:15px;">
+<strong>連鎖律（Chain Rule）</strong>を利用して、
+出力層から入力層へ向けて勾配を計算する。
+</p>
+
+</div>
+
+<!-- 勾配消失 -->
+<div class="section-title">⚠️ 勾配消失問題（Vanishing Gradient）【超頻出】</div>
+
+<div class="grid">
+
+<div class="card">
+<span class="badge">原因</span>
+<h3>微分値の連続積</h3>
+<ul>
+<li>微分値が1未満だと層を経るたび小さくなる</li>
+<li>深層になるほど勾配が消失</li>
+<li>入力層側が学習できなくなる</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="badge">例</span>
+<h3>指数的減衰</h3>
+<div class="formula">
+0.5⁵ = 0.03125
+</div>
+<p>
+5層通過しただけで約3%まで減少。
+深層ではほぼ0になる。
+</p>
+</div>
+
+<div class="card">
+<span class="badge">結果</span>
+<h3>学習停止</h3>
+<ul>
+<li>初期層が更新されない</li>
+<li>精度向上しない</li>
+<li>深いネットワークで発生</li>
+</ul>
+</div>
+
+</div>
+
+<!-- sigmoid -->
+<div class="section-title">📉 Sigmoidが問題になる理由</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>特徴</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出力範囲</td>
+<td>0 ～ 1</td>
+</tr>
+<tr>
+<td>最大微分値</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>大入力時</td>
+<td>微分 ≒ 0（飽和）</td>
+</tr>
+<tr>
+<td>結果</td>
+<td class="danger">勾配消失を起こしやすい</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 活性化 -->
+<div class="section-title">⚡ 解決策① 活性化関数の改善</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>関数</th>
+<th>特徴</th>
+<th>勾配消失</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sigmoid</td>
+<td>0〜1</td>
+<td class="danger">起きやすい</td>
+<td>2値分類出力</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td>-1〜1</td>
+<td>起きやすい</td>
+<td>RNN</td>
+</tr>
+<tr>
+<td><b>ReLU</b></td>
+<td>max(0,x)</td>
+<td class="highlight">起きにくい</td>
+<td>隠れ層標準</td>
+</tr>
+<tr>
+<td>Leaky ReLU</td>
+<td>負側も微小勾配</td>
+<td class="highlight">起きにくい</td>
+<td>Dying ReLU対策</td>
+</tr>
+<tr>
+<td><b>GELU</b></td>
+<td>滑らかなReLU</td>
+<td class="highlight">起きにくい</td>
+<td>Transformer標準</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>確率分布化</td>
+<td>－</td>
+<td>多値分類出力</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<div class="card" style="margin-top:15px;">
+<h3>Dying ReLU</h3>
+<ul>
+<li>負入力ばかりになると出力が常に0</li>
+<li>勾配も0になり学習停止</li>
+<li><span class="highlight">Leaky ReLU</span> や ELUで改善</li>
+</ul>
+</div>
+
+<!-- 初期化 -->
+<div class="section-title">🎲 解決策② 重みの初期化</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>初期化</th>
+<th>対応活性化関数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xavier（Glorot）</td>
+<td>Sigmoid / Tanh</td>
+</tr>
+<tr>
+<td><b>He初期化</b></td>
+<td>ReLU系</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<div class="card" style="margin-top:15px;">
+<p class="warning">
+⚠️ 全重みを0や同じ値で初期化すると、
+対称性が破れず学習できない。
+</p>
+</div>
+
+<!-- 正規化 -->
+<div class="section-title">📏 解決策③ 正規化手法</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>手法</th>
+<th>正規化方向</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Batch Normalization</b></td>
+<td>ミニバッチ方向</td>
+<td>CNN・全結合層</td>
+</tr>
+<tr>
+<td><b>Layer Normalization</b></td>
+<td>特徴方向</td>
+<td>Transformer</td>
+</tr>
+<tr>
+<td>Instance Normalization</td>
+<td>インスタンス方向</td>
+<td>画像生成</td>
+</tr>
+<tr>
+<td>Group Normalization</td>
+<td>グループ方向</td>
+<td>小バッチ学習</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Batch Normalizationの効果</h3>
+<ul>
+<li>学習安定化</li>
+<li>学習高速化</li>
+<li>勾配消失・爆発の緩和</li>
+<li>内部共変量シフト抑制</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Transformer標準</h3>
+<ul>
+<li>Layer Normalization</li>
+<li>GELU活性化</li>
+<li>現在の主流構成</li>
+</ul>
+</div>
+
+</div>
+
+<!-- 構造改善 -->
+<div class="section-title">🏗️ 解決策④ アーキテクチャ改善</div>
+
+<div class="grid">
+
+<div class="card">
+<span class="badge">ResNet</span>
+<h3>スキップ結合</h3>
+<ul>
+<li>入力をそのまま後段へ加算</li>
+<li>勾配の高速道路を作る</li>
+<li>超深層学習を可能にした</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="badge">RNN改善</span>
+<h3>LSTM・GRU</h3>
+<ul>
+<li>ゲート機構で情報制御</li>
+<li>長期依存を保持</li>
+<li>勾配消失を緩和</li>
+</ul>
+</div>
+
+</div>
+
+<!-- 勾配爆発 -->
+<div class="section-title">💥 勾配爆発問題</div>
+
+<div class="card">
+
+<div class="flow">
+
+微分値 > 1
+
+<br><span class="arrow">↓</span><br>
+
+層ごとに増幅
+
+<br><span class="arrow">↓</span><br>
+
+勾配が発散
+
+<br><span class="arrow">↓</span><br>
+
+学習が不安定
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>主な対策</h3>
+<ul>
+<li><span class="highlight">勾配クリッピング</span></li>
+<li>Batch Normalization</li>
+<li>適切な初期化</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>勾配クリッピング</h3>
+<ul>
+<li>勾配の最大値を制限</li>
+<li>RNN・LSTMで頻用</li>
+<li>発散を防止できる</li>
+</ul>
+</div>
+
+</div>
+
+<!-- まとめ -->
+<div class="section-title">✅ G検定頻出まとめ</div>
+
+<div class="flow">
+
+誤差逆伝播
+
+<br><span class="arrow">↓</span><br>
+
+勾配消失
+
+<br><span class="arrow">↓</span><br>
+
+原因
+（Sigmoid・深層化）
+
+<br><span class="arrow">↓</span><br>
+
+対策
+ReLU系
+
+＋
+
+He初期化
+
+＋
+
+BatchNorm
+
+＋
+
+スキップ結合
+
+<br><span class="arrow">↓</span><br>
+
+勾配爆発
+
+<br><span class="arrow">↓</span><br>
+
+勾配クリッピング
+
+<br><span class="arrow">↓</span><br>
+
+Transformer
+= GELU + LayerNorm
+
+</div>
+
+<div class="footer">
+G検定では「勾配消失 → ReLU → He初期化 → Batch Normalization → ResNet（スキップ結合）」の流れと、「Transformer = GELU + Layer Normalization」の組み合わせが頻出です。
+</div>
+
+</div>
+
+</body>
+</html>

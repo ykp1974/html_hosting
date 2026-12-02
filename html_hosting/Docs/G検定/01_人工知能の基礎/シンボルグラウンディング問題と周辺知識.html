@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シンボルグラウンディング問題と周辺知識</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: single reading column. Definition first, then the frequently-tested contrast
+   with the frame problem, related concepts as cards, and the proposer table last. */
+:root{
+  --bg:#f1f4f3; --surface:#ffffff; --ink:#1a2422; --muted:#56635f; --line:#d4dcd9;
+  --accent:#1f6b63; --accent-soft:#dfefec;
+  --mark:#8a5a12; --mark-soft:#fbf0dd;
+  --alt:#5c4a9e; --alt-soft:#e9e5f7;
+  --font-display:"Noto Serif JP",serif;
+  --font-body:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111817; --surface:#1a2322; --ink:#e4ece9; --muted:#9db0ab; --line:#2b3835;
+    --accent:#64c8bb; --accent-soft:#19332f;
+    --mark:#dcb169; --mark-soft:#332813;
+    --alt:#b3a6f0; --alt-soft:#282347; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111817; --surface:#1a2322; --ink:#e4ece9; --muted:#9db0ab; --line:#2b3835;
+  --accent:#64c8bb; --accent-soft:#19332f;
+  --mark:#dcb169; --mark-soft:#332813;
+  --alt:#b3a6f0; --alt-soft:#282347; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.8;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.4;margin:0}
+h1{font-size:clamp(1.4rem,4.4vw,1.95rem)}
+h2{font-size:1.2rem;padding-bottom:8px;border-bottom:2px solid var(--accent);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .tag{font-family:var(--font-body);font-size:.74rem;font-weight:700;color:var(--mark);background:var(--mark-soft);border-radius:999px;padding:1px 10px;white-space:nowrap}
+h2 span.sub{font-family:var(--font-body);font-size:.78rem;font-weight:400;color:var(--muted)}
+h3{font-size:1.02rem}
+p{margin:0}
+.lead{color:var(--muted);font-size:.95rem;max-width:66ch}
+section{display:flex;flex-direction:column;gap:14px}
+.def{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.def .headline{font-family:var(--font-display);font-size:1.12rem;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.fact .k{font-size:.76rem;color:var(--muted);letter-spacing:.04em}
+.fact .v{font-weight:500}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.side.a{--c:var(--alt)} .side.b{--c:var(--accent)}
+.side .t{font-family:var(--font-display);font-size:1.05rem;color:var(--c)}
+.side dl{margin:0;display:flex;flex-direction:column;gap:6px}
+.side dt{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.side dd{margin:0}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.term,td.name{font-weight:700;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:.91rem}
+.card .who{font-size:.78rem;color:var(--muted)}
+.card ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.card .eg{background:var(--accent-soft);border-radius:6px;padding:8px 10px;font-size:.87rem}
+.card.key{border-left-color:var(--mark)}
+.card.key .eg{background:var(--mark-soft)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pole{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.pole .t{font-family:var(--font-display);font-size:1rem}
+.pole p{color:var(--muted)}
+.pole .st{align-self:flex-start;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;background:var(--mark-soft);color:var(--mark)}
+.pole.now .st{background:var(--accent-soft);color:var(--accent)}
+.takeaway{background:var(--mark-soft);border-left:5px solid var(--mark);border-radius:8px;padding:12px 14px;font-size:.92rem}
+footer{font-size:.8rem;color:var(--muted)}
+@media (max-width:540px){.compare,.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>シンボルグラウンディング問題と周辺知識</h1>
+    <p class="lead">G検定対策のまとめ。記号接地問題を中心に、フレーム問題との違いと、解決の鍵とされる身体性までを整理しました。</p>
+  </header>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">シンボルグラウンディング問題 <span class="sub">記号接地問題</span></h2>
+    <div class="def">
+      <span class="headline">記号（言葉）を、現実世界の意味や実体と結びつけられない問題</span>
+      <div class="facts">
+        <div class="fact"><span class="k">提唱</span><span class="v">スティーブン・ハルナッド（1990年）</span></div>
+        <div class="fact"><span class="k">例</span><span class="v">「シマウマ＝しま模様のウマ」という記号の関係は処理できても、実体を理解していない</span></div>
+        <div class="fact"><span class="k">人間との違い</span><span class="v">人間は「しま模様」や「ウマ」を実体験と結びつけているので、初めて見ても分かる</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">フレーム問題との違い <span class="tag">頻出</span></h2>
+    <div class="compare">
+      <div class="side a">
+        <span class="t">フレーム問題</span>
+        <dl>
+          <dt>内容</dt><dd>関係ある事柄だけを選べない</dd>
+          <dt>提唱者</dt><dd>マッカーシー、ヘイズ</dd>
+          <dt>論点</dt><dd>処理の絞り込み</dd>
+        </dl>
+      </div>
+      <div class="side b">
+        <span class="t">シンボルグラウンディング問題</span>
+        <dl>
+          <dt>内容</dt><dd>記号が意味と結びつかない</dd>
+          <dt>提唱者</dt><dd>ハルナッド</dd>
+          <dt>論点</dt><dd>意味の理解</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">強いAIと弱いAI</h2>
+    <div class="pair">
+      <div class="pole">
+        <span class="t">強いAI</span>
+        <p>心（意識・理解）を持つAI。</p>
+        <span class="st">未実現</span>
+      </div>
+      <div class="pole now">
+        <span class="t">弱いAI</span>
+        <p>特定の問題を解く道具。</p>
+        <span class="st">現在のAIはすべてこちら</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">意味の理解をめぐる議論</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>中国語の部屋</h3>
+        <span class="who">提唱：ジョン・サール</span>
+        <ul>
+          <li>マニュアルに従って記号を操作すれば会話は成立する</li>
+          <li>しかし部屋の中の人は中国語を理解していない</li>
+          <li>主張：記号を操作できても、意味を理解しているとは言えない</li>
+        </ul>
+        <div class="eg">強いAIと、チューリングテストへの批判として用いられる。</div>
+      </div>
+      <div class="card">
+        <h3>チューリングテスト</h3>
+        <span class="who">考案：アラン・チューリング</span>
+        <p>会話だけで機械か人間かを見分けられなければ、その機械は知能を持つとみなす。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5">解決に向けたアプローチ</h2>
+    <div class="cards">
+      <div class="card key">
+        <h3>身体性</h3>
+        <p>意味を理解するには、身体を通した経験（見る、触る、動く）が必要だとする考え方。</p>
+        <ul>
+          <li>シンボルグラウンディング問題を解く鍵とされ、ロボティクスの研究と結びつく</li>
+        </ul>
+        <div class="eg">関連：ロドニー・ブルックスの<strong>包摂アーキテクチャ</strong>。世界モデルを作らず、センサーの入力に反応する単純な行動を積み重ねる。</div>
+      </div>
+      <div class="card key">
+        <h3>ディープラーニングとの関係</h3>
+        <p>データから<strong>特徴量を自動で獲得</strong>するので、記号を現実のデータと結びつける糸口として期待されている。</p>
+        <div class="eg">画像とテキストを同時に扱う<strong>マルチモーダルモデル</strong>も、この問題と関連づけて語られる。</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s6">
+    <h2 id="s6">知識表現の限界</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>用語</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="term">意味ネットワーク</td><td>概念をノード、関係をリンクで表す</td></tr>
+          <tr><td class="term">オントロジー</td><td>概念を体系的に定義・整理する</td></tr>
+          <tr><td class="term">知識獲得のボトルネック</td><td>知識を人間が書き出す必要があり、常識の記述が難しい（第2次AIブームの限界）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway">記号どうしの関係をどれだけ精密に書いても、記号と現実が結びつかない点は残ります。そこがシンボルグラウンディング問題です。</div>
+  </section>
+
+  <section aria-labelledby="s7">
+    <h2 id="s7">提唱者まとめ</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>用語</th><th>人物</th></tr></thead>
+        <tbody>
+          <tr><td class="term">シンボルグラウンディング問題</td><td class="name">ハルナッド</td></tr>
+          <tr><td class="term">フレーム問題</td><td class="name">マッカーシー、ヘイズ</td></tr>
+          <tr><td class="term">中国語の部屋</td><td class="name">サール</td></tr>
+          <tr><td class="term">チューリングテスト</td><td class="name">チューリング</td></tr>
+          <tr><td class="term">包摂アーキテクチャ</td><td class="name">ブルックス</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>元資料のまとめに基づいて作成。</footer>
+</main>
+</body>
+</html>

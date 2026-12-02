@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>AI開発プロセスと契約ガイドライン｜要点サマリー</title>
+<style>
+:root{color-scheme:dark;--bg:#080c17;--panel:#10182a;--panel2:#131e33;--line:#263653;--text:#edf3ff;--muted:#9eacc5;--cyan:#67e8f9;--violet:#b6a3ff;--green:#76e4b4;--amber:#ffd27a;--rose:#ff9eab;--radius:20px;--shadow:0 18px 60px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1d2d54 0,transparent 36%),radial-gradient(ellipse at 8% 20%,#132a38 0,transparent 25%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.72;letter-spacing:.015em}
+main{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:56px 0 68px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan);border-radius:2px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;letter-spacing:-.04em;margin:16px 0 16px;max-width:850px}.gradient{background:linear-gradient(100deg,#eaf7ff,#9ee9f2 48%,#b6a3ff);color:transparent;background-clip:text}.intro{max-width:760px;color:var(--muted);font-size:1.06rem;margin:0}.hero{position:relative;padding:40px 42px 38px;border:1px solid #344361;border-radius:28px;background:linear-gradient(135deg,#121d32e8,#0e1525e8);box-shadow:var(--shadow);overflow:hidden}.hero:after{content:"AI";position:absolute;right:30px;top:-28px;font-size:14rem;line-height:1;font-weight:900;color:#fff;opacity:.025;pointer-events:none}.hero-note{display:flex;align-items:flex-start;gap:12px;margin-top:26px;padding:14px 17px;border-radius:14px;background:#67e8f910;border:1px solid #67e8f92e;color:#cceef4;font-size:.9rem;max-width:820px}.hero-note strong{color:var(--cyan)}
+.section{margin-top:54px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.kicker{color:var(--cyan);font-size:.73rem;font-weight:800;letter-spacing:.14em}.section h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.3;margin:5px 0 0;letter-spacing:-.025em}.section-desc{margin:0;color:var(--muted);font-size:.91rem;max-width:440px}.grid{display:grid;gap:16px}.four{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:repeat(2,1fr)}.card{background:linear-gradient(145deg,#121b2d,#0e1626);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 10px 30px #0002}.phase{position:relative;min-height:205px;padding-top:20px}.phase:not(:last-child):after{content:"→";position:absolute;z-index:2;right:-15px;top:37px;width:28px;height:28px;display:grid;place-items:center;color:var(--cyan);background:#0b1220;border:1px solid #31405b;border-radius:50%;font-weight:800}.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#67e8f91b;border:1px solid #67e8f94a;color:var(--cyan);font-size:.8rem;font-weight:800}.phase h3{font-size:1.08rem;margin:13px 0 7px}.phase p{color:var(--muted);font-size:.86rem;margin:0 0 15px;min-height:48px}.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:800;background:#b6a3ff16;border:1px solid #b6a3ff4a;color:#d0c4ff}.badge.green{background:#76e4b416;border-color:#76e4b44a;color:#a2f2cf}.badge.amber{background:#ffd27a16;border-color:#ffd27a4a;color:#ffe0a3}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.callout{display:flex;gap:15px;align-items:flex-start;padding:22px 24px;border-radius:18px;border:1px solid #ffd27a48;background:linear-gradient(100deg,#ffd27a10,#ff9eab08)}.callout-icon{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#ffd27a20;color:var(--amber);font-weight:900}.callout h3{margin:0 0 5px;font-size:1rem}.callout p{margin:0;color:var(--muted);font-size:.91rem}.callout strong{color:#ffe0a3}
+.poctop{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.definition{background:linear-gradient(140deg,#14283a,#11192b);border-color:#2c5361}.definition h3{margin:0 0 8px;font-size:1.1rem}.definition p{color:var(--muted);margin:0}.definition strong{color:var(--cyan)}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.check{padding:11px 12px;border-radius:12px;background:#0a1322;border:1px solid #29364e;font-size:.84rem;color:#d7e3f7}.check:before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}.metric{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(145deg,#211d3e,#14182d);border-color:#4a4274}.metric .symbol{font-size:2.1rem;color:var(--violet);font-weight:900;line-height:1}.metric strong{font-size:1.13rem;margin:12px 0 4px}.metric p{color:var(--muted);font-size:.85rem;margin:0}.threshold{margin-top:16px;padding:13px 15px;border-radius:13px;background:#ff9eab10;border:1px solid #ff9eab38;color:#f4c3c9;font-size:.85rem}.threshold b{color:var(--rose)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#0e1626}table{width:100%;border-collapse:collapse;min-width:650px;text-align:left}th,td{padding:16px 18px;border-bottom:1px solid #24314a;vertical-align:top}th{color:#adc0dd;font-size:.77rem;letter-spacing:.06em;background:#141e31}td{font-size:.88rem;color:#d9e4f5}tr:last-child td{border-bottom:0}td:first-child{font-weight:800;color:var(--text);white-space:nowrap}.rights{margin-top:18px}.rights .card{padding:19px}.rights h3{margin:0 0 7px;font-size:.98rem}.rights p{margin:0;color:var(--muted);font-size:.85rem}.rights .owner{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.76rem;font-weight:800;color:var(--cyan)}.owner.purple{color:var(--violet)}.owner.amber{color:var(--amber)}.data-callout{margin-top:16px;border-color:#67e8f940;background:#67e8f90a}.data-callout .callout-icon{background:#67e8f91b;color:var(--cyan)}.data-callout strong{color:#9debf4}
+.comparison{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}.mode{padding:23px;border:1px solid var(--line);border-radius:18px;background:#101827}.mode.ai{background:linear-gradient(145deg,#14273a,#101827);border-color:#2c5764}.mode h3{margin:0 0 16px;display:flex;justify-content:space-between;align-items:center}.mode h3 span{font-size:.75rem;padding:4px 9px;border-radius:99px;background:#fff0;color:var(--muted);border:1px solid var(--line)}.mode.ai h3 span{color:var(--cyan);border-color:#67e8f94a;background:#67e8f910}.row{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:10px 0;border-top:1px solid #ffffff0d;font-size:.86rem}.row b{color:#93a5c1;font-size:.78rem}.mode-arrow{display:grid;place-items:center;color:var(--cyan);font-size:1.3rem}.agile{margin-top:16px;padding:17px 20px;border-radius:15px;background:#76e4b40d;border:1px solid #76e4b434;color:#c8f4df;font-size:.9rem}.agile strong{color:var(--green)}
+.practice{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.practice-item{display:flex;gap:13px;padding:17px;border-radius:16px;border:1px solid var(--line);background:#101827}.practice-item .n{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#67e8f91b;color:var(--cyan);font-size:.8rem;font-weight:900}.practice-item h3{margin:0 0 4px;font-size:.94rem}.practice-item p{margin:0;color:var(--muted);font-size:.84rem}.practice-item strong{color:#e8f4ff}
+.recap{position:relative;overflow:hidden;margin-top:54px;padding:27px;border:1px solid #46557a;border-radius:22px;background:linear-gradient(125deg,#1a2140,#11192b 65%,#12252f)}.recap h2{font-size:1.28rem;margin:0 0 17px}.recap-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.recap-item{display:flex;gap:10px;align-items:flex-start;color:#dbe5f5;font-size:.88rem}.recap-item b{color:var(--cyan);font-size:.8rem;min-width:20px}.recap-item strong{color:#fff}.footer{margin-top:22px;padding-top:18px;border-top:1px solid #26334a;color:#8391a9;font-size:.75rem;display:flex;justify-content:space-between;gap:20px}.footer strong{color:#b7c4d8}
+@media(max-width:850px){.four{grid-template-columns:repeat(2,1fr)}.phase:nth-child(2):after{display:none}.poctop{grid-template-columns:1fr}.metric{min-height:170px}.section-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){main{width:min(100% - 24px,1120px);padding:22px 0 40px}.hero{padding:27px 22px;border-radius:22px}.hero:after{font-size:9rem;right:10px;top:-8px}.intro{font-size:.95rem}.section{margin-top:40px}.four,.three,.two,.practice,.recap-list{grid-template-columns:1fr}.phase{min-height:0}.phase:after{display:none!important}.checks{grid-template-columns:1fr}.comparison{grid-template-columns:1fr}.mode-arrow{transform:rotate(90deg)}.callout{padding:17px}.card{padding:19px}.footer{flex-direction:column;gap:6px}}
+@media print{ :root{color-scheme:light;--bg:#fff;--text:#151d2d;--muted:#4f5c70;--line:#c8d0df}body{background:#fff;color:#151d2d;-webkit-print-color-adjust:exact;print-color-adjust:exact}.hero,.card,.mode,.practice-item,.recap{box-shadow:none;break-inside:avoid}main{width:100%;padding:0}.section{margin-top:30px}.phase{min-height:175px}.footer{color:#586477} }
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="eyebrow">GENERATIONAL AI × CONTRACTS</div>
+  <h1><span class="gradient">AI開発プロセスと</span><br>契約ガイドライン</h1>
+  <p class="intro">AI開発は「作ってみないとわからない」ことが多い。だからこそ、開発の段階に合わせて契約を分け、成果の見方・データ・権利を先に合意しておくことが重要です。</p>
+  <div class="hero-note"><span>◆</span><div><strong>ひとことで：</strong>AI開発は試行錯誤が前提。仕様と成果を最初に固定する請負一辺倒ではなく、フェーズごとに確認しながら進める契約設計が有効。</div></div>
+</header>
+<section class="section" id="phases">
+  <div class="section-head"><div><div class="kicker">01 / DEVELOPMENT FLOW</div><h2>AI開発の4段階と契約</h2></div><p class="section-desc">まず小さく確かめ、段階ごとに成果を確認して次へ。多くのフェーズで準委任契約が選ばれます。</p></div>
+  <div class="grid four">
+    <article class="card phase"><span class="num">01</span><h3>アセスメント</h3><p>実現可能性、データ品質、費用対効果を調査。</p><span class="badge">準委任契約</span></article>
+    <article class="card phase"><span class="num">02</span><h3>PoC（概念実証）</h3><p>小規模な試作・実験で、性能や有望な手法を検証。</p><span class="badge">準委任契約</span></article>
+    <article class="card phase"><span class="num">03</span><h3>本開発</h3><p>本番モデルを構築し、AIシステムを実装。</p><span class="badge amber">準委任 or 請負</span></article>
+    <article class="card phase"><span class="num">04</span><h3>追加学習・保守</h3><p>運用後の再学習、精度改善、維持管理。</p><span class="badge">準委任契約</span></article>
+  </div>
+  <div class="callout" style="margin-top:16px"><div class="callout-icon">!</div><div><h3>なぜ「準委任」が多い？</h3><p>AIの精度はデータや試行錯誤に左右され、事前に保証しにくいものです。たとえば<strong>「正解率90％を保証する」</strong>請負は現実的でない場合があり、成果の完成よりも、専門家が適切に作業を行うこと（善管注意義務）を前提とする契約が適します。</p></div></div>
+</section>
+<section class="section" id="poc">
+  <div class="section-head"><div><div class="kicker">02 / PROOF OF CONCEPT</div><h2>PoCは「本格開発の前の検証」</h2></div><p class="section-desc">実現可能性を小規模な実験で確かめ、次の投資判断につなげます。</p></div>
+  <div class="poctop">
+    <article class="card definition"><h3>PoC（Proof of Concept：概念実証）</h3><p>本格開発に入る前に、アイデアが実際に成り立つかを<strong>小さく試すフェーズ</strong>。学習可能性、性能、手法、データの課題を見極めます。</p><div class="checks"><div class="check">手持ちデータで学習できるか</div><div class="check">目標に近い精度が出るか</div><div class="check">有望なアルゴリズムは何か</div><div class="check">データの追加収集・加工が必要か</div></div></article>
+    <article class="card metric"><div class="symbol">%</div><strong>成功基準は数値で合意</strong><p>例：「評価データで精度○％以上なら成功」<br>測定方法・評価データもあわせて明確に。</p><div class="threshold"><b>基準が曖昧なまま</b>だと、費用・期間・成果の認識違いにつながりやすい。</div></article>
+  </div>
+</section>
+<section class="section" id="rights">
+  <div class="section-head"><div><div class="kicker">03 / RIGHTS & DATA</div><h2>権利とデータの扱いを明文化</h2></div><p class="section-desc">「誰のものか」「何に使えるか」「いつ消すか」を契約で具体化します。</p></div>
+  <div class="table-wrap"><table><thead><tr><th>対象</th><th>何を決めるか</th><th>契約上のポイント</th></tr></thead><tbody>
+    <tr><td>学習データ</td><td>委託者が提供したデータの所有・利用</td><td>委託者に帰属するのが原則。目的外利用や他社案件への流用可否を定める。</td></tr>
+    <tr><td>学習済みモデル</td><td>開発したモデルの知的財産権・利用権</td><td>帰属先、利用範囲、再利用・改変の可否を契約に明記する。</td></tr>
+    <tr><td>ノウハウ・手法</td><td>開発者の技術知識・汎用的な手法</td><td>開発者側が保持するケースが多い。成果物との切り分けを明確にする。</td></tr>
+  </tbody></table></div>
+  <div class="grid three rights">
+    <article class="card"><h3>データの目的外利用</h3><p>学習に使ったデータを、開発会社が他社案件や別目的に使えるか。</p><span class="owner">利用目的・再利用範囲</span></article>
+    <article class="card"><h3>返却・削除</h3><p>開発完了後の返却、複製・バックアップの削除、削除証明の要否。</p><span class="owner purple">終了後のデータ処理</span></article>
+    <article class="card"><h3>NDA・管理措置</h3><p>共有前に秘密保持契約を締結し、アクセス制御・保管方法も定める。</p><span class="owner amber">情報共有より先に締結</span></article>
+  </div>
+  <div class="callout data-callout"><div class="callout-icon">✓</div><div><h3>最低限、契約書で明記すること</h3><p><strong>モデルの権利帰属・利用条件／データの利用目的と再利用可否／契約終了時の返却・削除／秘密情報の管理</strong>。不明確なままだと、開発後の利用や別案件への転用でトラブルになり得ます。</p></div></div>
+</section>
+<section class="section" id="agile">
+  <div class="section-head"><div><div class="kicker">04 / WAYS OF WORKING</div><h2>AI開発はアジャイル型と好相性</h2></div><p class="section-desc">前提が動くAI開発では、短いサイクルで仮説・検証・改善を繰り返す進め方が自然です。</p></div>
+  <div class="comparison">
+    <div class="mode"><h3>従来型（ウォーターフォール）<span>計画先行</span></h3><div class="row"><b>要件定義</b><span>開始前に完全に確定</span></div><div class="row"><b>成果物</b><span>仕様どおりのシステム</span></div><div class="row"><b>契約</b><span>請負が中心</span></div><div class="row"><b>進め方</b><span>工程を順番に進行</span></div></div>
+    <div class="mode-arrow">⇄</div>
+    <div class="mode ai"><h3>AI開発<span>反復・検証</span></h3><div class="row"><b>要件定義</b><span>途中で変わることが多い</span></div><div class="row"><b>成果物</b><span>精度は試行錯誤で決まる</span></div><div class="row"><b>契約</b><span>準委任が中心</span></div><div class="row"><b>進め方</b><span>短いサイクルで改善</span></div></div>
+  </div>
+  <div class="agile"><strong>実務のイメージ：</strong>仮説を立てる → 小さく実験する → 結果を評価する → 次の要件・作業を合意する。フェーズごとに契約や確認点を見直す。</div>
+</section>
+<section class="section" id="practice">
+  <div class="section-head"><div><div class="kicker">05 / PRACTICAL CHECKLIST</div><h2>実践チェックリスト</h2></div><p class="section-desc">ガイドラインの考え方を、プロジェクト開始前の具体的な確認事項に。</p></div>
+  <div class="practice">
+    <article class="practice-item"><span class="n">01</span><div><h3>段階ごとに契約を分割</h3><p>一括で請け負わず、各フェーズの成果を確認してから次へ進む。</p></div></article>
+    <article class="practice-item"><span class="n">02</span><div><h3>中間成果物・PoC合格基準を事前合意</h3><p><strong>評価指標・数値・評価方法</strong>を決め、判定の曖昧さを減らす。</p></div></article>
+    <article class="practice-item"><span class="n">03</span><div><h3>データ・モデルの権利関係を明文化</h3><p>帰属、利用範囲、再利用、返却・削除の条件を具体的に定める。</p></div></article>
+    <article class="practice-item"><span class="n">04</span><div><h3>NDAは情報共有の前に締結</h3><p>データや機密情報を渡す前、プロジェクトの最初期に締結する。</p></div></article>
+  </div>
+</section>
+<section class="recap">
+  <h2>G検定 頻出ポイント｜ここだけ押さえる</h2>
+  <div class="recap-list">
+    <div class="recap-item"><b>01</b><span>開発の4段階：<strong>アセスメント → PoC → 開発 → 追加学習・保守</strong></span></div>
+    <div class="recap-item"><b>02</b><span>多くの段階で<strong>準委任</strong>。精度を事前に保証しにくいため。</span></div>
+    <div class="recap-item"><b>03</b><span>PoCは<strong>小規模実験で実現可能性を検証</strong>。成功基準は事前に数値化。</span></div>
+    <div class="recap-item"><b>04</b><span>学習済みモデルの権利帰属・利用条件は<strong>契約に明記</strong>。</span></div>
+    <div class="recap-item"><b>05</b><span>NDAは<strong>データ・情報の共有前</strong>、最初期に締結。</span></div>
+    <div class="recap-item"><b>06</b><span>試行錯誤が前提。<strong>段階に応じた契約の組み合わせ</strong>が有効。</span></div>
+  </div>
+</section>
+<footer class="footer"><span>学習用サマリー｜経済産業省「AI・データの利用に関する契約ガイドライン」の提示内容を整理</span><span><strong>注：</strong>個別案件の契約条件は、専門家への確認を推奨します。</span></footer>
+</main>
+</body>
+</html>

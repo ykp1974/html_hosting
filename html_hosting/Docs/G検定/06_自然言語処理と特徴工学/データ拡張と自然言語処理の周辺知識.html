@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データ拡張と自然言語処理｜G検定対策サマリー</title>
+<style>
+:root{
+  --ink:#17243a;--muted:#5d6b80;--line:#dce4ef;--bg:#f3f6fb;
+  --blue:#2457a6;--blue-soft:#eaf1fc;--teal:#087f8c;--teal-soft:#e6f5f5;
+  --amber:#a45b08;--amber-soft:#fff4df;--purple:#6941a5;--purple-soft:#f2edfb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.65}
+.page{max-width:1120px;margin:0 auto;padding:34px 22px 56px}
+.hero{background:linear-gradient(120deg,#173d75,#2868a8 58%,#13818a);color:white;border-radius:22px;padding:34px 38px;box-shadow:0 12px 30px #193b6526}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:700;opacity:.82}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.25;margin:10px 0 12px}
+.hero p{margin:0;color:#e4eefb;max-width:800px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.hero-tags span{font-size:12px;border:1px solid #ffffff60;border-radius:99px;padding:4px 10px}
+section{margin-top:30px}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue);color:white;font-weight:800;font-size:13px}
+h2{font-size:21px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px;box-shadow:0 3px 12px #193b6508}
+.card h3{font-size:16px;margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.callout{background:var(--blue-soft);border-left:4px solid var(--blue);padding:13px 16px;border-radius:9px;margin-top:13px;font-size:14px}
+.callout.teal{background:var(--teal-soft);border-color:var(--teal)}
+.callout.amber{background:var(--amber-soft);border-color:#d18a27}
+table{width:100%;border-collapse:collapse;background:white;border-radius:13px;overflow:hidden;border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf2f9;color:#33445e;font-weight:750}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;width:28%}
+strong.key{color:var(--blue)}
+.pill{display:inline-block;font-size:11px;font-weight:750;color:var(--blue);background:var(--blue-soft);padding:2px 8px;border-radius:99px;margin-left:5px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini-title{font-weight:800;margin:0 0 8px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare .card{border-top:4px solid var(--blue)}
+.compare .card.gpt{border-top-color:var(--teal)}
+.compare h3{font-size:19px}
+.direction{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.flow span{background:#f0f4fa;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700}
+.arrow{color:var(--blue);font-weight:900}
+.keypoints{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.keypoint{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}
+.keypoint b{display:block;color:var(--blue);font-size:14px;margin-bottom:5px}
+.keypoint span{font-size:13px;color:var(--muted)}
+.footer{margin-top:30px;background:#172b49;color:#eaf1fb;border-radius:16px;padding:22px 24px}
+.footer h2{font-size:18px;margin-bottom:10px}
+.footer ul{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:14px}
+.note{font-size:12px;color:var(--muted);margin-top:18px;text-align:right}
+@media(max-width:720px){.page{padding:18px 13px 36px}.hero{padding:25px 22px}.grid,.two-col,.compare,.keypoints{grid-template-columns:1fr}table{font-size:13px}th,td{padding:9px 10px}.footer ul{grid-template-columns:1fr}.section-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+  <div class="eyebrow">G検定対策｜機械学習・自然言語処理</div>
+  <h1>データ拡張と自然言語処理の周辺知識</h1>
+  <p>データを人工的に増やす方法から、単語のベクトル表現、Transformer、BERT・GPT、少数データ学習までを横断して整理する試験対策サマリー。</p>
+  <div class="hero-tags"><span>データ拡張</span><span>Embedding</span><span>Attention</span><span>BERT vs GPT</span></div>
+</header>
+
+<section>
+  <div class="section-head"><span class="num">01</span><div><h2>データ拡張（Data Augmentation）</h2><div class="sub">既存データに変換を加え、学習データを人工的に増やす</div></div></div>
+  <div class="grid">
+    <div class="card"><h3>目的</h3><p>過学習を抑制し、未知データに対する<strong>汎化性能</strong>を高める。追加のデータ収集コストを削減できる。</p></div>
+    <div class="card"><h3>テキストでの考え方</h3><p>元の文章の意味やラベルをできるだけ維持しながら、表現や単語の配置を変化させる。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><span class="num">02</span><div><h2>テキストのデータ拡張</h2><div class="sub">意味を保つ変換と、単語操作による変換を区別する</div></div></div>
+  <table>
+    <thead><tr><th>手法</th><th>処理内容</th><th>押さえるポイント</th></tr></thead>
+    <tbody>
+      <tr><td>Paraphrasing</td><td>同義語や別の言い回しに置き換える</td><td>意味を保った言い換え</td></tr>
+      <tr><td>Back Translation</td><td>別言語へ翻訳し、元の言語へ戻す</td><td>例：日本語 → 英語 → 日本語</td></tr>
+      <tr><td>Random Insertion</td><td>ランダムな位置に単語を挿入する</td><td>単語の追加</td></tr>
+      <tr><td>Random Deletion</td><td>単語をランダムに削除する</td><td>単語の削除</td></tr>
+      <tr><td>Random Swap</td><td>単語の順序をランダムに入れ替える</td><td>語順の変更</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>EDA（Easy Data Augmentation）</strong> は、Synonym Replacement（同義語置換）・Random Insertion・Random Swap・Random Deletionの4手法をまとめたもの。Paraphrasing全般と同義ではなく、EDAの構成手法を問われたら4つを答える。</div>
+</section>
+
+<section>
+  <div class="section-head"><span class="num">03</span><div><h2>画像のデータ拡張</h2><div class="sub">画像変換の代表例と、Mixup・CutMixの違い</div></div></div>
+  <table>
+    <thead><tr><th>手法</th><th>処理内容</th></tr></thead>
+    <tbody>
+      <tr><td>Flip / Rotation / Crop</td><td>反転・回転・切り抜き</td></tr>
+      <tr><td>Color Jitter</td><td>明度・彩度・コントラストをランダムに変化</td></tr>
+      <tr><td>Cutout / Random Erasing</td><td>画像の一部分をランダムに隠す</td></tr>
+      <tr><td><strong class="key">Mixup</strong></td><td>2枚の画像と、それぞれのラベルを混合する</td></tr>
+      <tr><td><strong class="key">CutMix</strong></td><td>一方の画像の一部分を、別画像の領域で置き換える</td></tr>
+      <tr><td>AutoAugment</td><td>有効なデータ拡張の組み合わせ・方針を自動的に学習する</td></tr>
+    </tbody>
+  </table>
+  <div class="two-col" style="margin-top:12px">
+    <div class="card"><h3>Mixup</h3><p>画像全体を比率で混ぜる。ラベルも同じ比率で混合する。</p></div>
+    <div class="card"><h3>CutMix</h3><p>画像の領域を切り貼りする。ラベルは各画像の面積比に応じて扱う。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><span class="num">04</span><div><h2>単語の数値表現（Embedding）</h2><div class="sub">単語を機械学習モデルが扱えるベクトルに変換する</div></div></div>
+  <table>
+    <thead><tr><th>手法</th><th>特徴</th><th>試験でのキーワード</th></tr></thead>
+    <tbody>
+      <tr><td>One-hot表現</td><td>語彙数と同じ次元数で、該当する1箇所だけを1にする</td><td>疎・高次元</td></tr>
+      <tr><td>Word2Vec</td><td>周辺語との関係から単語の意味を学習</td><td>意味の近さ・ベクトル演算</td></tr>
+      <tr><td>GloVe</td><td>単語同士の共起頻度行列を利用してベクトルを学習</td><td>共起統計</td></tr>
+      <tr><td>FastText</td><td>単語をサブワード（文字n-gram）に分解して学習</td><td><strong class="key">未知語に対応しやすい</strong></td></tr>
+      <tr><td>BERT・GPT</td><td>周囲の文脈に応じて単語・トークンの表現を生成</td><td>文脈依存・動的表現</td></tr>
+    </tbody>
+  </table>
+  <div class="callout teal"><strong>Word2Vecのベクトル演算：</strong> king − man + woman ≈ queen。単語の意味的な関係をベクトル空間上の演算で表現できることが有名な例。</div>
+  <h3 style="font-size:16px;margin:18px 0 9px">Word2Vecの2方式</h3>
+  <table>
+    <thead><tr><th>比較軸</th><th>CBOW</th><th>Skip-gram</th></tr></thead>
+    <tbody>
+      <tr><td>予測方向</td><td>周辺語 → 中心語</td><td>中心語 → 周辺語</td></tr>
+      <tr><td>少量データ</td><td>比較的得意</td><td>比較的不利</td></tr>
+      <tr><td>多量データ・低頻度語</td><td>比較的標準的</td><td>多量データで得意。低頻度語にも強い</td></tr>
+    </tbody>
+  </table>
+  <div class="flow"><span>CBOW：周辺語</span><b class="arrow">→</b><span>中心語を予測</span></div>
+  <div class="flow"><span>Skip-gram：中心語</span><b class="arrow">→</b><span>周辺語を予測</span></div>
+</section>
+
+<section>
+  <div class="section-head"><span class="num">05</span><div><h2>TransformerとAttention機構</h2><div class="sub">系列データを扱う仕組みの大きな転換点</div></div></div>
+  <div class="grid">
+    <div class="card"><h3>Transformer（2017年）</h3><p>従来のRNNを使わず、Attention機構を中心に系列を処理するアーキテクチャ。系列内の依存関係を並列に扱いやすい。</p></div>
+    <div class="card"><h3>Self-Attention</h3><p>文中の各トークンが、同じ文中の他のトークンとの関連度を計算し、文脈を反映した表現を得る。</p></div>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <h3>Q・K・Vの役割</h3>
+    <div class="flow"><span>Query（Q）</span><b class="arrow">+</b><span>Key（K）</span><b class="arrow">→</b><span>Attentionの重み</span><b class="arrow">×</b><span>Value（V）</span><b class="arrow">→</b><span>出力表現</span></div>
+    <p>QとKの類似度から「どこに注目するか」の重みを求め、その重みでVを集約する。Multi-Head Attentionは、複数のAttentionを並列に実行する仕組み。</p>
+  </div>
+  <div class="callout amber"><strong>頻出ポイント：</strong> Transformer ＝ RNNではなくAttentionを中心に系列を処理。Self-Attention ＝ トークン間の関連度を計算。Multi-Head ＝ 複数のAttentionを並列化。</div>
+</section>
+
+<section>
+  <div class="section-head"><span class="num">06</span><div><h2>BERTとGPTの比較</h2><div class="sub">方向性・事前学習・得意タスクをセットで記憶</div></div></div>
+  <div class="compare">
+    <div class="card">
+      <h3>BERT <span class="pill">Google</span></h3>
+      <div class="direction">双方向（Bidirectional）</div>
+      <p>対象トークンの前後の文脈を参照する。</p>
+      <ul><li>Masked Language Model（MLM）</li><li>Next Sentence Prediction（NSP）</li><li>分類・固有表現認識・質問応答など</li></ul>
+    </div>
+    <div class="card gpt">
+      <h3>GPT <span class="pill" style="color:var(--teal);background:var(--teal-soft)">OpenAI</span></h3>
+      <div class="direction">単方向（左から右）</div>
+      <p>それまでのトークンをもとに次のトークンを予測する。</p>
+      <ul><li>次トークン予測</li><li>自己回帰型の生成</li><li><strong>テキスト生成</strong>など</li></ul>
+    </div>
+  </div>
+  <div class="callout"><strong>覚え方：</strong> BERTは「前後を見て理解する」タスクに強く、GPTは「次を予測して文章を生成する」方向に強い。試験では双方向／単方向の対比が重要。</div>
+</section>
+
+<section>
+  <div class="section-head"><span class="num">07</span><div><h2>少数データでの学習</h2><div class="sub">データを増やす方法と、既存知識を活用する方法</div></div></div>
+  <table>
+    <thead><tr><th>手法</th><th>内容</th><th>区別の軸</th></tr></thead>
+    <tbody>
+      <tr><td>転移学習</td><td>あるタスクで学習済みのモデルを、別のタスクに適用する</td><td>学習済み知識の再利用</td></tr>
+      <tr><td>ファインチューニング</td><td>学習済みモデルを、新しいタスクのデータで追加学習する</td><td>モデルの重みを調整</td></tr>
+      <tr><td>Few-shot Learning</td><td>少数の例示を与えてタスクを解く</td><td>少数例あり</td></tr>
+      <tr><td>Zero-shot Learning</td><td>タスクの例示なしで解く</td><td>例示なし</td></tr>
+      <tr><td>データ拡張</td><td>既存データを変換して人工的にデータ量を増やす</td><td>学習データを増やす</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="footer">
+  <h2>試験直前チェック｜ここは即答できるように</h2>
+  <ul>
+    <li>Paraphrasing：意味を保った言い換え</li>
+    <li>Back Translation：翻訳して元の言語へ戻す</li>
+    <li>EDA：同義語置換・挿入・削除・入れ替え</li>
+    <li>Word2Vec：周辺語から意味を学習、ベクトル演算</li>
+    <li>CBOW：周辺語から中心語を予測</li>
+    <li>Skip-gram：中心語から周辺語を予測</li>
+    <li>FastText：サブワードを利用し未知語に対応</li>
+    <li>Transformer：Attention中心、Self-Attentionで関連度計算</li>
+    <li>BERT：双方向・MLM/NSP・理解系タスク</li>
+    <li>GPT：左から右・次トークン予測・生成系タスク</li>
+  </ul>
+</div>
+<p class="note">G検定学習用まとめ｜元資料の要点を比較・整理したHTMLサマリー</p>
+</main>
+</body>
+</html>

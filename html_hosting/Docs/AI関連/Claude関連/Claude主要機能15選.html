@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude主要機能15選</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout: single reading column; overview, four category groups of cards, full table, effects, adoption steps. */
+:root{
+  --bg:#f5f4f0; --surface:#ffffff; --ink:#25221d; --muted:#6a6558; --line:#e0dcd2;
+  --accent:#c4552d; --accent-soft:#f9e8e0;
+  --k1:#2f6fb0; --k2:#c4552d; --k3:#6a4fb5; --k4:#1f7d5a;
+  --font-display:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+  --font-body:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#181613; --surface:#23201c; --ink:#efeae0; --muted:#b0a898; --line:#3a352d;
+    --accent:#f0a283; --accent-soft:#3d2a20;
+    --k1:#7db3ea; --k2:#f0a283; --k3:#b7a3f0; --k4:#6fd6a8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181613; --surface:#23201c; --ink:#efeae0; --muted:#b0a898; --line:#3a352d;
+  --accent:#f0a283; --accent-soft:#3d2a20;
+  --k1:#7db3ea; --k2:#f0a283; --k3:#b7a3f0; --k4:#6fd6a8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.75;font-size:16px}
+main{max-width:920px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+h2{font-size:1.25rem;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+h3{font-size:1rem}
+p{margin:0}
+.lead{color:var(--muted);font-size:.95rem;max-width:65ch}
+section{display:flex;flex-direction:column;gap:14px}
+.claim{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.claim strong{font-family:var(--font-display);font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 10px;font-size:.88rem}
+.chip i{width:12px;height:12px;border-radius:50%;display:block}
+.group{display:flex;flex-direction:column;gap:10px}
+.group > h3{display:flex;align-items:center;gap:10px;font-size:1.05rem}
+.group > h3 i{width:14px;height:14px;border-radius:3px;display:block}
+.group > p{color:var(--muted);font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.card .no{font-family:var(--font-display);color:var(--c);font-size:.8rem;font-variant-numeric:tabular-nums}
+.card h4{margin:0;font-family:var(--font-display);font-size:1rem}
+.card p{color:var(--muted)}
+.g1{--c:var(--k1)} .g2{--c:var(--k2)} .g3{--c:var(--k3)} .g4{--c:var(--k4)}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.no{text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+td.fn{font-weight:700;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.effect{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.effect .by{font-size:.8rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.step .t{font-family:var(--font-display);font-size:1rem}
+.step.two{border-color:var(--accent);background:var(--accent-soft)}
+.arrow{align-self:center;color:var(--muted);font-size:1.3rem}
+footer{font-size:.8rem;color:var(--muted)}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Claude主要機能15選</h1>
+    <p class="lead">Claudeの15の機能を4つに分け、業務の効率化と自動化にどう使えるかをまとめました。</p>
+  </header>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">全体像</h2>
+    <div class="claim">
+      <strong>対話AIから、PC作業を自動化する基盤へ</strong>
+      <p>ブラウザやPC画面の直接操作、スマホとデスクトップの連携、自律的なタスク実行、チーム型のマルチエージェント稼働が使えます。組み合わせると、説明・監視・定型作業の手間が大きく減ります。</p>
+    </div>
+    <div class="chips">
+      <span class="chip"><i style="background:var(--k1)"></i>操作・画面制御 3機能</span>
+      <span class="chip"><i style="background:var(--k2)"></i>自動化・自律実行 4機能</span>
+      <span class="chip"><i style="background:var(--k3)"></i>マルチデバイス・エージェント管理 5機能</span>
+      <span class="chip"><i style="background:var(--k4)"></i>学習・知識蓄積 3機能</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">機能の分類</h2>
+
+    <div class="group">
+      <h3><i style="background:var(--k1)"></i>操作・画面制御</h3>
+      <p>人がPCで行うブラウザ閲覧やアプリ操作を、AIが代行・補助します。</p>
+      <div class="cards">
+        <div class="card g1"><span class="no">01</span><h4>クロード in Chrome</h4><p>開いているページを読み取り、Web上の操作や情報取得を自動で行います。</p></div>
+        <div class="card g1"><span class="no">12</span><h4>コネクター</h4><p>Canvaなどの外部ツールと連携し、テキスト指示だけでデザイン作成などを実行します。</p></div>
+        <div class="card g1"><span class="no">13</span><h4>コンピューターユース</h4><p>アプリを開き、画面を見ながらクリックや入力を代わりに行います。</p></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3><i style="background:var(--k2)"></i>自動化・自律実行</h3>
+      <p>設定したゴールやスケジュールに沿って、人が介入せずに処理を進めます。</p>
+      <div class="cards">
+        <div class="card g2"><span class="no">02</span><h4>ルーティーン</h4><p>PCを閉じていても、設定した作業をバックグラウンドで実行します。</p></div>
+        <div class="card g2"><span class="no">05</span><h4>スラッシュゴール（/goal）</h4><p>最終目的が達成されるまで、AIが手順を考えながら作業を続けます。</p></div>
+        <div class="card g2"><span class="no">09</span><h4>フック</h4><p>特定のタイミングやトリガーで、決めておいた処理を自動で動かします。</p></div>
+        <div class="card g2"><span class="no">11</span><h4>スラッシュループ（/loop）</h4><p>決めた間隔で、同じ指示やチェックを繰り返し実行します。</p></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3><i style="background:var(--k3)"></i>マルチデバイス・エージェント管理</h3>
+      <p>デバイスをまたぐ遠隔操作と、複数のAIの並行稼働を扱います。</p>
+      <div class="cards">
+        <div class="card g3"><span class="no">03</span><h4>クロード デザイン</h4><p>簡単な指示で、スライドやランディングページをプロ品質に仕上げます。</p></div>
+        <div class="card g3"><span class="no">04</span><h4>リモートコントロール</h4><p>デスクのPCで進めていた作業を、外出先のスマホから引き継いで続けられます。</p></div>
+        <div class="card g3"><span class="no">06</span><h4>ディスパッチ</h4><p>スマホから指示を送ると、自宅やオフィスのデスクトップ版Claudeが作業します。</p></div>
+        <div class="card g3"><span class="no">08</span><h4>サブエージェント</h4><p>「リサーチ担当」「チェック担当」など、役割の違う複数のAIを同時に動かします。</p></div>
+        <div class="card g3"><span class="no">14</span><h4>エージェントビュー</h4><p>同時に動く複数の作業を、1つの画面にまとめて管理します。</p></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3><i style="background:var(--k4)"></i>学習・知識蓄積</h3>
+      <p>作業手順やノウハウをAIが学び、次回以降の効率を上げます。</p>
+      <div class="cards">
+        <div class="card g4"><span class="no">07</span><h4>プロジェクト</h4><p>ルールや背景情報を先に覚えさせ、2回目以降の指示で説明をゼロにします。</p></div>
+        <div class="card g4"><span class="no">10</span><h4>オートメモリー</h4><p>作業中にわかった事実やノウハウをClaudeが自動でメモし、次のタスクに生かします。</p></div>
+        <div class="card g4"><span class="no">15</span><h4>スキルを記録</h4><p>画面を録画して音声で解説するだけで、作業フローをスキルとして登録します。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">機能別の一覧表</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>No.</th><th>機能名</th><th>操作・制御の形態</th><th>主な効果</th></tr></thead>
+        <tbody>
+          <tr><td class="no">1</td><td class="fn">クロード in Chrome</td><td>Webブラウザの直接操作</td><td>ページの読み取りとブラウザ操作の自動化</td></tr>
+          <tr><td class="no">2</td><td class="fn">ルーティーン</td><td>電源オフ時のバックグラウンド実行</td><td>PC停止中も定型タスクが動く</td></tr>
+          <tr><td class="no">3</td><td class="fn">クロード デザイン</td><td>デザイン生成・レイアウト調整</td><td>スライドやLPをプロ品質で自動作成</td></tr>
+          <tr><td class="no">4</td><td class="fn">リモートコントロール</td><td>スマホへの状態引き継ぎ</td><td>移動中もスマホでPC作業を継続</td></tr>
+          <tr><td class="no">5</td><td class="fn">スラッシュゴール</td><td>ゴール指向の自律実行</td><td>目標達成まで試行錯誤して自動完了</td></tr>
+          <tr><td class="no">6</td><td class="fn">ディスパッチ</td><td>スマホ発のPCタスク実行</td><td>遠隔の指示でPC作業を代行</td></tr>
+          <tr><td class="no">7</td><td class="fn">プロジェクト</td><td>事前のコンテキスト・ルール共有</td><td>前提説明のコストをゼロに</td></tr>
+          <tr><td class="no">8</td><td class="fn">サブエージェント</td><td>役割分担した複数AIの並列稼働</td><td>調査と検証を同時に進めて高速化</td></tr>
+          <tr><td class="no">9</td><td class="fn">フック</td><td>イベントトリガー型の自動処理</td><td>決めたタイミングで確実に実行</td></tr>
+          <tr><td class="no">10</td><td class="fn">オートメモリー</td><td>作業結果の自動記録と活用</td><td>学習内容がたまり、次回の精度が上がる</td></tr>
+          <tr><td class="no">11</td><td class="fn">スラッシュループ</td><td>定期的な反復処理</td><td>一定間隔で同じ指示を自動実行</td></tr>
+          <tr><td class="no">12</td><td class="fn">コネクター</td><td>外部ツールとのAPI連携</td><td>Canvaなど外部ツール上のデザインを代行</td></tr>
+          <tr><td class="no">13</td><td class="fn">コンピューターユース</td><td>画面認識・クリック・入力</td><td>視覚情報を伴うアプリ操作を自動化</td></tr>
+          <tr><td class="no">14</td><td class="fn">エージェントビュー</td><td>プロセスの統合モニタリング</td><td>複数エージェントの動きを一元管理</td></tr>
+          <tr><td class="no">15</td><td class="fn">スキルを記録</td><td>画面録画と音声解説による学習</td><td>手順を見せるだけでスキル化</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">組み合わせて得られる効果</h2>
+    <div class="cols">
+      <div class="effect">
+        <h3>指示・説明のコストが大きく減る</h3>
+        <span class="by">プロジェクト ＋ オートメモリー ＋ スキルを記録</span>
+        <p>前提条件の再説明や、手順のマニュアル化が要らなくなります。画面を見せて話すだけでAIが手順を再現できるため、業務の引き継ぎ方が変わります。</p>
+      </div>
+      <div class="effect">
+        <h3>画面に張り付かなくてよくなる</h3>
+        <span class="by">ルーティーン ＋ スラッシュゴール ＋ スラッシュループ ＋ コンピューターユース</span>
+        <p>夜間や離席中でも、目標達成までAIが試行錯誤しながら処理を最後まで進めます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5">導入のおすすめ手順</h2>
+    <div class="steps">
+      <div class="step"><span class="t">まず：導入しやすい機能</span><span>頻度の高い定型作業に、「プロジェクト」や「クロード in Chrome」を使います。</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="step two"><span class="t">次に：高度な自律型自動化</span><span>「サブエージェント」や「スキルを記録」へ、適用範囲を広げます。</span></div>
+    </div>
+  </section>
+
+  <footer>元資料：「AIツール「Claude」主要機能15選とその活用に関するブリーフィング文書」。機能名や挙動は元資料の記述に基づきます。</footer>
+</main>
+</body>
+</html>

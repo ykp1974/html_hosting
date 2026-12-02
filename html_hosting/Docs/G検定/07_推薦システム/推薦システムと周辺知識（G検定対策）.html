@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>推薦システムと周辺知識（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+.header p{
+    color:#94a3b8;
+}
+.section-title{
+    margin:28px 0 12px;
+    color:#38bdf8;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+.card h3{
+    margin-top:0;
+}
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+.compare th{
+    background:#1e293b;
+}
+.compare th,
+.compare td{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    line-height:1.8;
+}
+.arrow{
+    color:#38bdf8;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+.danger{
+    color:#ef4444;
+    font-weight:bold;
+}
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+ul{
+    margin:0;
+    padding-left:18px;
+}
+li{
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>🎯 推薦システムと周辺知識</h1>
+    <p>G検定頻出ポイントまとめ（コンテンツベース・協調フィルタリング・行列分解・コールドスタート）</p>
+</div>
+
+<!-- 2大手法 -->
+<div class="section-title">⭐ 2大推薦手法の比較（最頻出）</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>コンテンツベース</th>
+<th>協調フィルタリング</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>利用データ</td>
+<td>アイテム属性</td>
+<td>ユーザー行動履歴</td>
+</tr>
+<tr>
+<td>コールドスタート</td>
+<td class="highlight">強い</td>
+<td class="danger">弱い</td>
+</tr>
+<tr>
+<td>意外性</td>
+<td>低い</td>
+<td class="highlight">高い</td>
+</tr>
+<tr>
+<td>履歴なし推薦</td>
+<td>◎</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<div class="card" style="margin-top:15px;">
+<p>
+✅ <span class="highlight">サイト公開直後</span>や
+ユーザー行動履歴がない状況では
+<strong>コンテンツベース推薦</strong>が有効
+</p>
+</div>
+
+<!-- コンテンツベース -->
+<div class="section-title">📚 コンテンツベースフィルタリング</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">仕組み</span>
+    <h3>属性情報で推薦</h3>
+    <ul>
+        <li>商品の特徴量を利用</li>
+        <li>過去に好きだった商品に近い商品を推薦</li>
+        <li>映画ジャンルや商品カテゴリが代表例</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">長所</span>
+    <ul>
+        <li>新規ユーザーでも利用可能</li>
+        <li>推薦理由を説明しやすい</li>
+        <li>行動履歴がなくても推薦可能</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">短所</span>
+    <ul>
+        <li>属性データ整備が必要</li>
+        <li>似た商品ばかり推薦</li>
+        <li>発見性・意外性が低い</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 協調 -->
+<div class="section-title">👥 協調フィルタリング</div>
+
+<div class="card">
+<ul>
+<li>購買履歴・閲覧履歴・評価履歴などを利用</li>
+<li>「似た行動をするユーザー」を発見して推薦</li>
+<li>AmazonやNetflixなどで広く利用</li>
+</ul>
+</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">User-Based</span>
+    <h3>ユーザーベース</h3>
+    <p>似たユーザーが好むアイテムを推薦</p>
+</div>
+
+<div class="card">
+    <span class="badge">Item-Based</span>
+    <h3>アイテムベース</h3>
+    <p>似た商品を購入した人に推薦</p>
+</div>
+
+<div class="card">
+    <span class="badge">Matrix Factorization</span>
+    <h3>行列分解</h3>
+    <p>評価行列を潜在特徴へ圧縮</p>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">長所</span>
+    <ul>
+        <li>意外性のある推薦</li>
+        <li>商品知識が不要</li>
+        <li>潜在的な好みを発見できる</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">短所</span>
+    <ul>
+        <li>コールドスタート問題</li>
+        <li>スパース問題</li>
+        <li>履歴データ不足に弱い</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- コールドスタート -->
+<div class="section-title">❄️ コールドスタート問題（超頻出）</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>種類</th>
+<th>内容</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ユーザーコールドスタート</td>
+<td>新規ユーザーで履歴が無い</td>
+<td>人気商品推薦・属性収集</td>
+</tr>
+<tr>
+<td>アイテムコールドスタート</td>
+<td>新規商品で履歴が無い</td>
+<td class="highlight">コンテンツベース推薦</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 行列分解 -->
+<div class="section-title">📊 行列分解（Matrix Factorization）</div>
+
+<div class="card">
+
+<div class="flow">
+
+評価行列
+（ユーザー × アイテム）
+
+<br><span class="arrow">↓</span><br>
+
+低次元へ分解
+
+<br><span class="arrow">↓</span><br>
+
+ユーザー潜在行列
+
+×
+
+アイテム潜在行列
+
+<br><span class="arrow">↓</span><br>
+
+未知評価を予測
+
+</div>
+
+<ul style="margin-top:15px;">
+<li>欠損を含む巨大行列を近似</li>
+<li><span class="highlight">SVD（特異値分解）</span></li>
+<li><span class="highlight">ALS（交互最小二乗法）</span></li>
+<li>Netflix Prizeで有名になった手法</li>
+</ul>
+
+</div>
+
+<!-- ハイブリッド -->
+<div class="section-title">🔀 ハイブリッド推薦</div>
+
+<div class="card">
+
+<div class="flow">
+
+コンテンツベース
+
+＋
+
+協調フィルタリング
+
+<br><span class="arrow">↓</span><br>
+
+互いの弱点を補完
+
+</div>
+
+<p style="margin-top:15px;">
+現代の大規模推薦システムでは両者を組み合わせることが多い。
+</p>
+
+</div>
+
+<!-- 類似度 -->
+<div class="section-title">📐 類似度計算（頻出）</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>指標</th>
+<th>特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>コサイン類似度</b></td>
+<td class="highlight">最頻出。ベクトルの向きを比較</td>
+</tr>
+<tr>
+<td>ユークリッド距離</td>
+<td>直線距離を測る</td>
+</tr>
+<tr>
+<td>ピアソン相関係数</td>
+<td>評価者の癖を補正できる</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 評価 -->
+<div class="section-title">📏 評価指標</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>指標</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision@K</td>
+<td>上位K件の精度</td>
+</tr>
+<tr>
+<td>Recall@K</td>
+<td>好みアイテムの再現率</td>
+</tr>
+<tr>
+<td>NDCG</td>
+<td>順位を考慮した評価</td>
+</tr>
+<tr>
+<td>MAE / RMSE</td>
+<td>評価値予測の誤差</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 試験まとめ -->
+<div class="section-title">✅ G検定頻出まとめ</div>
+
+<div class="flow">
+
+推薦システム
+
+<br><span class="arrow">↓</span><br>
+
+コンテンツベース
+（属性利用）
+
+<br><span class="arrow">↓</span><br>
+
+協調フィルタリング
+（行動履歴利用）
+
+<br><span class="arrow">↓</span><br>
+
+コールドスタート問題
+
+<br><span class="arrow">↓</span><br>
+
+行列分解
+（SVD・ALS）
+
+<br><span class="arrow">↓</span><br>
+
+コサイン類似度
+
+<br><span class="arrow">↓</span><br>
+
+Precision@K
+Recall@K
+NDCG
+
+</div>
+
+<div class="footer">
+G検定では「コンテンツベース vs 協調フィルタリング」「コールドスタート問題」「行列分解（SVD）」「コサイン類似度」「NDCG」の組み合わせが特に頻出です。
+</div>
+
+</div>
+
+</body>
+</html>

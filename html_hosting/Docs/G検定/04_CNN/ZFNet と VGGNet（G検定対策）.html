@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZFNet と VGGNet（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+
+.header p{
+    color:#94a3b8;
+}
+
+.section-title{
+    margin:28px 0 12px;
+    font-size:1.2rem;
+    color:#38bdf8;
+    font-weight:bold;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+
+.card h3{
+    margin-top:0;
+    color:#f8fafc;
+}
+
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+ul{
+    margin:0;
+    padding-left:18px;
+}
+
+li{
+    margin:6px 0;
+}
+
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+
+.compare th{
+    background:#1e293b;
+}
+
+.compare th,
+.compare td{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.arrow{
+    color:#38bdf8;
+    font-weight:bold;
+    font-size:1.4rem;
+}
+
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>🧠 ZFNet と VGGNet</h1>
+    <p>G検定頻出アーキテクチャまとめ（CNN進化の流れ）</p>
+</div>
+
+<!-- ZFNet -->
+<div class="section-title">🏆 ZFNet（2013年 ILSVRC優勝）</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="badge">2013 Winner</span>
+        <h3>ZFNetとは？</h3>
+        <ul>
+            <li><b>開発者：</b>Matthew Zeiler / Rob Fergus</li>
+            <li><b>所属：</b>ニューヨーク大学（NYU）</li>
+            <li>AlexNetを改良したCNN</li>
+            <li>ILSVRC2013優勝</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <span class="badge">最大の特徴</span>
+        <h3>Deconvolutionによる可視化</h3>
+        <ul>
+            <li>CNN内部の特徴マップを画像として再構成</li>
+            <li>「CNNが何を見ているか」を確認可能</li>
+            <li>AlexNetの問題点を発見</li>
+            <li>フィルタサイズやStrideを改良</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <span class="badge">キーワード</span>
+        <h3>試験ポイント</h3>
+        <ul>
+            <li><span class="highlight">Deconvolution</span></li>
+            <li><span class="highlight">CNN内部可視化</span></li>
+            <li>Explainable AIの先駆け</li>
+        </ul>
+    </div>
+</div>
+
+<!-- VGG -->
+<div class="section-title">📚 VGGNet（2014年 ILSVRC 2位）</div>
+
+<div class="grid">
+    <div class="card">
+        <span class="badge">Oxford VGG</span>
+        <h3>概要</h3>
+        <ul>
+            <li>Visual Geometry Groupが開発</li>
+            <li>ILSVRC2014で2位</li>
+            <li>優勝はGoogLeNet</li>
+            <li>シンプルな構造で研究用途に普及</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <span class="badge">特徴</span>
+        <h3>3×3畳み込みを大量に利用</h3>
+        <ul>
+            <li>小さいフィルタを積み重ねる</li>
+            <li>受容野を維持</li>
+            <li>パラメータ削減</li>
+            <li>非線形性が増え表現力向上</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <span class="badge">転移学習で有名</span>
+        <h3>実運用</h3>
+        <ul>
+            <li>VGG16が定番</li>
+            <li>特徴抽出器として優秀</li>
+            <li>学習済みモデルが豊富</li>
+        </ul>
+    </div>
+</div>
+
+<!-- 3x3比較 -->
+<div class="section-title">🔍 なぜ3×3フィルタを重ねるのか？</div>
+
+<div class="card">
+<table class="compare">
+<thead>
+<tr>
+<th>構成</th>
+<th>受容野</th>
+<th>パラメータ数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5×5 × 1</td>
+<td>5×5</td>
+<td>25</td>
+</tr>
+<tr>
+<td><b>3×3 × 2</b></td>
+<td><b>5×5</b></td>
+<td class="highlight"><b>18</b></td>
+</tr>
+<tr>
+<td>7×7 × 1</td>
+<td>7×7</td>
+<td>49</td>
+</tr>
+<tr>
+<td><b>3×3 × 3</b></td>
+<td><b>7×7</b></td>
+<td class="highlight"><b>27</b></td>
+</tr>
+</tbody>
+</table>
+
+<p style="margin-top:15px;">
+✅ 同じ受容野を確保しながらパラメータ数を削減できる<br>
+✅ 層を重ねるため表現力も高まる
+</p>
+</div>
+
+<!-- バリアント -->
+<div class="section-title">📦 VGGの代表モデル</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>VGG16</h3>
+        <p>16層</p>
+        <p><span class="highlight">最も有名</span></p>
+    </div>
+
+    <div class="card">
+        <h3>VGG19</h3>
+        <p>19層</p>
+        <p>より深い構造</p>
+    </div>
+
+    <div class="card">
+        <h3>弱点</h3>
+        <ul>
+            <li>約1.38億パラメータ</li>
+            <li>全結合層が巨大</li>
+            <li>計算コストが高い</li>
+        </ul>
+    </div>
+</div>
+
+<!-- 周辺知識 -->
+<div class="section-title">🎓 周辺知識（頻出）</div>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>1×1畳み込み</h3>
+        <ul>
+            <li>空間サイズは維持</li>
+            <li>チャネル数だけ変更</li>
+            <li>GoogLeNetで利用</li>
+            <li>次元圧縮に重要</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>受容野（Receptive Field）</h3>
+        <ul>
+            <li>出力1画素が参照する入力範囲</li>
+            <li>深い層ほど広がる</li>
+            <li>大局的特徴を学習可能</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Batch Normalization</h3>
+        <ul>
+            <li>2015年提案</li>
+            <li>学習を安定化</li>
+            <li>学習速度向上</li>
+            <li>ResNet以降で標準化</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- 転移学習 -->
+<div class="section-title">🚀 転移学習とファインチューニング</div>
+
+<div class="grid">
+    <div class="card">
+        <h3>転移学習</h3>
+        <p>学習済み重みを初期値として利用し、少量データで効率よく学習。</p>
+    </div>
+
+    <div class="card">
+        <h3>ファインチューニング</h3>
+        <p>学習済みモデルを新しいタスク向けに再学習する手法。</p>
+    </div>
+
+    <div class="card">
+        <h3>VGGが人気の理由</h3>
+        <p>構造がシンプルで転移学習のベースモデルとして長年利用されている。</p>
+    </div>
+</div>
+
+<!-- 比較 -->
+<div class="section-title">⚔️ ZFNet vs VGGNet</div>
+
+<div class="card">
+<table class="compare">
+<thead>
+<tr>
+<th>項目</th>
+<th>ZFNet</th>
+<th>VGGNet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>年</td>
+<td>2013</td>
+<td>2014</td>
+</tr>
+<tr>
+<td>ILSVRC</td>
+<td>優勝</td>
+<td>2位</td>
+</tr>
+<tr>
+<td>開発</td>
+<td>Zeiler・Fergus</td>
+<td>Oxford VGG</td>
+</tr>
+<tr>
+<td>特徴</td>
+<td>Deconvolution可視化</td>
+<td>3×3畳み込み積層</td>
+</tr>
+<tr>
+<td>キーワード</td>
+<td>CNN内部可視化</td>
+<td>転移学習の定番</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- 試験まとめ -->
+<div class="section-title">✅ G検定頻出ポイント</div>
+
+<div class="flow">
+ZFNet<br>
+CNN内部を可視化するモデル
+<br><span class="arrow">↓</span><br>
+
+VGGNet<br>
+3×3畳み込みを積み重ねる
+<br><span class="arrow">↓</span><br>
+
+GoogLeNet<br>
+1×1畳み込み + GAP
+<br><span class="arrow">↓</span><br>
+
+ResNet<br>
+Batch Normalization が標準化
+</div>
+
+<div class="footer">
+G検定では「ZFNet＝可視化」「VGG＝3×3フィルタの積層」「1×1畳み込み」「受容野」「転移学習」の組み合わせで出題されることが多い。
+</div>
+
+</div>
+
+</body>
+</html>

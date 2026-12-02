@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI開発における契約と法律 | サマリ</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-card: #1a1d27;
+      --bg-card-hover: #222633;
+      --border: #2d3348;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+      --orange: #fb923c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    section { margin-bottom: 2.5rem; }
+
+    h2 {
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      margin: 1.3rem 0 0.6rem;
+    }
+
+    p, li { color: var(--text); margin-bottom: 0.5rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover { background: var(--bg-card-hover); }
+    .card.highlight { border-left: 4px solid var(--accent); }
+    .card.green { border-left: 4px solid var(--green); }
+    .card.yellow { border-left: 4px solid var(--yellow); }
+    .card.red { border-left: 4px solid var(--red); }
+    .card.purple { border-left: 4px solid var(--purple); }
+    .card.orange { border-left: 4px solid var(--orange); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: #252a3a;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(96, 165, 250, 0.05); }
+
+    ul { padding-left: 1.35rem; margin: 0.5rem 0 0.8rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+
+    .tag-blue { background: rgba(96, 165, 250, 0.2); color: var(--accent); }
+    .tag-green { background: rgba(52, 211, 153, 0.2); color: var(--green); }
+    .tag-yellow { background: rgba(251, 191, 36, 0.2); color: var(--yellow); }
+    .tag-red { background: rgba(248, 113, 113, 0.2); color: var(--red); }
+    .tag-purple { background: rgba(167, 139, 250, 0.2); color: var(--purple); }
+    .tag-orange { background: rgba(251, 146, 60, 0.2); color: var(--orange); }
+    .tag-cyan { background: rgba(34, 211, 238, 0.2); color: var(--cyan); }
+
+    .note {
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: #93c5fd;
+    }
+
+    .warning {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: #fca5a5;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .summary-item h4 {
+      font-size: 0.93rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-item p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.4rem; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 0.55rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI開発における契約と法律</h1>
+      <p>G検定対策向け 要点サマリ</p>
+    </header>
+
+    <!-- 1. NDA -->
+    <section>
+      <h2>1. 秘密保持契約（NDA） <span class="tag tag-red">頻出</span></h2>
+      <div class="card highlight">
+        <p><strong>定義</strong>：情報を共有する当事者間で、その情報を第三者に漏らさないことを約束する契約。</p>
+      </div>
+
+      <h3>締結のタイミング（頻出）</h3>
+      <div class="note">
+        情報を開示し合う<strong>前（開発の初期）</strong>に結ぶのが原則
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>タイミング</th>
+            <th>適切か？</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>開発開始前・打ち合わせ前</td>
+            <td><span class="tag tag-green">✅ 正しい</span></td>
+          </tr>
+          <tr>
+            <td>開発途中</td>
+            <td><span class="tag tag-yellow">△ 遅すぎる可能性</span>（すでに情報が漏れているリスク）</td>
+          </tr>
+          <tr>
+            <td>開発完了後</td>
+            <td><span class="tag tag-red">❌ 意味をなさない</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card">
+        <p><strong>NDAで保護される情報の例</strong></p>
+        <ul>
+          <li>技術情報・ソースコード・アルゴリズム</li>
+          <li>顧客データ・ビジネス戦略</li>
+          <li>学習データ・モデルの重み</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. 主な契約の種類 -->
+    <section>
+      <h2>2. AI開発に関わる主な契約の種類 <span class="tag tag-red">頻出</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>契約</th>
+            <th>目的</th>
+            <th>タイミング</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>秘密保持契約（NDA）</td>
+            <td>情報漏えいの防止</td>
+            <td>開発の最初期</td>
+          </tr>
+          <tr>
+            <td>準委任契約</td>
+            <td>作業・役務の提供（成果物の納品義務なし）</td>
+            <td>開発・保守フェーズ</td>
+          </tr>
+          <tr>
+            <td>請負契約</td>
+            <td>成果物の完成・納品義務あり</td>
+            <td>開発フェーズ</td>
+          </tr>
+          <tr>
+            <td>利用規約・使用許諾（ライセンス）</td>
+            <td>AIツール・データの利用条件を定める</td>
+            <td>利用開始時</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>準委任 vs 請負（頻出）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>準委任契約</th>
+            <th>請負契約</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>成果物の完成義務</strong></td>
+            <td>なし</td>
+            <td>あり</td>
+          </tr>
+          <tr>
+            <td><strong>責任範囲</strong></td>
+            <td>善管注意義務（誠実に作業する）</td>
+            <td>瑕疵担保責任（バグがあれば修正義務）</td>
+          </tr>
+          <tr>
+            <td><strong>AI開発での用途</strong></td>
+            <td>要件が不明確な探索的開発・保守運用</td>
+            <td>仕様が明確な開発・納品物がある場合</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. 著作権とAI -->
+    <section>
+      <h2>3. 著作権とAI <span class="tag tag-red">頻出</span></h2>
+
+      <h3>学習データと著作権</h3>
+      <div class="card green">
+        <ul>
+          <li>著作物をAI学習に使うこと：日本では<strong>2018年の著作権法改正</strong>により、情報解析（機械学習）目的の複製は<strong>原則許容</strong></li>
+          <li>ただし公式に禁止されているデータ（利用規約で機械学習禁止など）は対象外</li>
+        </ul>
+      </div>
+
+      <h3>AIが生成したコンテンツの著作権</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ケース</th>
+            <th>著作権の帰属</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>人間が創作的に関与してAIを道具として使った場合</td>
+            <td><span class="tag tag-green">人間（使用者）に著作権あり</span></td>
+          </tr>
+          <tr>
+            <td>AIが完全に自律的に生成した場合</td>
+            <td><span class="tag tag-red">著作権は発生しない</span>（現行法では）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. 個人情報保護法との接続 -->
+    <section>
+      <h2>4. 個人情報保護法とAI開発（前トピックとの接続）</h2>
+      <div class="card yellow">
+        <ul>
+          <li>学習データに個人情報が含まれる場合、利用目的に「AI学習」が含まれているか確認が必要</li>
+          <li>委託先（開発会社など）にデータを渡す場合も安全管理措置が必要</li>
+          <li>第三者提供には原則として本人同意が必要</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. AI開発ガイドラインと倫理 -->
+    <section>
+      <h2>5. AI開発ガイドラインと倫理 <span class="tag tag-red">G検定頻出</span></h2>
+
+      <h3>日本政府・関連機関のガイドライン</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>文書</th>
+            <th>発行元</th>
+            <th>内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI原則（人間中心のAI社会原則）</td>
+            <td>内閣府</td>
+            <td>人間中心・安全・公平・透明性など7原則</td>
+          </tr>
+          <tr>
+            <td>AI利活用ガイドライン</td>
+            <td>総務省</td>
+            <td>AI利用者向けの指針</td>
+          </tr>
+          <tr>
+            <td>AI開発ガイドライン</td>
+            <td>経済産業省</td>
+            <td>開発者向けの指針</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>国際的な原則（頻出）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>組織</th>
+            <th>文書</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OECD</td>
+            <td>AI原則（2019年）：包括性・透明性・説明可能性・ロバスト性・説明責任</td>
+          </tr>
+          <tr>
+            <td>UNESCO</td>
+            <td>AI倫理勧告（2021年）</td>
+          </tr>
+          <tr>
+            <td>EU</td>
+            <td>AI規制法（AI Act）：リスクベースアプローチ</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. AIリスク分類 -->
+    <section>
+      <h2>6. AIリスク分類（EU AI法の考え方）（参考）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>リスクレベル</th>
+            <th>例</th>
+            <th>規制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-red">容認不可能なリスク</span></td>
+            <td>社会的スコアリング・サブリミナル操作</td>
+            <td>禁止</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-orange">高リスク</span></td>
+            <td>採用・医療診断・インフラ管理</td>
+            <td>厳格な要件・審査</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">限定的リスク</span></td>
+            <td>チャットボット・ディープフェイク</td>
+            <td>透明性義務</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">最小リスク</span></td>
+            <td>スパムフィルター・AIゲーム</td>
+            <td>規制なし</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- まとめ -->
+    <section>
+      <h2>まとめ（G検定頻出ポイント）</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <h4>NDAのタイミング</h4>
+          <p>開発の最初期（情報共有の前）に締結</p>
+        </div>
+        <div class="summary-item">
+          <h4>準委任契約</h4>
+          <p>成果物の完成義務なし・探索的開発向け</p>
+        </div>
+        <div class="summary-item">
+          <h4>請負契約</h4>
+          <p>成果物の完成義務あり・仕様が明確な開発向け</p>
+        </div>
+        <div class="summary-item">
+          <h4>AI学習と著作権</h4>
+          <p>日本では原則許容（利用規約違反は除く）</p>
+        </div>
+        <div class="summary-item">
+          <h4>AI自律生成コンテンツ</h4>
+          <p>現行法では著作権が発生しない</p>
+        </div>
+        <div class="summary-item">
+          <h4>内閣府AI原則</h4>
+          <p>人間中心・安全・公平・透明性・イノベーション促進</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      G検定対策メモ | ダークテーマサマリ
+    </footer>
+  </div>
+</body>
+</html>

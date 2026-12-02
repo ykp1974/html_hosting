@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLダイバージェンスと周辺知識（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+.header p{
+    color:#94a3b8;
+}
+.section-title{
+    margin:28px 0 12px;
+    color:#38bdf8;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+.card h3{
+    margin-top:0;
+}
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+.compare th{
+    background:#1e293b;
+}
+.compare th,
+.compare td{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    line-height:1.8;
+}
+.formula{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:16px;
+    text-align:center;
+    font-family:Consolas, monospace;
+    font-size:1.1rem;
+    overflow:auto;
+}
+.arrow{
+    color:#38bdf8;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+.danger{
+    color:#ef4444;
+    font-weight:bold;
+}
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+ul{
+    margin:0;
+    padding-left:18px;
+}
+li{
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>📊 KLダイバージェンスと周辺知識</h1>
+    <p>G検定頻出ポイントまとめ（エントロピー・交差エントロピー・KL・JS・VAE）</p>
+</div>
+
+<!-- 情報理論 -->
+<div class="section-title">📖 情報理論の基礎</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>指標</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>エントロピー</b></td>
+<td>確率分布の不確かさ（平均情報量）</td>
+</tr>
+<tr>
+<td><b>交差エントロピー</b></td>
+<td>真の分布Pを予測分布Qで近似したときの情報量</td>
+</tr>
+<tr>
+<td><b>KLダイバージェンス</b></td>
+<td>2つの確率分布の違い</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>エントロピー</h3>
+<div class="formula">
+H(P) = −Σ P(x) log P(x)
+</div>
+<p>不確実性が大きいほどエントロピーも大きい。</p>
+</div>
+
+<div class="card">
+<h3>交差エントロピー</h3>
+<div class="formula">
+H(P,Q) = −Σ P(x) log Q(x)
+</div>
+<p>分類問題で最もよく使われる損失関数。</p>
+</div>
+
+<div class="card">
+<h3>KLダイバージェンス</h3>
+<div class="formula">
+KL(P||Q) = Σ P(x) log(P(x)/Q(x))
+</div>
+<p>真の分布Pと予測分布Qの差を測る。</p>
+</div>
+
+</div>
+
+<!-- KL性質 -->
+<div class="section-title">⭐ KLダイバージェンスの性質（頻出）</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>性質</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>非負性</td>
+<td>KL(P||Q) ≥ 0</td>
+</tr>
+<tr>
+<td>最小値</td>
+<td>P = Q のとき0</td>
+</tr>
+<tr>
+<td>非対称性</td>
+<td>KL(P||Q) ≠ KL(Q||P)</td>
+</tr>
+<tr>
+<td>非距離</td>
+<td>三角不等式が成立しない</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<div class="card" style="margin-top:15px;">
+<p class="warning">
+⚠️ KLダイバージェンスは「距離」に見えるが、
+対称ではないため数学的な距離ではない。
+</p>
+</div>
+
+<!-- 関係 -->
+<div class="section-title">🔗 エントロピーとの関係（超重要）</div>
+
+<div class="flow">
+
+交差エントロピー
+
+<br><span class="arrow">−</span><br>
+
+エントロピー
+
+<br><span class="arrow">＝</span><br>
+
+KLダイバージェンス
+
+</div>
+
+<div class="card" style="margin-top:15px;">
+
+<div class="formula">
+KL(P||Q) = H(P,Q) − H(P)
+</div>
+
+<ul style="margin-top:15px;">
+<li>H(P) は固定値（定数）</li>
+<li><span class="highlight">交差エントロピー最小化 ≒ KL最小化</span></li>
+<li>分類問題で交差エントロピーが使われる理由</li>
+</ul>
+
+</div>
+
+<!-- 関連指標 -->
+<div class="section-title">📊 関連する情報量指標</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>指標</th>
+<th>意味</th>
+<th>対称性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KLダイバージェンス</td>
+<td>2分布の違い</td>
+<td class="danger">非対称</td>
+</tr>
+<tr>
+<td>JSダイバージェンス</td>
+<td>KLを対称化したもの</td>
+<td class="highlight">対称</td>
+</tr>
+<tr>
+<td>相互情報量</td>
+<td>変数間の依存関係</td>
+<td>－</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- JS -->
+<div class="section-title">⚖️ JSダイバージェンス</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">特徴</span>
+    <ul>
+        <li>KLの対称化版</li>
+        <li>常に0以上</li>
+        <li>有限値を持つ</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">GAN</span>
+    <ul>
+        <li>GAN理論の基礎</li>
+        <li>生成分布と真の分布の差を表現</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">発展形</span>
+    <ul>
+        <li>WGANではJSを利用しない</li>
+        <li>Wasserstein距離を採用</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 応用 -->
+<div class="section-title">🤖 機械学習での応用</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>場面</th>
+<th>使われ方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分類問題</td>
+<td>交差エントロピー損失</td>
+</tr>
+<tr>
+<td>VAE</td>
+<td>潜在分布を正規分布へ近づける</td>
+</tr>
+<tr>
+<td>知識蒸留</td>
+<td>教師モデルと生徒モデルの分布を一致させる</td>
+</tr>
+<tr>
+<td>PPO</td>
+<td>方策変化量の制約</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- ソフトマックス -->
+<div class="section-title">🎯 ソフトマックスと交差エントロピー</div>
+
+<div class="flow">
+
+ニューラルネット出力
+
+<br><span class="arrow">↓</span><br>
+
+Softmax
+
+<br><span class="arrow">↓</span><br>
+
+確率分布へ変換
+
+<br><span class="arrow">↓</span><br>
+
+Cross Entropy
+
+<br><span class="arrow">↓</span><br>
+
+KL最小化
+
+</div>
+
+<div class="card" style="margin-top:15px;">
+<ul>
+<li>Softmax：出力を確率化</li>
+<li>One-Hotラベルと比較</li>
+<li>交差エントロピーで学習</li>
+</ul>
+</div>
+
+<!-- VAE -->
+<div class="section-title">🧠 VAEとの関係（頻出）</div>
+
+<div class="card">
+
+<div class="flow">
+
+入力
+
+<br><span class="arrow">↓</span><br>
+
+Encoder
+
+<br><span class="arrow">↓</span><br>
+
+潜在変数 z
+
+<br><span class="arrow">↓</span><br>
+
+KL Divergence
+
+<br><span class="arrow">↓</span><br>
+
+正規分布に近づける
+
+<br><span class="arrow">↓</span><br>
+
+Decoder
+
+</div>
+
+<p style="margin-top:15px;">
+VAEでは復元誤差に加えて
+<span class="highlight">KLダイバージェンスを正則化項</span>
+として利用する。
+</p>
+
+</div>
+
+<!-- まとめ -->
+<div class="section-title">✅ G検定頻出まとめ</div>
+
+<div class="flow">
+
+エントロピー
+（不確実性）
+
+<br><span class="arrow">↓</span><br>
+
+交差エントロピー
+（分類損失）
+
+<br><span class="arrow">↓</span><br>
+
+KLダイバージェンス
+（分布差）
+
+<br><span class="arrow">↓</span><br>
+
+KL ≥ 0
+P=Qで0
+
+<br><span class="arrow">↓</span><br>
+
+非対称
+距離ではない
+
+<br><span class="arrow">↓</span><br>
+
+JSダイバージェンス
+（対称版）
+
+<br><span class="arrow">↓</span><br>
+
+VAE・GAN・知識蒸留
+で活用
+
+</div>
+
+<div class="footer">
+G検定では「KL(P||Q) ≠ KL(Q||P)」「交差エントロピー = KL + エントロピー」「JSダイバージェンスは対称」「VAEはKLを正則化項として利用」が特に頻出です。
+</div>
+
+</div>
+
+</body>
+</html>

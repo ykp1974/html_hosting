@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プーリング・サブサンプリング｜G検定要点まとめ</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans JP", sans-serif;
+    background: #f4f6fa;
+    color: #263247;
+    line-height: 1.7;
+    margin: 0;
+    padding: 24px;
+  }
+  .container {
+    max-width: 900px;
+    margin: auto;
+  }
+  header {
+    background: #243b63;
+    color: white;
+    padding: 26px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 25px; }
+  header p { margin: 0; color: #dce6f7; }
+  h2 {
+    font-size: 20px;
+    border-left: 5px solid #4778c7;
+    padding-left: 12px;
+    margin-top: 30px;
+  }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 14px 0;
+    box-shadow: 0 2px 8px #172b4d12;
+  }
+  .tag {
+    display: inline-block;
+    background: #e7efff;
+    color: #2856a0;
+    border-radius: 20px;
+    padding: 3px 11px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .highlight {
+    color: #2057a5;
+    font-weight: bold;
+  }
+  .warning {
+    background: #fff5e6;
+    border-left: 4px solid #e8a13a;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .pool {
+    text-align: center;
+    background: #f5f8ff;
+    padding: 15px;
+    border-radius: 10px;
+  }
+  .matrix {
+    display: grid;
+    grid-template-columns: repeat(2, 42px);
+    gap: 5px;
+    justify-content: center;
+    margin: 12px;
+  }
+  .cell {
+    background: #dce8fb;
+    padding: 8px;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+  .result {
+    font-size: 24px;
+    color: #2057a5;
+    font-weight: bold;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 12px;
+    border: 1px solid #dce2eb;
+    text-align: left;
+  }
+  th { background: #eaf0fa; }
+  .exam {
+    background: #eaf4ff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+  }
+  .exam li { margin: 8px 0; }
+  footer {
+    text-align: center;
+    color: #7b8798;
+    margin-top: 30px;
+    font-size: 12px;
+  }
+  @media(max-width:600px) {
+    body { padding: 12px; }
+    .grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 21px; }
+    table { font-size: 12px; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <span class="tag">G検定対策</span>
+  <h1>プーリング・サブサンプリング</h1>
+  <p>CNNにおける特徴マップの縮小と代表的な手法を理解する</p>
+</header>
+
+<h2>1. サブサンプリング層（ダウンサンプリング）</h2>
+<div class="card">
+  <p><strong>概要</strong></p>
+  特徴マップの空間サイズ（縦・横）を小さくし、データ量を減らす処理。
+
+  <p><strong>主なメリット</strong></p>
+  <ul>
+    <li>計算量・メモリ使用量の削減</li>
+    <li>過学習の抑制</li>
+    <li>微小な位置ズレに対する頑健性の向上</li>
+  </ul>
+  <div class="warning">
+    <strong>試験ポイント：</strong>
+    プーリングだけでなく、畳み込み層の<strong>ストライドを大きくする</strong>ことでもダウンサンプリングできる。
+  </div>
+</div>
+
+<h2>2. 最大値プーリング（Max Pooling）</h2>
+<div class="card">
+  <span class="tag">最大値を残す</span>
+  <p>指定領域内の最大値を出力する手法。</p>
+  <div class="grid">
+    <div class="pool">
+      <strong>入力（2×2）</strong>
+      <div class="matrix">
+        <div class="cell">1</div><div class="cell">3</div>
+        <div class="cell">2</div><div class="cell">8</div>
+      </div>
+    </div>
+    <div class="pool">
+      <strong>出力</strong>
+      <p class="result">8</p>
+      <small>最大値を抽出</small>
+    </div>
+  </div>
+  <ul>
+    <li>強い特徴を残しやすい</li>
+    <li>画像認識でよく使われる</li>
+    <li>学習パラメータは不要</li>
+    <li>強いノイズの影響を受けやすい場合がある</li>
+  </ul>
+</div>
+
+<h2>3. 平均値プーリング（Average Pooling）</h2>
+<div class="card">
+  <span class="tag">平均値で集約</span>
+  <p>指定領域内の平均値を出力する手法。</p>
+  <div class="grid">
+    <div class="pool">
+      <strong>入力（2×2）</strong>
+      <div class="matrix">
+        <div class="cell">1</div><div class="cell">3</div>
+        <div class="cell">2</div><div class="cell">8</div>
+      </div>
+    </div>
+    <div class="pool">
+      <strong>出力</strong>
+      <p class="result">3.5</p>
+      <small>(1+3+2+8) ÷ 4</small>
+    </div>
+  </div>
+  <ul>
+    <li>領域全体の情報をなめらかに集約</li>
+    <li>学習パラメータは不要</li>
+    <li>局所的な強い特徴は平均化されやすい</li>
+  </ul>
+</div>
+
+<h2>4. Max Pooling と Average Pooling の比較</h2>
+<table>
+  <tr>
+    <th>比較項目</th>
+    <th>Max Pooling</th>
+    <th>Average Pooling</th>
+  </tr>
+  <tr>
+    <td>計算方法</td>
+    <td>最大値</td>
+    <td>平均値</td>
+  </tr>
+  <tr>
+    <td>特徴</td>
+    <td>強い特徴を抽出</td>
+    <td>領域全体を集約</td>
+  </tr>
+  <tr>
+    <td>局所的な特徴</td>
+    <td>残りやすい</td>
+    <td>平均化されやすい</td>
+  </tr>
+  <tr>
+    <td>学習パラメータ</td>
+    <td>不要</td>
+    <td>不要</td>
+  </tr>
+</table>
+
+<h2>5. Global Average Pooling（GAP）</h2>
+<div class="card">
+  <span class="tag">特徴マップ全体を平均化</span>
+  <p>
+    各特徴マップの縦・横すべての値を平均し、
+    <strong>1チャネルにつき1つの値</strong>にまとめる手法。
+  </p>
+  <p class="highlight">例：7×7の特徴マップ → 1つの値</p>
+  <ul>
+    <li>全結合層の削減に役立つ</li>
+    <li>モデルのパラメータ数を抑制</li>
+    <li>過学習の抑制につながる</li>
+  </ul>
+  <div class="warning">
+    <strong>重要：</strong>
+    通常のプーリングは局所領域を集約するが、GAPは特徴マップ全体を平均化する。
+  </div>
+</div>
+
+<h2>6. G検定・重要ポイントまとめ</h2>
+<div class="exam">
+  <ol>
+    <li><strong>サブサンプリング：</strong>特徴マップの縦・横サイズを縮小する。</li>
+    <li><strong>Max Pooling：</strong>領域内の最大値を取り出す。</li>
+    <li><strong>Average Pooling：</strong>領域内の平均値を取り出す。</li>
+    <li><strong>共通点：</strong>どちらも学習パラメータは不要。</li>
+    <li><strong>ストライド：</strong>大きくすることでもサイズを縮小できる。</li>
+    <li><strong>GAP：</strong>特徴マップ全体を平均化し、全結合層の削減に役立つ。</li>
+  </ol>
+</div>
+
+<footer>
+  G検定 学習用まとめ｜CNN・プーリング・サブサンプリング
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゼロショット学習と汎化・周辺知識 | サマリ</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-card: #1a1d27;
+      --bg-card-hover: #222633;
+      --border: #2d3348;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: #3b82f6;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--cyan);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    p, li {
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1.2rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .card.highlight {
+      border-left: 4px solid var(--accent);
+    }
+
+    .card.green { border-left: 4px solid var(--green); }
+    .card.yellow { border-left: 4px solid var(--yellow); }
+    .card.red { border-left: 4px solid var(--red); }
+    .card.purple { border-left: 4px solid var(--purple); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: #252a3a;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(96, 165, 250, 0.05);
+    }
+
+    ul {
+      padding-left: 1.4rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 0.3rem;
+    }
+
+    .tag-blue { background: rgba(96, 165, 250, 0.2); color: var(--accent); }
+    .tag-green { background: rgba(52, 211, 153, 0.2); color: var(--green); }
+    .tag-yellow { background: rgba(251, 191, 36, 0.2); color: var(--yellow); }
+    .tag-red { background: rgba(248, 113, 113, 0.2); color: var(--red); }
+    .tag-purple { background: rgba(167, 139, 250, 0.2); color: var(--purple); }
+
+    .example {
+      background: #161b27;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .example strong {
+      color: var(--cyan);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+    }
+
+    .summary-item h4 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.5rem; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 0.6rem 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ゼロショット学習と汎化・周辺知識</h1>
+      <p>G検定対策向け 要点サマリ</p>
+    </header>
+
+    <!-- 1. 汎化の基本 -->
+    <section>
+      <h2>汎化（Generalization）の基本</h2>
+      <div class="card highlight">
+        <p><strong>汎化</strong>とは、訓練データで学習したモデルが、<span class="tag tag-blue">未知のデータ</span>に対しても正しく予測できる能力のことです。</p>
+      </div>
+
+      <h3>通常の汎化</h3>
+      <div class="card">
+        <p>訓練データと<strong>同じカテゴリ</strong>の新しいサンプルを識別します。</p>
+        <div class="example">
+          例：「猫・犬・車」で学習 → 見たことのない新しい猫の画像を正しく「猫」と識別<br>
+          → これは普通の機械学習モデルの汎化能力の話
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 学習パターンの全体像 -->
+    <section>
+      <h2>学習パターンの全体像（頻出の区別）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>手法</th>
+            <th>訓練時のクラス</th>
+            <th>テスト時のクラス</th>
+            <th>パラメータ更新</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-blue">通常の汎化</span></td>
+            <td>クラス A・B・C</td>
+            <td>A・B・C の新サンプル</td>
+            <td>更新あり（訓練済み）</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">Zero-shot Learning</span></td>
+            <td>クラス A・B・C</td>
+            <td>未知クラス D・E</td>
+            <td><strong>更新なし</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">Few-shot Learning</span></td>
+            <td>クラス A・B・C</td>
+            <td>D・E（少数例あり）</td>
+            <td>少数例で更新</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-purple">One-shot Learning</span></td>
+            <td>クラス A・B・C</td>
+            <td>D・E（1例のみ）</td>
+            <td>1例で更新</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">Transfer Learning</span></td>
+            <td>大規模データ</td>
+            <td>新タスク</td>
+            <td>更新あり（ファインチューニング）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. Zero-shot Learning -->
+    <section>
+      <h2>Zero-shot Learning（ZSL）の詳細</h2>
+      <div class="card green">
+        <p><strong>仕組み</strong>：クラスそのものを学習しなくても、<span class="tag tag-green">クラスの属性情報（意味的記述）</span>を橋渡しにして識別します。</p>
+      </div>
+
+      <h3>具体例</h3>
+      <div class="example">
+        <strong>訓練済み</strong>：馬（4本足・茶色）、シマウマ（4本足・しま模様）<br>
+        <strong>未知クラス</strong>：「シロサイ（4本足・角あり・灰色）」<br>
+        → 属性情報から識別できる
+      </div>
+
+      <h3>属性情報の種類</h3>
+      <ul>
+        <li>視覚的属性（色・形・大きさ）</li>
+        <li>意味的属性（動物か植物か・生息地など）</li>
+        <li>単語ベクトル（Word2Vecなどの言語的類似性）</li>
+      </ul>
+    </section>
+
+    <!-- 4. LLMにおけるZero-shot -->
+    <section>
+      <h2>LLMにおけるZero-shot（近年の頻出文脈）</h2>
+      <div class="card">
+        <p>GPT系モデルでは、タスクの説明文だけを与えて解かせることを<strong>Zero-shot prompting</strong>と呼びます。これはZSLの考え方の拡張です。</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>手法</th>
+            <th>説明</th>
+            <th>例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">Zero-shot prompting</span></td>
+            <td>例示なしで指示だけ与える</td>
+            <td>「以下を日本語に翻訳してください：...」</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">Few-shot prompting</span></td>
+            <td>少数の例示を与える</td>
+            <td>例文2〜3つ ＋ 本問</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-purple">Chain-of-Thought (CoT)</span></td>
+            <td>推論ステップを明示させる</td>
+            <td>「順を追って考えてください」</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. メタ学習 -->
+    <section>
+      <h2>メタ学習（Meta-Learning）</h2>
+      <div class="card purple">
+        <p><strong>定義</strong>：「学習の仕方を学習する」手法。Few-shot / One-shot / Zero-shot Learningの基盤になります。</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>手法</th>
+            <th>内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>MAML</strong><br><small>（Model-Agnostic Meta-Learning）</small></td>
+            <td>少数例から素早く適応できる初期パラメータを学習する</td>
+          </tr>
+          <tr>
+            <td><strong>Prototypical Networks</strong></td>
+            <td>各クラスの代表ベクトル（プロトタイプ）との距離で分類する</td>
+          </tr>
+          <tr>
+            <td><strong>Siamese Networks</strong></td>
+            <td>2つの入力が同じクラスかどうかを学習する</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. 汎化と過学習・未学習 -->
+    <section>
+      <h2>汎化と過学習・未学習の関係（頻出）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>状態</th>
+            <th>訓練誤差</th>
+            <th>テスト誤差</th>
+            <th>状態の名前</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>理想</td>
+            <td>低い</td>
+            <td>低い</td>
+            <td><span class="tag tag-green">汎化できている</span></td>
+          </tr>
+          <tr>
+            <td>過学習</td>
+            <td>低い</td>
+            <td>高い</td>
+            <td><span class="tag tag-red">Overfitting</span>（訓練データに過度に適合）</td>
+          </tr>
+          <tr>
+            <td>未学習</td>
+            <td>高い</td>
+            <td>高い</td>
+            <td><span class="tag tag-yellow">Underfitting</span>（モデルが単純すぎる）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>過学習の対策</h3>
+      <div class="card red">
+        <ul>
+          <li>正則化（L1・L2・ドロップアウト）</li>
+          <li>データ拡張</li>
+          <li>Early Stopping（検証誤差が上がり始めたら学習を止める）</li>
+          <li>モデルの複雑さを下げる</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. バイアスとバリアンス -->
+    <section>
+      <h2>バイアスとバリアンスのトレードオフ（頻出）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>バイアス（偏り）</th>
+            <th>バリアンス（分散）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>意味</strong></td>
+            <td>予測の系統的なズレ</td>
+            <td>データが変わると予測がどれだけ変わるか</td>
+          </tr>
+          <tr>
+            <td><strong>高い場合</strong></td>
+            <td><span class="tag tag-yellow">未学習</span></td>
+            <td><span class="tag tag-red">過学習</span></td>
+          </tr>
+          <tr>
+            <td><strong>モデル複雑さ</strong></td>
+            <td>単純なモデルでは高い</td>
+            <td>複雑なモデルでは高い</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card highlight">
+        <p><strong>トレードオフ</strong>：バイアスを下げるとバリアンスが上がり、逆も然りです。最適なバランスを見つけることが重要です。</p>
+      </div>
+    </section>
+
+    <!-- 8. データリーケージ -->
+    <section>
+      <h2>データリーケージとの接続（Q14の予告）</h2>
+      <div class="card yellow">
+        <p><strong>データリーケージ</strong>：検証・テストデータの情報が訓練データに漏れ込む問題です。</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>種類</th>
+            <th>内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ターゲットリーケージ</td>
+            <td>予測したい情報が説明変数に含まれている</td>
+          </tr>
+          <tr>
+            <td>時系列リーケージ</td>
+            <td>未来のデータで過去を学習してしまう</td>
+          </tr>
+          <tr>
+            <td>前処理リーケージ</td>
+            <td>正規化などの前処理に検証データが混入する</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">結果：検証時の精度は高いが、実運用では精度が出ない（→ Q14の正解の根拠）</p>
+    </section>
+
+    <!-- 9. 量子化・プルーニング -->
+    <section>
+      <h2>量子化・プルーニングとゼロショットの接続（Q12との接続）</h2>
+      <div class="card">
+        <p>ゼロショット学習では<strong>大規模な事前学習モデル</strong>が前提になります。<br>
+        その大規模モデルをエッジデバイスで動かすために：</p>
+        <ul>
+          <li><span class="tag tag-blue">量子化</span>：重みのビット数を削減（Q12の答え）</li>
+          <li><span class="tag tag-purple">プルーニング</span>：不要な重みを削除</li>
+          <li><span class="tag tag-green">蒸留</span>：大モデルの知識を小モデルに転移</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- まとめ -->
+    <section>
+      <h2>まとめポイント</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <h4>通常の汎化</h4>
+          <p>同じカテゴリの未知サンプルを識別（普通の機械学習）</p>
+        </div>
+        <div class="summary-item">
+          <h4>Zero-shot Learning</h4>
+          <p>未知クラスを属性情報を手がかりに識別。パラメータ更新なし</p>
+        </div>
+        <div class="summary-item">
+          <h4>Few-shot Learning</h4>
+          <p>少数例から適応。メタ学習と組み合わせが多い</p>
+        </div>
+        <div class="summary-item">
+          <h4>過学習</h4>
+          <p>訓練誤差低・テスト誤差高。バリアンスが高い状態</p>
+        </div>
+        <div class="summary-item">
+          <h4>バイアス・バリアンストレードオフ</h4>
+          <p>単純モデル → 高バイアス<br>複雑モデル → 高バリアンス</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      G検定対策メモ | ダークテーマサマリ
+    </footer>
+  </div>
+</body>
+</html>

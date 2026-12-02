@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エキスパートシステムと周辺知識</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: single reading column. Definition and structure first, then the two famous
+   systems, the bottleneck that ended the boom, related terms, and the three booms last. */
+:root{
+  --bg:#f4f2f3; --surface:#ffffff; --ink:#201a1d; --muted:#625a5e; --line:#ddd6d9;
+  --accent:#8c2f47; --accent-soft:#f6e4e9;
+  --mark:#7a5a0e; --mark-soft:#f9f0d8;
+  --cool:#2c5e86; --cool-soft:#e0ebf3;
+  --font-display:"Noto Serif JP",serif;
+  --font-body:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#171315; --surface:#221c1f; --ink:#ece5e8; --muted:#b0a4a9; --line:#352c30;
+    --accent:#eb97ab; --accent-soft:#3a1f28;
+    --mark:#dcb55f; --mark-soft:#332a12;
+    --cool:#86b8dc; --cool-soft:#192b38; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171315; --surface:#221c1f; --ink:#ece5e8; --muted:#b0a4a9; --line:#352c30;
+  --accent:#eb97ab; --accent-soft:#3a1f28;
+  --mark:#dcb55f; --mark-soft:#332a12;
+  --cool:#86b8dc; --cool-soft:#192b38; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.8;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.4;margin:0}
+h1{font-size:clamp(1.4rem,4.4vw,1.95rem)}
+h2{font-size:1.2rem;padding-bottom:8px;border-bottom:2px solid var(--accent);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .tag{font-family:var(--font-body);font-size:.74rem;font-weight:700;color:var(--mark);background:var(--mark-soft);border-radius:999px;padding:1px 10px;white-space:nowrap}
+h2 .sub{font-family:var(--font-body);font-size:.78rem;font-weight:400;color:var(--muted)}
+h3{font-size:1.02rem}
+p{margin:0}
+.lead{color:var(--muted);font-size:.95rem;max-width:66ch}
+section{display:flex;flex-direction:column;gap:14px}
+.def{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.def .headline{font-family:var(--font-display);font-size:1.12rem;font-weight:700}
+.def .when{font-size:.88rem;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto auto;gap:10px;align-items:stretch}
+.box{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--cool);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:.89rem}
+.box .t{font-family:var(--font-display);font-size:1rem}
+.box p{color:var(--muted)}
+.box.out{border-top-color:var(--accent);justify-content:center;text-align:center;font-family:var(--font-display);font-size:1rem}
+.arrow{align-self:center;color:var(--muted);font-size:1.25rem}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.term,td.name{font-weight:700;white-space:nowrap}
+td.when{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.rate{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.rate h3{font-size:.98rem}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 3em;gap:10px;align-items:center}
+.bar .track{background:var(--line);border-radius:999px;height:12px;overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.bar.human .fill{background:var(--cool)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;font-size:.91rem}
+.card .who{font-size:.78rem;color:var(--muted)}
+.card ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.card .eg{background:var(--accent-soft);border-radius:6px;padding:8px 10px;font-size:.87rem}
+.card.cool{border-left-color:var(--cool)}
+.card.cool .eg{background:var(--cool-soft)}
+.limits{background:var(--mark-soft);border-left:5px solid var(--mark);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.limits ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+.limits strong{color:var(--ink)}
+.booms{display:flex;flex-direction:column;gap:10px}
+.boom{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:7.5em 1fr;gap:4px 16px;font-size:.9rem}
+.boom .no{font-family:var(--font-display);font-size:1rem;grid-row:span 3}
+.boom .no small{display:block;font-family:var(--font-body);font-size:.78rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.boom .kw{font-weight:700}
+.boom .lim{color:var(--muted)}
+.boom.now{border-color:var(--accent);background:var(--accent-soft)}
+footer{font-size:.8rem;color:var(--muted)}
+@media (max-width:620px){
+  .flow{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);justify-self:center}
+  .boom{grid-template-columns:1fr}
+  .boom .no{grid-row:auto}
+}
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>エキスパートシステムと周辺知識</h1>
+    <p class="lead">G検定対策のまとめ。第2次AIブームの中心技術と、その限界から第3次ブームへのつながりまでを整理しました。</p>
+  </header>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">エキスパートシステム</h2>
+    <div class="def">
+      <span class="headline">専門家の知識をコンピュータに取り込み、専門家のように推論・判断させるシステム</span>
+      <span class="when">第2次AIブーム（1980年代）の中心技術</span>
+    </div>
+    <div class="flow">
+      <div class="box"><span class="t">知識ベース</span><p>if-thenルールとして蓄えた専門家の知識。</p></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="box"><span class="t">推論エンジン</span><p>ルールを使って結論を導く仕組み。</p></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="box out">結論</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">代表的なシステム <span class="tag">頻出</span></h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>システム</th><th>時期</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="name">DENDRAL</td><td class="when">1960年代</td><td>ファイゲンバウムらが開発。質量分析から未知の有機化合物を特定する。最初のエキスパートシステム。</td></tr>
+          <tr><td class="name">MYCIN</td><td class="when">1970年代</td><td>血液の感染症を診断し抗生物質を提案。約500ルールを持つ。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rate">
+      <h3>MYCINの正答率</h3>
+      <div class="bars">
+        <div class="bar"><span>MYCIN</span><span class="track"><span class="fill" style="width:69%"></span></span><b>約69%</b></div>
+        <div class="bar human"><span>専門医</span><span class="track"><span class="fill" style="width:80%"></span></span><b>約80%</b></div>
+      </div>
+      <p class="lead">専門医には届かなかった点が問われます。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">限界：知識獲得のボトルネック</h2>
+    <div class="limits">
+      <ul>
+        <li>専門家にインタビューして知識を聞き出し、ルールとして書き出す必要がある</li>
+        <li>専門家の知識は<strong>暗黙知</strong>が多く、言葉にしにくい</li>
+        <li>知識が増えるとルール同士が矛盾し、保守が難しい</li>
+        <li>常識のような曖昧な知識は記述しきれない</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">知識表現</h2>
+    <h3>意味ネットワーク</h3>
+    <p class="lead">概念をノード、関係をリンクで表す知識表現。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>関係</th><th>意味</th><th>例</th><th>推移律</th></tr></thead>
+        <tbody>
+          <tr><td class="term">is-a</td><td>継承（〜は〜の一種）</td><td>哺乳類 is-a 動物</td><td>成り立つ</td></tr>
+          <tr><td class="term">part-of</td><td>属性（〜は〜の一部）</td><td>車輪 part-of 車</td><td>成り立つとは限らない</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>オントロジー</h3>
+    <p class="lead">概念の定義と関係を体系的にまとめたもの。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>種類</th><th>考え方</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td class="term">ヘビーウェイト</td><td>人間が哲学的に正しく定義する（時間がかかる）</td><td>Cyc</td></tr>
+          <tr><td class="term">ライトウェイト</td><td>コンピュータで自動的・効率的に構築する</td><td>Webマイニング、ワトソン</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5">関連プロジェクトとシステム</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Cyc（サイク）</h3>
+        <span class="who">ダグラス・レナート／1984年開始</span>
+        <p>人間の常識をすべて書き込もうとするプロジェクト。現在も継続中。</p>
+      </div>
+      <div class="card">
+        <h3>IBM ワトソン</h3>
+        <span class="who">2011年</span>
+        <p>クイズ番組「ジェパディ!」で人間のチャンピオンに勝利。</p>
+        <ul>
+          <li>Wikipediaなどから<strong>ライトウェイトオントロジー</strong>で知識を構築</li>
+          <li>質問の意味を理解せず、関連する答えを高速に検索している</li>
+        </ul>
+      </div>
+      <div class="card cool">
+        <h3>東ロボくん</h3>
+        <span class="who">国立情報学研究所が中心／2011年開始</span>
+        <p>東大合格を目指すAI。読解力の壁で、2016年に東大合格の目標を断念。</p>
+      </div>
+      <div class="card cool">
+        <h3>ELIZA（イライザ）</h3>
+        <span class="who">ジョセフ・ワイゼンバウム／1966年</span>
+        <p>パターンに当てはめて返すだけの対話プログラム。それでも人間らしく感じさせた。</p>
+        <div class="eg">この錯覚を<strong>イライザ効果</strong>という。</div>
+      </div>
+      <div class="card cool">
+        <h3>第五世代コンピュータプロジェクト</h3>
+        <span class="who">通商産業省／1982年から</span>
+        <p>推論を高速に処理するコンピュータを目指した国家プロジェクト。実用化に至らず。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s6">
+    <h2 id="s6">AIブームの整理</h2>
+    <div class="booms">
+      <div class="boom">
+        <span class="no">第1次<small>1950〜60年代</small></span>
+        <span class="kw">推論・探索</span>
+        <span class="lim">限界：トイ・プロブレムしか解けない</span>
+      </div>
+      <div class="boom">
+        <span class="no">第2次<small>1980年代</small></span>
+        <span class="kw">知識（エキスパートシステム）</span>
+        <span class="lim">限界：知識獲得のボトルネック</span>
+      </div>
+      <div class="boom now">
+        <span class="no">第3次<small>2000年代〜</small></span>
+        <span class="kw">機械学習・ディープラーニング</span>
+        <span class="lim">データから特徴量を自動で学習して壁を越える</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>元資料のまとめに基づいて作成。</footer>
+</main>
+</body>
+</html>

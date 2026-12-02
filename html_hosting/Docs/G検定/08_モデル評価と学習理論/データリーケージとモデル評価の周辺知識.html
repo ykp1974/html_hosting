@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>データリーケージとモデル評価の周辺知識 | サマリ</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-card: #1a1d27;
+      --bg-card-hover: #222633;
+      --border: #2d3348;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: #3b82f6;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+      --orange: #fb923c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--cyan);
+      margin: 1.4rem 0 0.7rem;
+    }
+
+    p, li {
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .card.highlight { border-left: 4px solid var(--accent); }
+    .card.green { border-left: 4px solid var(--green); }
+    .card.yellow { border-left: 4px solid var(--yellow); }
+    .card.red { border-left: 4px solid var(--red); }
+    .card.purple { border-left: 4px solid var(--purple); }
+    .card.orange { border-left: 4px solid var(--orange); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: #252a3a;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(96, 165, 250, 0.05);
+    }
+
+    ul {
+      padding-left: 1.35rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+
+    .tag-blue { background: rgba(96, 165, 250, 0.2); color: var(--accent); }
+    .tag-green { background: rgba(52, 211, 153, 0.2); color: var(--green); }
+    .tag-yellow { background: rgba(251, 191, 36, 0.2); color: var(--yellow); }
+    .tag-red { background: rgba(248, 113, 113, 0.2); color: var(--red); }
+    .tag-purple { background: rgba(167, 139, 250, 0.2); color: var(--purple); }
+    .tag-orange { background: rgba(251, 146, 60, 0.2); color: var(--orange); }
+    .tag-cyan { background: rgba(34, 211, 238, 0.2); color: var(--cyan); }
+
+    .example, .code-block {
+      background: #161b27;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 0.8rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-family: "SF Mono", "Consolas", "Monaco", monospace;
+      line-height: 1.6;
+    }
+
+    .code-block .ng {
+      color: var(--red);
+    }
+
+    .code-block .ok {
+      color: var(--green);
+    }
+
+    .code-block strong {
+      color: var(--cyan);
+    }
+
+    .warning {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: #fca5a5;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .summary-item h4 {
+      font-size: 0.93rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-item p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.45rem; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 0.55rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>データリーケージとモデル評価の周辺知識</h1>
+      <p>G検定対策向け 要点サマリ</p>
+    </header>
+
+    <!-- 1. データリーケージとは -->
+    <section>
+      <h2>データリーケージとは</h2>
+      <div class="card red">
+        <p>本来使ってはいけない情報（<strong>検証・テストデータ</strong>）が訓練プロセスに漏れ込む問題です。</p>
+        <p style="margin-top: 0.6rem; color: var(--text-muted);">
+          結果：検証精度が実力以上に高く出る → <span class="tag tag-red">本番導入後に精度が大幅に低下</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. リーケージの種類 -->
+    <section>
+      <h2>リーケージの種類</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>種類</th>
+            <th>内容</th>
+            <th>例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-red">ターゲットリーケージ</span></td>
+            <td>予測したい情報が説明変数に含まれている</td>
+            <td>「入院日数」で「入院するか」を予測</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-orange">時系列リーケージ</span></td>
+            <td>未来のデータを使って過去を予測</td>
+            <td>株価予測で翌日データが混入</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">前処理リーケージ</span></td>
+            <td>正規化の際に検証データを参照</td>
+            <td>全データの平均・標準偏差で正規化</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-purple">重複リーケージ</span></td>
+            <td>同じサンプルが訓練・検証の両方に含まれる</td>
+            <td>分割前に重複を除去していない</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. 正しい前処理のフロー -->
+    <section>
+      <h2>正しい前処理のフロー（頻出）</h2>
+
+      <div class="card red">
+        <h3 style="margin-top: 0; color: var(--red);">NG（前処理リーケージが起きる）</h3>
+        <div class="code-block">
+          <span class="ng">全データ → [標準化] → [分割] → 訓練・検証</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <h3 style="margin-top: 0; color: var(--green);">OK</h3>
+        <div class="code-block">
+          <span class="ok">全データ → [分割] → 訓練データだけで統計量を計算（fit）</span><br>
+          <span class="ok">　　　　　　　　 → 訓練・検証データに適用（transform）</span>
+        </div>
+        <p style="margin-top: 0.8rem; font-size: 0.92rem;">
+          → <strong>fitは訓練データのみ</strong>。transformは全データに適用。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. データ分割と検証手法 -->
+    <section>
+      <h2>データ分割と検証手法（頻出）</h2>
+
+      <h3>ホールドアウト法</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>データ</th>
+            <th>役割</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>訓練データ</td>
+            <td>モデルのパラメータを学習</td>
+          </tr>
+          <tr>
+            <td>検証データ</td>
+            <td>ハイパーパラメータのチューニング</td>
+          </tr>
+          <tr>
+            <td>テストデータ</td>
+            <td>最終評価。<strong>一度だけ使う</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="warning">
+        ⚠️ テストデータをモデル改良に使う → <strong>テストリーケージ</strong>
+      </div>
+
+      <h3>k分割交差検証（k-fold CV）</h3>
+      <div class="card">
+        <p>データをk個に分割。k−1個で学習・1個で検証をk回繰り返す。<br>
+        k回のスコアの平均を性能評価とする。</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>種類</th>
+            <th>特徴</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-blue">k-fold</span></td>
+            <td>標準的な手法</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">Stratified k-fold</span></td>
+            <td>クラスの比率を保つ（不均衡データに有効）</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-orange">Time Series Split</span></td>
+            <td>常に過去→未来の方向で分割（時系列データ向け）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. 評価指標（分類） -->
+    <section>
+      <h2>評価指標（分類）（頻出）</h2>
+
+      <h3>混同行列</h3>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>予測：正例</th>
+            <th>予測：負例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>実際：正例</strong></td>
+            <td><span class="tag tag-green">TP（真陽性）</span></td>
+            <td><span class="tag tag-red">FN（偽陰性）</span></td>
+          </tr>
+          <tr>
+            <td><strong>実際：負例</strong></td>
+            <td><span class="tag tag-yellow">FP（偽陽性）</span></td>
+            <td><span class="tag tag-blue">TN（真陰性）</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>主要指標</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指標</th>
+            <th>式</th>
+            <th>意味</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>正解率（Accuracy）</td>
+            <td>(TP+TN) ÷ 全体</td>
+            <td>不均衡データでは不適切</td>
+          </tr>
+          <tr>
+            <td>適合率（Precision）</td>
+            <td>TP ÷ (TP+FP)</td>
+            <td>正例予測のうち本当に正例の割合</td>
+          </tr>
+          <tr>
+            <td>再現率（Recall）</td>
+            <td>TP ÷ (TP+FN)</td>
+            <td>本当の正例のうち正例と予測できた割合</td>
+          </tr>
+          <tr>
+            <td>F1 Score</td>
+            <td>2 × P × R ÷ (P+R)</td>
+            <td>PrecisionとRecallの調和平均</td>
+          </tr>
+          <tr>
+            <td>AUC-ROC</td>
+            <td>ROC曲線の下の面積</td>
+            <td>閾値によらない総合的な識別能力</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. PrecisionとRecallの使い分け -->
+    <section>
+      <h2>PrecisionとRecallの使い分け</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>重視</th>
+            <th>用途例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">Recall重視</span></td>
+            <td>がん検診（見逃しを減らしたい）</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">Precision重視</span></td>
+            <td>スパムフィルター（誤検知を減らしたい）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. 過学習・未学習の診断 -->
+    <section>
+      <h2>過学習・未学習の診断</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>状態</th>
+            <th>訓練誤差</th>
+            <th>検証誤差</th>
+            <th>対策</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">理想</span></td>
+            <td>低</td>
+            <td>低</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-red">過学習</span></td>
+            <td>低</td>
+            <td>高</td>
+            <td>正則化・ドロップアウト・データ増加</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">未学習</span></td>
+            <td>高</td>
+            <td>高</td>
+            <td>モデルの複雑化・特徴量の追加</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8. ハイパーパラメータとモデルパラメータ -->
+    <section>
+      <h2>ハイパーパラメータとモデルパラメータ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>モデルパラメータ</th>
+            <th>ハイパーパラメータ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>決め方</strong></td>
+            <td>学習で自動的に決まる</td>
+            <td>人間が事前に設定</td>
+          </tr>
+          <tr>
+            <td><strong>例</strong></td>
+            <td>重み・バイアス</td>
+            <td>学習率・層数・バッチサイズ</td>
+          </tr>
+          <tr>
+            <td><strong>調整</strong></td>
+            <td>勾配降下法</td>
+            <td>グリッドサーチ・ベイズ最適化</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- まとめ -->
+    <section>
+      <h2>まとめ</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <h4>データリーケージ</h4>
+          <p>検証精度が高く出て本番で失敗。前処理・時系列・ターゲットに注意</p>
+        </div>
+        <div class="summary-item">
+          <h4>fit / transform</h4>
+          <p>fitは訓練データのみ、transformは全データに適用</p>
+        </div>
+        <div class="summary-item">
+          <h4>テストデータ</h4>
+          <p>最後に一度だけ使う。改良に使うとテストリーケージ</p>
+        </div>
+        <div class="summary-item">
+          <h4>Stratified k-fold</h4>
+          <p>不均衡データ向け。クラス比率を保つ</p>
+        </div>
+        <div class="summary-item">
+          <h4>Time Series Split</h4>
+          <p>時系列データ向け。過去→未来の方向を守る</p>
+        </div>
+        <div class="summary-item">
+          <h4>Precision vs Recall</h4>
+          <p>Recall重視（見逃し回避） / Precision重視（誤検知回避）</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      G検定対策メモ | ダークテーマサマリ
+    </footer>
+  </div>
+</body>
+</html>

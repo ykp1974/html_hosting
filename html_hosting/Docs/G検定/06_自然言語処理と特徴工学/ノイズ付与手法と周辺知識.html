@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>ノイズ付与手法と周辺知識｜G検定対策</title>
+<style>
+:root{
+ --bg:#090d18;--panel:#111a2b;--panel2:#162238;--line:#263651;
+ --text:#e8eef9;--muted:#9baac2;--cyan:#5ee7e0;--blue:#78aaff;
+ --violet:#b69aff;--amber:#ffc66d;--red:#ff8795;--green:#8ee6b2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,#182c4b 0,transparent 38%),radial-gradient(ellipse at 92% 12%,#202047 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+.page{max-width:1120px;margin:auto;padding:34px 22px 60px}
+.hero{position:relative;overflow:hidden;border:1px solid #355071;background:linear-gradient(120deg,#12243d,#182c49 55%,#28234b);border-radius:22px;padding:34px 38px;box-shadow:0 18px 55px #0007}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #7be7e455;border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 28px #7be7e410,0 0 0 58px #7be7e408}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:800}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:10px 0 12px;max-width:800px}
+.hero p{color:#c3d1e7;margin:0;max-width:800px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tags span{font-size:11px;color:#d8e8fb;border:1px solid #7892b866;background:#ffffff08;border-radius:99px;padding:4px 10px}
+section{margin-top:30px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#163b55;border:1px solid #34718b;color:var(--cyan);font-size:13px;font-weight:900}
+h2{font-size:21px;margin:0;letter-spacing:.01em}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#141f33,#101827);border:1px solid var(--line);border-radius:15px;padding:18px 20px;box-shadow:0 7px 20px #0002}
+.card h3{font-size:16px;margin:0 0 7px;color:#f1f5ff}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.card.accent-cyan{border-top:3px solid var(--cyan)}
+.card.accent-violet{border-top:3px solid var(--violet)}
+.card.accent-amber{border-top:3px solid var(--amber)}
+.card.accent-red{border-top:3px solid var(--red)}
+table{width:100%;border-collapse:collapse;background:#111a2a;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #26354c;vertical-align:top}
+th{background:#1a2940;color:#b9cbe4;font-weight:800}
+td{color:#cbd6e7}
+td:first-child{font-weight:750;color:#f0f5ff;width:25%}
+tr:last-child td{border-bottom:0}
+.key{color:var(--cyan);font-weight:800}
+.purple{color:var(--violet);font-weight:800}
+.amber{color:var(--amber);font-weight:800}
+.callout{border:1px solid #276a70;background:linear-gradient(110deg,#10333b,#122536);border-left:4px solid var(--cyan);padding:14px 17px;border-radius:11px;margin-top:13px;font-size:14px;color:#d7e8f1}
+.callout.warn{border-color:#76532b;border-left-color:var(--amber);background:linear-gradient(110deg,#382a18,#211d1b)}
+.callout.pink{border-color:#71404f;border-left-color:var(--red);background:linear-gradient(110deg,#351d2b,#211b2a)}
+.diagram{background:#0e1726;border:1px solid #2b3c57;border-radius:16px;padding:20px;margin-top:13px}
+.diagram-title{font-size:14px;color:var(--muted);font-weight:800;margin-bottom:13px}
+.pipeline{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.node{min-width:120px;text-align:center;padding:11px 13px;border-radius:10px;background:#192942;border:1px solid #385475;color:#e5f0ff;font-size:13px;font-weight:750}
+.node.noise{background:#342817;border-color:#89602d;color:#ffdb9b}
+.node.encode{background:#12313c;border-color:#287b82;color:#aaf4ed}
+.node.decode{background:#29203f;border-color:#7055a0;color:#d5c4ff}
+.arrow{color:var(--cyan);font-weight:900;font-size:20px}
+.down{color:var(--violet);text-align:center;font-size:20px;line-height:1.3}
+.restore{text-align:center;margin-top:7px;color:#d8e2f3;font-size:13px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.compare .card{padding:19px}
+.compare .card h3{font-size:18px}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800}
+.badge{display:inline-block;padding:3px 8px;border-radius:6px;background:#183c42;color:var(--cyan);font-size:11px;font-weight:800;margin-left:6px}
+.badge.v{background:#302448;color:#d0baff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.pair .card{min-height:115px}
+.footer{margin-top:30px;border:1px solid #344766;border-radius:17px;background:linear-gradient(130deg,#15243a,#1b1e38);padding:22px 24px}
+.footer h2{font-size:18px;margin-bottom:12px;color:#f4f7ff}
+.footer ul{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:7px 24px;font-size:14px;color:#d0dced}
+.footer li::marker{color:var(--cyan)}
+.note{text-align:right;color:#71829d;font-size:11px;margin-top:18px}
+@media(max-width:720px){.page{padding:18px 13px 40px}.hero{padding:26px 22px}.grid,.compare,.pair{grid-template-columns:1fr}table{font-size:12px}th,td{padding:9px 10px}.footer ul{grid-template-columns:1fr}.pipeline{gap:5px}.node{min-width:105px}.head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+ <div class="eyebrow">G検定対策 / MACHINE LEARNING</div>
+ <h1>ノイズ付与手法と<br>周辺知識</h1>
+ <p>入力データに意図的な揺らぎを与えることで、現実のノイズに強いモデルを学習する。データ拡張・正則化・DAE・敵対的ロバスト性の関係を整理する。</p>
+ <div class="tags"><span>TEXT AUGMENTATION</span><span>REGULARIZATION</span><span>DENOISING AUTOENCODER</span><span>ROBUSTNESS</span></div>
+</header>
+
+<section>
+ <div class="head"><span class="num">01</span><div><h2>ノイズ付与の位置づけ</h2><div class="sub">「意味を保つ言い換え」と「入力の揺れを模倣する変換」</div></div></div>
+ <div class="grid">
+  <div class="card accent-cyan"><h3>Paraphrasing</h3><p>意味をできるだけ維持したまま、別の表現に変換する。表現の多様性を学習させる。</p></div>
+  <div class="card accent-amber"><h3>Noise Injection</h3><p>誤字・語順の乱れ・欠落などを意図的に加える。実際の入力に含まれる揺らぎを模倣する。</p></div>
+ </div>
+ <div class="callout"><strong class="key">狙い：</strong> ノイズ入りデータでも正しく処理できるように学習し、未知の入力変化に対する<strong>ロバスト性（頑健性）</strong>を高める。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">02</span><div><h2>テキストのノイズ付与手法</h2><div class="sub">どのような現実の入力トラブルを再現しているか</div></div></div>
+ <table>
+  <thead><tr><th>手法</th><th>処理内容</th><th>模倣する現象</th></tr></thead>
+  <tbody>
+   <tr><td>スペルエラー追加</td><td>誤字・入力ミスをランダムに加える</td><td>タイポ・変換ミス</td></tr>
+   <tr><td>ランダムシャッフル</td><td>単語の順序をランダムに入れ替える</td><td>語順の乱れ・OCRエラー</td></tr>
+   <tr><td>ランダム削除</td><td>単語をランダムに削除する</td><td>情報の欠落・ノイズ</td></tr>
+   <tr><td>ランダム挿入</td><td>ランダムな位置に単語を挿入する</td><td>余分な語の混入</td></tr>
+  </tbody>
+ </table>
+ <div class="callout warn"><strong class="amber">試験ポイント：</strong> ランダム削除はEDA（Easy Data Augmentation）の構成手法の1つ。ノイズ付与は、現実の入力揺れへの耐性を学習させる目的で使われる。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">03</span><div><h2>正則化としてのノイズ付与</h2><div class="sub">入力データだけでなく、モデル内部にもノイズを加える</div></div></div>
+ <table>
+  <thead><tr><th>手法</th><th>適用場所</th><th>仕組み</th></tr></thead>
+  <tbody>
+   <tr><td>ドロップアウト</td><td>隠れ層</td><td>学習時にニューロンをランダムに無効化する</td></tr>
+   <tr><td>Token Dropout / DropWord</td><td>入力テキスト</td><td>単語をランダムにマスク、または削除する</td></tr>
+   <tr><td>Gaussian Noise追加</td><td>入力・中間層</td><td>ガウス分布に従うノイズを加える</td></tr>
+  </tbody>
+ </table>
+ <div class="pair" style="margin-top:13px">
+  <div class="card accent-violet"><h3>データ拡張の役割</h3><p>学習データのバリエーションを増やし、さまざまな入力パターンに対応させる。</p></div>
+  <div class="card accent-cyan"><h3>正則化の役割</h3><p>特定の入力や特徴への過度な依存を抑え、過学習を防ぐ。</p></div>
+ </div>
+ <div class="callout">ノイズ付与は、<strong class="key">データ拡張</strong>と<strong class="key">正則化（過学習防止）</strong>の両方の役割を持つ。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">04</span><div><h2>Denoising Autoencoder（DAE）</h2><div class="sub">ノイズを含む入力から、元のクリーンな入力を復元する</div></div></div>
+ <div class="card accent-cyan">
+  <h3>基本概念</h3>
+  <p>入力に意図的にノイズを加え、そのノイズ入りデータから元のクリーンなデータを復元するように学習するオートエンコーダ。</p>
+ </div>
+ <div class="diagram">
+  <div class="diagram-title">DAEの処理フロー</div>
+  <div class="pipeline">
+   <div class="node">元テキスト<br><small>Clean Input</small></div><span class="arrow">→</span>
+   <div class="node noise">ノイズ付与<br><small>Corruption</small></div><span class="arrow">→</span>
+   <div class="node">ノイズ入り<br>テキスト</div><span class="arrow">→</span>
+   <div class="node encode">エンコーダ<br><small>Encoder</small></div>
+  </div>
+  <div class="down">↓</div>
+  <div class="pipeline"><div class="node decode">潜在表現<br><small>Latent</small></div><span class="arrow">→</span><div class="node decode">デコーダ<br><small>Decoder</small></div><span class="arrow">→</span><div class="node">復元テキスト<br><small>Reconstruction</small></div></div>
+  <div class="restore">学習目標：復元テキストを元のクリーンな入力に近づける</div>
+ </div>
+ <div class="grid" style="margin-top:13px">
+  <div class="card"><h3>ノイズの例</h3><p>単語削除・シャッフル・マスキングなど。入力を意図的に壊して学習に使う。</p></div>
+  <div class="card"><h3>関連モデル</h3><p>BERTのMasked LMはDAEの考え方に近い。BARTはDAEを事前学習に活用する代表例。</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="head"><span class="num">05</span><div><h2>Masked LM（BERT）とDAE</h2><div class="sub">どちらも入力を壊すが、ノイズの与え方と学習目標が異なる</div></div></div>
+ <table>
+  <thead><tr><th>比較軸</th><th>Masked LM（BERT）</th><th>DAE</th></tr></thead>
+  <tbody>
+   <tr><td>ノイズの種類</td><td>[MASK]トークンで単語を置換</td><td>削除・シャッフル・置換など多様</td></tr>
+   <tr><td>目的</td><td>マスクされた単語を予測</td><td>元のクリーンな入力を復元</td></tr>
+   <tr><td>構造</td><td>双方向Transformer（BERT）</td><td>エンコーダ・デコーダ構造が代表的</td></tr>
+  </tbody>
+ </table>
+ <div class="compare" style="margin-top:13px">
+  <div class="card accent-violet"><div class="label">BERT / MLM</div><h3>隠した箇所を当てる</h3><p>文中の一部を[MASK]に置き換え、その元のトークンを予測する。</p></div>
+  <div class="card accent-cyan"><div class="label">DAE</div><h3>壊れた入力を復元する</h3><p>ノイズを含む入力全体から、元のクリーンなデータを再構成する。</p></div>
+ </div>
+ <div class="callout warn"><strong class="amber">整理：</strong> BERTのMasked LMはDAEと考え方が近いものの、一般的なDAEと完全に同一ではない。試験では「MASKした単語の予測」と「クリーンな入力の復元」を区別する。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">06</span><div><h2>テキストと画像の対応関係</h2><div class="sub">ノイズ付与・マスキングの考え方は画像にも存在する</div></div></div>
+ <table>
+  <thead><tr><th>テキスト側</th><th>画像側</th><th>共通する考え方</th></tr></thead>
+  <tbody>
+   <tr><td>スペルエラー追加</td><td>Gaussian Noise</td><td>入力にランダムなノイズを加える</td></tr>
+   <tr><td>ランダム削除</td><td>Cutout / Random Erasing</td><td>一部の情報を欠落させる</td></tr>
+   <tr><td>シャッフル</td><td>Jigsaw Puzzle</td><td>部分の配置・順序を乱す</td></tr>
+   <tr><td>Masked LM（BERT）</td><td><strong class="key">MAE</strong>（Masked Autoencoder）</td><td>一部を隠し、隠された情報を学習する</td></tr>
+  </tbody>
+ </table>
+ <div class="callout"><strong class="key">MAE：</strong> 画像の一部パッチをマスクし、エンコーダ・デコーダを通じて元画像を再構成する自己教師あり学習手法。テキストのMasked LMと「一部を隠して予測・復元する」という発想が対応する。</div>
+</section>
+
+<section>
+ <div class="head"><span class="num">07</span><div><h2>敵対的ロバスト性（Adversarial Attack）</h2><div class="sub">通常のノイズ付与とは異なる、モデルを欺くことを狙った摂動</div></div></div>
+ <div class="card accent-red">
+  <h3>Adversarial Attack（敵対的攻撃）</h3>
+  <p>人間にはほとんど分からないほど小さな摂動を入力に加え、モデルに誤分類などを起こさせる攻撃。</p>
+ </div>
+ <div class="grid" style="margin-top:13px">
+  <div class="card"><h3>テキストへの攻撃</h3><p>文字の置き換え、スペースの挿入など、見た目や意味を大きく変えない微小な変更。</p></div>
+  <div class="card"><h3>画像への攻撃</h3><p>画像のピクセルに人間には気づきにくい微小なノイズを加える。</p></div>
+ </div>
+ <div class="callout pink"><strong style="color:var(--red)">対策：Adversarial Training</strong><br>敵対的サンプルを学習データに含め、摂動が加わった入力に対しても正しく予測できるように訓練する。</div>
+</section>
+
+<div class="footer">
+ <h2>試験直前チェック｜キーワードを即答</h2>
+ <ul>
+  <li>スペルエラー追加：タイポ・変換ミスを模倣</li>
+  <li>ランダムシャッフル：語順の乱れを模倣</li>
+  <li>ランダム削除：情報欠落を模倣／EDAの一手法</li>
+  <li>ドロップアウト：隠れ層のニューロンをランダム無効化</li>
+  <li>ノイズ付与：データ拡張＋正則化</li>
+  <li>DAE：ノイズ入り入力からクリーンな入力を復元</li>
+  <li>BERTのMLM：MASKした単語を予測</li>
+  <li>BART：DAEを事前学習に利用する代表的モデル</li>
+  <li>MAE：画像パッチをマスクして再構成</li>
+  <li>Adversarial Training：敵対的サンプルを学習に含める</li>
+ </ul>
+</div>
+<p class="note">G検定学習用まとめ｜提示されたMarkdownの要点を比較・図解したダークテーマHTML</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人情報保護法とAIへの適用 | サマリ</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-card: #1a1d27;
+      --bg-card-hover: #222633;
+      --border: #2d3348;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+      --orange: #fb923c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    section { margin-bottom: 2.5rem; }
+
+    h2 {
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      margin: 1.3rem 0 0.6rem;
+    }
+
+    p, li { color: var(--text); margin-bottom: 0.5rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .card:hover { background: var(--bg-card-hover); }
+    .card.highlight { border-left: 4px solid var(--accent); }
+    .card.green { border-left: 4px solid var(--green); }
+    .card.yellow { border-left: 4px solid var(--yellow); }
+    .card.red { border-left: 4px solid var(--red); }
+    .card.purple { border-left: 4px solid var(--purple); }
+    .card.orange { border-left: 4px solid var(--orange); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: #252a3a;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(96, 165, 250, 0.05); }
+
+    ul { padding-left: 1.35rem; margin: 0.5rem 0 0.8rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+
+    .tag-blue { background: rgba(96, 165, 250, 0.2); color: var(--accent); }
+    .tag-green { background: rgba(52, 211, 153, 0.2); color: var(--green); }
+    .tag-yellow { background: rgba(251, 191, 36, 0.2); color: var(--yellow); }
+    .tag-red { background: rgba(248, 113, 113, 0.2); color: var(--red); }
+    .tag-purple { background: rgba(167, 139, 250, 0.2); color: var(--purple); }
+    .tag-orange { background: rgba(251, 146, 60, 0.2); color: var(--orange); }
+    .tag-cyan { background: rgba(34, 211, 238, 0.2); color: var(--cyan); }
+
+    .note {
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: #93c5fd;
+    }
+
+    .warning {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      color: #fca5a5;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .summary-item h4 {
+      font-size: 0.93rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-item p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.4rem; }
+      table { font-size: 0.8rem; }
+      th, td { padding: 0.55rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>個人情報保護法とAIへの適用</h1>
+      <p>G検定対策向け 要点サマリ</p>
+    </header>
+
+    <!-- 1. 個人情報とは -->
+    <section>
+      <h2>1. 個人情報とは何か <span class="tag tag-red">頻出</span></h2>
+      <div class="card highlight">
+        <p><strong>定義</strong>：生存する個人に関する情報であって、<strong>特定の個人を識別できる</strong>もの。</p>
+      </div>
+
+      <h3>識別できる = 個人情報、の判断基準</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>条件</th>
+            <th>説明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>単独で識別できる</td>
+            <td>氏名・顔写真・マイナンバー</td>
+          </tr>
+          <tr>
+            <td>他の情報と容易に照合して識別できる</td>
+            <td>通話録音＋顧客ID → DBと照合可能なら個人情報</td>
+          </tr>
+          <tr>
+            <td>識別子（ID）と組み合わせ</td>
+            <td>顧客IDだけでは識別不能でも、DBと照合できれば該当</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>ポイント</strong>：「単独では特定できなくても、<strong>容易に照合できれば個人情報</strong>」が重要な考え方です。
+      </div>
+    </section>
+
+    <!-- 2. ケース別判断 -->
+    <section>
+      <h2>2. 具体的なケース別判断 <span class="tag tag-red">頻出</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>情報</th>
+            <th>個人情報か？</th>
+            <th>理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>氏名のみ</td>
+            <td><span class="tag tag-green">○</span></td>
+            <td>単独で識別可能</td>
+          </tr>
+          <tr>
+            <td>生年月日のみ</td>
+            <td><span class="tag tag-yellow">△</span></td>
+            <td>単独では識別困難（他情報との組み合わせで○）</td>
+          </tr>
+          <tr>
+            <td>メールアドレス</td>
+            <td><span class="tag tag-green">○</span>（場合による）</td>
+            <td>ユーザー名やドメインから個人が識別できれば単独で個人情報</td>
+          </tr>
+          <tr>
+            <td>通話録音＋顧客ID</td>
+            <td><span class="tag tag-green">○</span></td>
+            <td>顧客DBと照合可能であれば個人情報</td>
+          </tr>
+          <tr>
+            <td>公表済みの情報</td>
+            <td><span class="tag tag-green">○</span></td>
+            <td>すでに公開されていても保護対象</td>
+          </tr>
+          <tr>
+            <td>外国人の情報</td>
+            <td><span class="tag tag-green">○</span></td>
+            <td>日本国内で取得・管理する場合は保護対象</td>
+          </tr>
+          <tr>
+            <td>死者の情報</td>
+            <td><span class="tag tag-red">×</span>（原則）</td>
+            <td>生存する個人が対象。ただし遺族の個人情報に該当する場合あり</td>
+          </tr>
+          <tr>
+            <td>匿名加工済み情報</td>
+            <td><span class="tag tag-red">×</span></td>
+            <td>適切に加工すれば個人情報に非該当</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. 個人情報の種類 -->
+    <section>
+      <h2>3. 個人情報の種類 <span class="tag tag-red">頻出</span></h2>
+
+      <h3>要配慮個人情報（センシティブ情報）</h3>
+      <div class="card red">
+        <p>取り扱いに特別な注意が必要な情報。<strong>原則として本人の同意が必要</strong>。</p>
+        <ul>
+          <li>病歴・診療情報</li>
+          <li>犯罪歴</li>
+          <li>人種・信条・社会的身分</li>
+          <li>障害に関する情報</li>
+          <li>性生活・性的指向</li>
+        </ul>
+      </div>
+
+      <h3>個人識別符号</h3>
+      <div class="card purple">
+        <p>それ単体で個人を識別できる符号。<strong>個人情報に該当</strong>します。</p>
+        <ul>
+          <li>DNA・指紋・顔認識データ（生体情報）</li>
+          <li>マイナンバー・パスポート番号・免許証番号</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 匿名加工情報と仮名加工情報 -->
+    <section>
+      <h2>4. 匿名加工情報と仮名加工情報 <span class="tag tag-red">頻出</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>種類</th>
+            <th>定義</th>
+            <th>再識別</th>
+            <th>利用目的の変更</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">匿名加工情報</span></td>
+            <td>特定の個人を識別できないよう加工した情報</td>
+            <td>禁止</td>
+            <td>本人同意なしで可</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-yellow">仮名加工情報</span></td>
+            <td>他の情報と照合しなければ識別できないよう加工した情報</td>
+            <td>禁止（内部利用は可）</td>
+            <td>第三者提供は原則禁止</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card orange">
+        <p><strong>AI開発における重要ポイント</strong></p>
+        <ul>
+          <li>顔画像・音声データはそのまま使うと<strong>個人情報</strong></li>
+          <li>匿名加工すればAI学習に活用しやすくなる</li>
+          <li>ただし加工が不十分だと<strong>再識別のリスク</strong>がある</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 取り扱い義務 -->
+    <section>
+      <h2>5. 個人情報取り扱いの義務（概要）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>義務</th>
+            <th>内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>利用目的の特定・通知</td>
+            <td>何のために使うかを明示する</td>
+          </tr>
+          <tr>
+            <td>目的外利用の禁止</td>
+            <td>通知した目的以外に使ってはいけない</td>
+          </tr>
+          <tr>
+            <td>適切な安全管理</td>
+            <td>漏えい・滅失・毀損を防ぐ</td>
+          </tr>
+          <tr>
+            <td>第三者提供の制限</td>
+            <td>原則として本人同意が必要</td>
+          </tr>
+          <tr>
+            <td>開示・訂正・削除への対応</td>
+            <td>本人からの請求に応じる義務</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. AIと個人情報保護 -->
+    <section>
+      <h2>6. AIと個人情報保護で問われやすいポイント</h2>
+
+      <h3>顔認識AIの問題 <span class="tag tag-red">頻出</span></h3>
+      <div class="card red">
+        <ul>
+          <li>顔画像は<strong>個人識別符号</strong> → 個人情報</li>
+          <li>監視カメラ映像でも顔が識別できれば個人情報に該当する可能性</li>
+          <li>本人の同意なく顔認識を行う場合は<strong>法的リスク</strong>がある</li>
+        </ul>
+      </div>
+
+      <h3>学習データと個人情報</h3>
+      <div class="card yellow">
+        <ul>
+          <li>個人情報を含むデータでAIを学習させる場合、利用目的に「AI学習」が含まれているか確認が必要</li>
+          <li>学習済みモデルからの個人情報の復元リスク（プライバシー攻撃）も問題になる</li>
+        </ul>
+      </div>
+
+      <h3>オプトイン vs オプトアウト</h3>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>説明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">オプトイン</span></td>
+            <td>利用前に明示的な同意を得る（要配慮情報・第三者提供など）</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">オプトアウト</span></td>
+            <td>本人が拒否しない限り利用可（一般的な個人情報の一部）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- まとめ -->
+    <section>
+      <h2>まとめ（G検定頻出ポイント）</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <h4>容易に照合できれば個人情報</h4>
+          <p>単独識別不要。「容易に照合できる」が鍵</p>
+        </div>
+        <div class="summary-item">
+          <h4>メールアドレス</h4>
+          <p>ユーザー名から個人特定できれば個人情報</p>
+        </div>
+        <div class="summary-item">
+          <h4>公表済み・外国人の情報</h4>
+          <p>どちらも保護対象</p>
+        </div>
+        <div class="summary-item">
+          <h4>死者の情報</h4>
+          <p>原則対象外（生存する個人が対象）</p>
+        </div>
+        <div class="summary-item">
+          <h4>要配慮個人情報</h4>
+          <p>病歴・犯罪歴・人種など → 本人同意が必要</p>
+        </div>
+        <div class="summary-item">
+          <h4>匿名加工情報</h4>
+          <p>再識別禁止・目的変更可</p>
+        </div>
+        <div class="summary-item">
+          <h4>顔画像・生体情報</h4>
+          <p>個人識別符号 → 個人情報</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      G検定対策メモ | ダークテーマサマリ
+    </footer>
+  </div>
+</body>
+</html>

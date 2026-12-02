@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResNetとILSVRC（G検定対策）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2;
+  --surface:#fff;
+  --surface2:#f2f0eb;
+  --line:#dedad2;
+  --text:#1a1816;
+  --muted:#7a7570;
+  --accent:#2a6496;
+  --accent-soft:#e8f1f8;
+  --mark:#d4a017;
+  --mark-soft:#fdf4d8;
+  --win:#1f7a4a;
+  --win-soft:#e3f5ec;
+  --fail:#a33a3a;
+  --fail-soft:#faeaea;
+  --c2:#6a4fb5;
+  --c2-soft:#f0edf9;
+  --font-display:"Noto Serif JP",serif;
+  --font-body:"Noto Sans JP",sans-serif;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14120f;
+    --surface:#1e1c18;
+    --surface2:#27241e;
+    --line:#3a3630;
+    --text:#ede9e2;
+    --muted:#9a9088;
+    --accent:#5ba3d4;
+    --accent-soft:#1a2d3e;
+    --mark:#dcb169;
+    --mark-soft:#332813;
+    --win:#47b87a;
+    --win-soft:#0e2b1a;
+    --fail:#d46060;
+    --fail-soft:#2b1010;
+    --c2:#a07ee8;
+    --c2-soft:#261e3a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14120f;
+  --surface:#1e1c18;
+  --surface2:#27241e;
+  --line:#3a3630;
+  --text:#ede9e2;
+  --muted:#9a9088;
+  --accent:#5ba3d4;
+  --accent-soft:#1a2d3e;
+  --mark:#dcb169;
+  --mark-soft:#332813;
+  --win:#47b87a;
+  --win-soft:#0e2b1a;
+  --fail:#d46060;
+  --fail-soft:#2b1010;
+  --c2:#a07ee8;
+  --c2-soft:#261e3a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;padding:24px 16px 60px}
+.page{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+/* header */
+header{background:var(--accent);color:#fff;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:8px}
+header h1{font-family:var(--font-display);font-size:1.55rem;line-height:1.3;text-wrap:balance}
+header .sub{font-size:.85rem;opacity:.85}
+.badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+
+/* section */
+section{display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--font-display);font-size:1.1rem;border-left:4px solid var(--accent);padding-left:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 .tag{background:var(--mark);color:#1a1200;font-size:.7rem;font-weight:700;border-radius:20px;padding:2px 10px;letter-spacing:.05em}
+h2 .sub{font-size:.8rem;font-weight:400;color:var(--muted);font-family:var(--font-body)}
+
+/* def block */
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.def strong{color:var(--accent)}
+
+/* key-value facts */
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:.88rem}
+.facts dt{color:var(--muted);white-space:nowrap}
+.facts dd{color:var(--text)}
+
+/* scroll table */
+.scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:600px}
+th{background:var(--surface2);color:var(--muted);font-weight:700;padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+td{padding:9px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td.yr{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--accent)}
+td.org{font-size:.82rem;color:var(--muted)}
+td.note{font-size:.83rem}
+tr.win td{background:var(--win-soft)}
+tr.win td.name{color:var(--win)}
+tr.win2 td{background:var(--accent-soft)}
+
+/* resnet highlight */
+.skip-box{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.formula{font-family:monospace;font-size:1.05rem;background:var(--surface2);border-radius:8px;padding:10px 16px;text-align:center;letter-spacing:.05em}
+.formula em{color:var(--accent);font-style:normal;font-weight:700}
+.bullets{display:flex;flex-direction:column;gap:6px;padding-left:4px}
+.bullets li{list-style:none;padding-left:20px;position:relative;font-size:.9rem}
+.bullets li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+.kw{color:var(--mark);font-weight:700}
+
+/* cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card .label{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card .title{font-weight:700;font-size:.95rem;color:var(--accent)}
+.card .title.g{color:var(--win)}
+.card .title.p{color:var(--c2)}
+.card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:max-content 1fr max-content;gap:0 12px;align-items:center;font-size:.85rem}
+.bar .lbl{white-space:nowrap;min-width:80px}
+.bar .track{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:6px}
+.bar.human .fill{background:var(--fail)}
+.bar.best .fill{background:var(--win)}
+.bar b{font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+
+/* error rate note */
+.rate-note{font-size:.8rem;color:var(--muted);padding-left:4px}
+
+/* derivation chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:4px 14px;font-size:.82rem;font-weight:500}
+.chip.c2{background:var(--c2-soft);color:var(--c2)}
+
+/* takeaway */
+.takeaway{background:var(--mark-soft);border-left:4px solid var(--mark);border-radius:0 10px 10px 0;padding:14px 18px;font-size:.88rem}
+.takeaway strong{color:var(--mark)}
+
+/* booms */
+.booms{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.boom{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.boom .no{font-size:1.6rem;font-family:var(--font-display);font-weight:700;color:var(--muted)}
+.boom .no small{font-size:.7rem;display:block;color:var(--muted)}
+.boom .nm{font-weight:700;font-size:.9rem;color:var(--accent)}
+.boom p{font-size:.8rem;color:var(--muted)}
+
+footer{font-size:.8rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <span class="badge">G検定対策</span>
+  <h1>ResNet と ILSVRC の代表モデル</h1>
+  <p class="sub">画像認識コンテストの歴史と深層CNN、残差学習の仕組みを押さえる</p>
+</header>
+
+<!-- ILSVRC概要 -->
+<section>
+  <h2>ILSVRC とは</h2>
+  <div class="def">
+    <div class="facts">
+      <dt>正式名称</dt><dd>ImageNet Large Scale Visual Recognition Challenge</dd>
+      <dt>開催期間</dt><dd>2010〜2017年（全8回）</dd>
+      <dt>データセット</dt><dd><strong>ImageNet</strong>（約1,000クラス、約120万枚）</dd>
+      <dt>評価指標</dt><dd><strong>Top-5エラー率</strong>　─　上位5候補に正解が含まれない割合</dd>
+      <dt>意義</dt><dd>深層学習ブームの起点。AlexNet（2012年）で一気に注目度が高まった</dd>
+    </div>
+  </div>
+</section>
+
+<!-- モデルの流れ表 -->
+<section>
+  <h2>主なモデルの変遷 <span class="tag">頻出</span></h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>年</th><th>モデル</th><th>開発元</th><th>Top-5エラー率</th><th>主な特徴</th></tr>
+      </thead>
+      <tbody>
+        <tr class="win">
+          <td class="yr">2012</td>
+          <td class="name">AlexNet</td>
+          <td class="org">トロント大学（ヒントンら）</td>
+          <td>約16%（←26%）</td>
+          <td class="note">ReLU・ドロップアウト・GPU活用で大幅改善。深層学習の転換点</td>
+        </tr>
+        <tr>
+          <td class="yr">2013</td>
+          <td class="name">ZFNet</td>
+          <td class="org">ニューヨーク大学</td>
+          <td>約11%</td>
+          <td class="note">AlexNetを改良。中間層の特徴を逆畳み込みで可視化</td>
+        </tr>
+        <tr class="win">
+          <td class="yr">2014</td>
+          <td class="name">GoogLeNet</td>
+          <td class="org">Google</td>
+          <td>約6.7%</td>
+          <td class="note">Inceptionモジュール・1×1畳み込み・GAP（Global Average Pooling）。22層</td>
+        </tr>
+        <tr class="win2">
+          <td class="yr">2014</td>
+          <td class="name">VGGNet</td>
+          <td class="org">オックスフォード大学</td>
+          <td>約7.3%（2位）</td>
+          <td class="note">3×3フィルタを繰り返す単純な構造。16層・19層。転移学習で広く使われる</td>
+        </tr>
+        <tr class="win">
+          <td class="yr">2015</td>
+          <td class="name">ResNet</td>
+          <td class="org">Microsoft Research</td>
+          <td>約3.6%</td>
+          <td class="note">スキップ結合で152層。人間の誤り率（約5〜6%）を初めて下回る</td>
+        </tr>
+        <tr class="win">
+          <td class="yr">2017</td>
+          <td class="name">SENet</td>
+          <td class="org">Momenta / Oxford</td>
+          <td>約2.3%</td>
+          <td class="note">最後のILSVRC優勝。チャネルごとの重要度に重みを付ける（Squeeze-Excitation）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="rate-note">　緑行＝優勝モデル　／　青行＝同年2位のVGGNet</p>
+</section>
+
+<!-- エラー率の変遷バー -->
+<section>
+  <h2>Top-5エラー率の推移</h2>
+  <div class="skip-box">
+    <div class="bars">
+      <div class="bar human">
+        <span class="lbl">人間の目安</span>
+        <span class="track"><span class="fill" style="width:100%"></span></span>
+        <b>約5〜6%</b>
+      </div>
+      <div class="bar">
+        <span class="lbl">AlexNet 2012</span>
+        <span class="track"><span class="fill" style="width:100%"></span></span>
+        <b>16.4%</b>
+      </div>
+      <div class="bar">
+        <span class="lbl">ZFNet 2013</span>
+        <span class="track"><span class="fill" style="width:68%"></span></span>
+        <b>11.2%</b>
+      </div>
+      <div class="bar">
+        <span class="lbl">GoogLeNet 2014</span>
+        <span class="track"><span class="fill" style="width:41%"></span></span>
+        <b>6.7%</b>
+      </div>
+      <div class="bar">
+        <span class="lbl">VGGNet 2014</span>
+        <span class="track"><span class="fill" style="width:45%"></span></span>
+        <b>7.3%</b>
+      </div>
+      <div class="bar best">
+        <span class="lbl">ResNet 2015</span>
+        <span class="track"><span class="fill" style="width:22%"></span></span>
+        <b>3.6%</b>
+      </div>
+      <div class="bar best">
+        <span class="lbl">SENet 2017</span>
+        <span class="track"><span class="fill" style="width:14%"></span></span>
+        <b>2.3%</b>
+      </div>
+    </div>
+    <p class="rate-note">　棒の長さはAlexNet(16.4%)を100%として表示　／　<span style="color:var(--win)">緑</span>＝人間越え　<span style="color:var(--fail)">赤</span>＝人間の目安</p>
+  </div>
+</section>
+
+<!-- ResNet詳細 -->
+<section>
+  <h2>ResNet の仕組み <span class="tag">頻出</span></h2>
+  <div class="skip-box">
+    <div>
+      <p style="font-size:.88rem;margin-bottom:8px"><span class="kw">劣化問題</span>：ただ層を深くするだけでは精度が下がる現象。勾配消失が主原因。</p>
+    </div>
+    <div>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:6px">スキップ結合（残差ブロック）</p>
+      <div class="formula">出力 = <em>F(x)</em> + <em>x</em></div>
+      <ul class="bullets" style="margin-top:10px">
+        <li>入力 <strong>x</strong> をそのまま出力に加算（恒等写像を通す）</li>
+        <li>層は「残差 F(x) だけ」を学習すればよい → <span class="kw">残差学習</span></li>
+        <li>勾配が直接前の層へ届くため、100層超の学習が安定</li>
+        <li>152層（ResNet-152）でILSVRC 2015優勝、3.6%のエラー率</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px">派生モデル</p>
+      <div class="chips">
+        <span class="chip">Wide ResNet ─ 深さより幅（チャネル数）を広げる</span>
+        <span class="chip c2">DenseNet ─ 前の全層の出力を後ろの層に結合</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CNNの原点 -->
+<section>
+  <h2>CNN の原点</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="label">1980年代</span>
+      <span class="title">ネオコグニトロン</span>
+      <p><strong>福島邦彦</strong>が提案。視覚野をモデル化。<br>S細胞（特徴抽出）とC細胞（位置ずれの吸収）の組み合わせ。</p>
+    </div>
+    <div class="card">
+      <span class="label">1998年</span>
+      <span class="title">LeNet</span>
+      <p><strong>ヤン・ルカン（LeCun）</strong>が誤差逆伝播法で学習するCNNを実装。手書き数字認識（MNIST）に活用。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 軽量化モデル -->
+<section>
+  <h2>軽量化・効率化モデル</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="label">エッジ向け</span>
+      <span class="title g">MobileNet</span>
+      <p><strong>Depthwise Separable Convolution</strong>で計算量を大幅削減。スマートフォンやIoTデバイスへの組み込みを想定。</p>
+    </div>
+    <div class="card">
+      <span class="label">スケーリング</span>
+      <span class="title g">EfficientNet</span>
+      <p>深さ・幅・解像度を<strong>複合スケーリング</strong>でバランスよく拡大。少ないパラメータで高精度を実現。</p>
+    </div>
+    <div class="card">
+      <span class="label">CNN以外</span>
+      <span class="title p">Vision Transformer（ViT）</span>
+      <p>画像を小さな<strong>パッチ</strong>に分割し、各パッチをトークンとしてTransformerで処理する。CNN不要のアーキテクチャ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 覚え方まとめ -->
+<section>
+  <h2>覚え方まとめ <span class="tag">頻出</span></h2>
+  <div class="takeaway">
+    <p><strong>2012 AlexNet</strong> ─ ReLU・ドロップアウト・GPU。深層学習の転換点</p>
+    <p><strong>2014 GoogLeNet</strong> ─ Inceptionモジュール・1×1畳み込み・GAP（22層）</p>
+    <p><strong>2014 VGGNet</strong> ─ 3×3フィルタを重ねる。転移学習でよく使われる</p>
+    <p><strong>2015 ResNet</strong> ─ スキップ結合・残差学習・152層・人間越え</p>
+    <p><strong>2017 SENet</strong> ─ 最後のILSVRC・チャネルの重み付け</p>
+    <p style="margin-top:8px"><strong>CNNの原点</strong> ─ ネオコグニトロン（福島）→ LeNet（ルカン）→ AlexNet</p>
+  </div>
+</section>
+
+<!-- 人名まとめ -->
+<section>
+  <h2>人名で確認</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>人名</th><th>主な業績</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>福島邦彦</td><td>ネオコグニトロン（CNNの原点）</td></tr>
+        <tr><td>ヤン・ルカン（LeCun）</td><td>LeNet。誤差逆伝播法でCNNを学習</td></tr>
+        <tr><td>ジェフリー・ヒントン（Hinton）</td><td>AlexNet開発チームのPI（トロント大学）。深層学習の父</td></tr>
+        <tr><td>He Kaiming（何恺明）</td><td>ResNe（Microsoft Research）の第一著者</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>G検定対策シリーズ ― ResNet と ILSVRC</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCAと次元削減の周辺知識（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+.header p{
+    color:#94a3b8;
+}
+.section-title{
+    margin:28px 0 12px;
+    color:#38bdf8;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+.card h3{
+    margin-top:0;
+}
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+.compare th{
+    background:#1e293b;
+}
+.compare th,
+.compare td{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    line-height:1.8;
+}
+.arrow{
+    color:#38bdf8;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+.danger{
+    color:#ef4444;
+    font-weight:bold;
+}
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+ul{
+    margin:0;
+    padding-left:18px;
+}
+li{
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>📉 PCAと次元削減の周辺知識</h1>
+    <p>G検定頻出ポイントまとめ（PCA・LDA・t-SNE・UMAP・オートエンコーダ）</p>
+</div>
+
+<!-- 次元削減 -->
+<div class="section-title">🧩 次元削減とは？</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">目的</span>
+    <h3>特徴量を圧縮する</h3>
+    <ul>
+        <li>情報をなるべく保持したまま圧縮</li>
+        <li>計算量を削減</li>
+        <li>可視化しやすくする</li>
+        <li>過学習の抑制にも有効</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">重要概念</span>
+    <h3>次元の呪い</h3>
+    <ul>
+        <li>次元が増えるほどデータが疎になる</li>
+        <li>必要な学習データ量が急増</li>
+        <li>距離尺度の意味が薄れる</li>
+        <li>機械学習性能が低下しやすい</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- PCA -->
+<div class="section-title">⭐ PCA（主成分分析）【最頻出】</div>
+
+<div class="card">
+
+<div class="flow">
+
+元データ
+<br>
+<span class="arrow">↓</span>
+<br>
+分散が最大になる方向を探す
+（第1主成分）
+<br>
+<span class="arrow">↓</span>
+<br>
+直交する次に重要な方向
+（第2主成分）
+<br>
+<span class="arrow">↓</span>
+<br>
+主成分空間へ射影
+<br>
+<span class="arrow">↓</span>
+<br>
+次元削減完了
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">特徴</span>
+    <h3>PCAの基本</h3>
+    <ul>
+        <li>教師なし学習</li>
+        <li>線形変換</li>
+        <li>分散最大方向を利用</li>
+        <li>前処理・可視化で広く利用</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">第1主成分</span>
+    <h3>最も重要な軸</h3>
+    <ul>
+        <li>分散が最大になる方向</li>
+        <li>最も情報量が多い</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">第2主成分</span>
+    <h3>次に重要な軸</h3>
+    <ul>
+        <li>第1主成分と直交</li>
+        <li>次に分散が大きい方向</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 寄与率 -->
+<div class="section-title">📊 寄与率と累積寄与率</div>
+
+<div class="grid">
+
+<div class="card">
+    <h3>寄与率</h3>
+    <ul>
+        <li>各主成分が説明する分散割合</li>
+        <li>情報量の指標</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>累積寄与率</h3>
+    <ul>
+        <li>第1〜n主成分の合計</li>
+        <li>保持された情報量を表す</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>次元数の決定</h3>
+    <ul>
+        <li><span class="highlight">80〜90%</span>以上を目安</li>
+        <li>累積寄与率で判断</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 手法比較 -->
+<div class="section-title">⚔️ 次元削減手法の比較</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>手法</th>
+<th>線形/非線形</th>
+<th>教師あり</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>PCA</b></td>
+<td>線形</td>
+<td>なし</td>
+<td>次元削減・前処理</td>
+</tr>
+<tr>
+<td><b>LDA</b></td>
+<td>線形</td>
+<td>あり</td>
+<td>分類前処理</td>
+</tr>
+<tr>
+<td><b>t-SNE</b></td>
+<td>非線形</td>
+<td>なし</td>
+<td>可視化</td>
+</tr>
+<tr>
+<td><b>UMAP</b></td>
+<td>非線形</td>
+<td>なし</td>
+<td>高速可視化</td>
+</tr>
+<tr>
+<td><b>AutoEncoder</b></td>
+<td>非線形</td>
+<td>なし</td>
+<td>深層学習による圧縮</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- PCA vs LDA -->
+<div class="section-title">🎯 PCA vs LDA（超頻出）</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>PCA</th>
+<th>LDA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ラベル</td>
+<td><span class="highlight">不要</span></td>
+<td><span class="warning">必要</span></td>
+</tr>
+<tr>
+<td>学習区分</td>
+<td>教師なし</td>
+<td>教師あり</td>
+</tr>
+<tr>
+<td>最大化するもの</td>
+<td>全体の分散</td>
+<td>クラス間分散 / クラス内分散</td>
+</tr>
+<tr>
+<td>主目的</td>
+<td>次元削減</td>
+<td>クラス分離</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- PCA vs 因子分析 -->
+<div class="section-title">🔍 PCA vs 因子分析</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>PCA</th>
+<th>因子分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>分散最大化</td>
+<td>潜在因子発見</td>
+</tr>
+<tr>
+<td>考え方</td>
+<td>情報圧縮</td>
+<td>背後要因推定</td>
+</tr>
+<tr>
+<td>例</td>
+<td>画像圧縮</td>
+<td>アンケート分析</td>
+</tr>
+</tbody>
+</table>
+
+<p style="margin-top:15px;">
+例：アンケート結果から「外向性」「内向性」などの潜在因子を推定。
+</p>
+
+</div>
+
+<!-- AutoEncoder -->
+<div class="section-title">🤖 オートエンコーダ（頻出）</div>
+
+<div class="card">
+
+<div class="flow">
+
+入力
+<br>
+<span class="arrow">↓</span>
+<br>
+Encoder
+<br>
+（圧縮）
+<br>
+<span class="arrow">↓</span>
+<br>
+潜在表現
+（低次元）
+<br>
+<span class="arrow">↓</span>
+<br>
+Decoder
+<br>
+（復元）
+<br>
+<span class="arrow">↓</span>
+<br>
+元データ再現
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+    <h3>特徴</h3>
+    <ul>
+        <li>入力と出力が同じになるよう学習</li>
+        <li>非線形な次元削減が可能</li>
+        <li>深層学習ベース</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>VAE</h3>
+    <ul>
+        <li>変分オートエンコーダ</li>
+        <li>潜在表現を確率分布化</li>
+        <li>新しいデータ生成が可能</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>異常検知</h3>
+    <ul>
+        <li>正常データのみ学習</li>
+        <li>異常データで復元誤差増大</li>
+        <li>製造業などで活用</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- t-SNE -->
+<div class="section-title">📍 t-SNEの注意点</div>
+
+<div class="card">
+<ul>
+<li>高次元データを2D・3Dへ可視化する手法</li>
+<li>クラスタ構造の把握には有効</li>
+<li><span class="warning">距離や方向に意味があるとは限らない</span></li>
+<li><span class="warning">クラスタの大きさ比較も危険</span></li>
+<li>ハイパーパラメータで見た目が大きく変化する</li>
+</ul>
+</div>
+
+<!-- 試験まとめ -->
+<div class="section-title">✅ G検定頻出まとめ</div>
+
+<div class="flow">
+
+次元の呪い
+<br>
+（高次元問題）
+
+<br><span class="arrow">↓</span><br>
+
+PCA
+<br>
+（教師なし・線形・分散最大化）
+
+<br><span class="arrow">↓</span><br>
+
+LDA
+<br>
+（教師あり・クラス分離）
+
+<br><span class="arrow">↓</span><br>
+
+t-SNE / UMAP
+<br>
+（非線形・可視化）
+
+<br><span class="arrow">↓</span><br>
+
+AutoEncoder
+<br>
+（NNによる圧縮）
+
+<br><span class="arrow">↓</span><br>
+
+VAE
+<br>
+（生成モデル）
+
+</div>
+
+<div class="footer">
+G検定では「PCA＝教師なし・分散最大化」「LDA＝教師あり・クラス分離」「累積寄与率80〜90%」「VAEは生成モデル」「t-SNEは可視化用途」の組み合わせで非常に出題されやすいです。
+</div>
+
+</div>
+
+</body>
+</html>

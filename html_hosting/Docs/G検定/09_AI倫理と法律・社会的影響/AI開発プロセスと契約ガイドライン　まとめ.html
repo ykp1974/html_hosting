@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>AI開発プロセスと契約ガイドライン　まとめ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  /* ==== ダークデザイン ==== */
+  :root{
+    --bg:#121212;
+    --bg-card:#1e1e1e;
+    --text:#e0e0e0;
+    --accent:#ff6f61;
+    --border:#333;
+  }
+  body{
+    margin:0;
+    padding:0;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{opacity:0.8;}
+  header{
+    background:var(--bg-card);
+    padding:1.5rem 2rem;
+    border-bottom:1px solid var(--border);
+  }
+  header h1{
+    margin:0;
+    font-size:1.8rem;
+    color:var(--accent);
+  }
+  main{
+    max-width:960px;
+    margin:auto;
+    padding:2rem;
+  }
+  section{
+    background:var(--bg-card);
+    border-radius:8px;
+    margin-bottom:1.5rem;
+    padding:1.5rem;
+    border:1px solid var(--border);
+  }
+  h2{
+    margin-top:0;
+    color:var(--accent);
+    font-size:1.4rem;
+    border-left:4px solid var(--accent);
+    padding-left:0.5rem;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:0.8rem;
+  }
+  th, td{
+    border:1px solid var(--border);
+    padding:0.5rem;
+    text-align:left;
+  }
+  th{
+    background:rgba(255,111,97,0.1);
+    color:var(--accent);
+  }
+  .note{
+    background:rgba(255,111,97,0.1);
+    padding:0.8rem;
+    border-left:4px solid var(--accent);
+    margin:1rem 0;
+  }
+  footer{
+    text-align:center;
+    font-size:0.85rem;
+    color:#888;
+    padding:2rem 0;
+  }
+  @media (max-width:600px){
+    header, main{padding:1rem;}
+    h1{font-size:1.5rem;}
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <h1>AI開発プロセスと契約ガイドライン（概要）</h1>
+</header>
+
+<main>
+  <!-- 1. ガイドライン概要 -->
+  <section id="overview">
+    <h2>1. 経済産業省「AI・データの利用に関する契約ガイドライン」</h2>
+    <p>AIシステムは「作ってみないと分からない」試行錯誤が前提。従来の「仕様決定 → 請負」モデルは合わず、フェーズごとに最適な契約形態を組み合わせる必要があります。</p>
+  </section>
+
+  <!-- 2. AI開発の4段階と契約形態 -->
+  <section id="phases">
+    <h2>2. AI開発の4段階と対応する契約形態</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>段階</th>
+          <th>内容</th>
+          <th>主な契約形態</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>アセスメント</td>
+          <td>実現可能性・データ品質・費用対効果の調査</td>
+          <td>準委任契約</td>
+        </tr>
+        <tr>
+          <td>PoC（概念実証）</td>
+          <td>試作・実験。精度が出るか検証</td>
+          <td>準委任契約</td>
+        </tr>
+        <tr>
+          <td>開発</td>
+          <td>本番モデル構築・システム実装</td>
+          <td>準委任 or 請負契約</td>
+        </tr>
+        <tr>
+          <td>追加学習・保守</td>
+          <td>再学習・精度改善・維持管理</td>
+          <td>準委任契約</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>なぜ多くの段階で「準委任」なのか？</strong><br>
+      AIは事前に精度を保証できないため、成果物より「作業の提供（善管注意義務）」が現実的です。
+    </div>
+  </section>
+
+  <!-- 3. PoCの重要性 -->
+  <section id="poc">
+    <h2>3. PoC（概念実証）の重要性</h2>
+    <p>本格開発前に小規模実験でアイデアの実現可能性を確認します。</p>
+    <ul>
+      <li>手持ちデータで学習できるか</li>
+      <li>目標精度に近い性能が出るか</li>
+      <li>有望なアルゴリズムは何か</li>
+      <li>追加データ取得や加工が必要か</li>
+    </ul>
+    <p>※ 成功基準は「〇％以上の精度でPoC成功」等、事前に合意しておくことが必須です。</p>
+  </section>
+
+  <!-- 4. 契約上の論点 -->
+  <section id="issues">
+    <h2>4. AI開発特有の契約上の論点</h2>
+
+    <h3>権利帰属</h3>
+    <table>
+      <thead>
+        <tr><th>対象</th><th>内容</th><th>注意点</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>学習データ</td>
+          <td>委託者が提供したデータの所有権</td>
+          <td>原則委託者に帰属</td>
+        </tr>
+        <tr>
+          <td>学習済みモデル</td>
+          <td>開発したモデルの知的財産権</td>
+          <td>契約で明確に定める</td>
+        </tr>
+        <tr>
+          <td>ノウハウ・手法</td>
+          <td>開発者が持つ技術的知識</td>
+          <td>多くは開発者側が保持</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>データの取り扱い</h3>
+    <ul>
+      <li>開発会社が他案件へ流用できるか</li>
+      <li>開発完了後のデータ返却・削除義務</li>
+    </ul>
+    <p>→ <strong>NDA＋データ取扱条項</strong>で事前に規定することが重要です。</p>
+  </section>
+
+  <!-- 5. アジャイル型との親和性 -->
+  <section id="agile">
+    <h2>5. AI開発とアジャイル型開発の親和性</h2>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>ウォーターフォール</th>
+          <th>AI開発</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>要件定義</td>
+          <td>開始前に完全確定</td>
+          <td>途中で変化することが多い</td>
+        </tr>
+        <tr>
+          <td>成果物</td>
+          <td>仕様通りのシステム</td>
+          <td>精度は試行錯誤で決まる</td>
+        </tr>
+        <tr>
+          <td>契約形態</td>
+          <td>請負が主流</td>
+          <td>準委任が主

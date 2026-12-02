@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAP・Grad-CAM・XAIと周辺知識（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+.header p{
+    color:#94a3b8;
+}
+.section-title{
+    margin:28px 0 12px;
+    color:#38bdf8;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+.card h3{
+    margin-top:0;
+}
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+.compare th{
+    background:#1e293b;
+}
+.compare th,
+.compare td{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    line-height:1.8;
+}
+.arrow{
+    color:#38bdf8;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+.danger{
+    color:#ef4444;
+    font-weight:bold;
+}
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+ul{
+    margin:0;
+    padding-left:18px;
+}
+li{
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>🔍 GAP・Grad-CAM・XAI 要点まとめ</h1>
+    <p>G検定頻出ポイント（Global Average Pooling・Grad-CAM・説明可能AI）</p>
+</div>
+
+<!-- GAP -->
+<div class="section-title">⭐ GAP（Global Average Pooling）</div>
+
+<div class="card">
+
+<div class="flow">
+
+7×7×512
+特徴マップ
+
+<br><span class="arrow">↓</span><br>
+
+チャネルごとに平均
+
+<br><span class="arrow">↓</span><br>
+
+512次元ベクトル
+
+<br><span class="arrow">↓</span><br>
+
+Softmax
+
+<br><span class="arrow">↓</span><br>
+
+分類結果
+
+</div>
+
+</div>
+
+<div class="section-title">📊 全結合層 vs GAP（超頻出）</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>項目</th>
+<th>全結合層（FC）</th>
+<th>GAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>パラメータ数</td>
+<td class="danger">非常に多い</td>
+<td class="highlight">0（学習不要）</td>
+</tr>
+<tr>
+<td>過学習</td>
+<td>起きやすい</td>
+<td>起きにくい</td>
+</tr>
+<tr>
+<td>入力サイズ</td>
+<td>固定サイズ</td>
+<td class="highlight">任意サイズ可能</td>
+</tr>
+<tr>
+<td>解釈性</td>
+<td>低い</td>
+<td class="highlight">高い</td>
+</tr>
+<tr>
+<td>代表モデル</td>
+<td>AlexNet・VGG</td>
+<td>GoogLeNet・ResNet</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- Grad-CAM -->
+<div class="section-title">🔥 Grad-CAM（頻出）</div>
+
+<div class="card">
+
+<p>
+CNNが「画像のどこを見て判断したか」を
+<strong class="highlight">ヒートマップ</strong>
+として可視化する手法。
+</p>
+
+<div class="flow">
+
+予測クラススコア
+
+<br><span class="arrow">↓</span><br>
+
+最終畳み込み層を微分
+
+<br><span class="arrow">↓</span><br>
+
+勾配平均
+
+<br><span class="arrow">↓</span><br>
+
+特徴マップ重み付け
+
+<br><span class="arrow">↓</span><br>
+
+ReLU適用
+
+<br><span class="arrow">↓</span><br>
+
+アップサンプリング
+
+<br><span class="arrow">↓</span><br>
+
+ヒートマップ生成
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">医療</span>
+    <h3>活用例</h3>
+    <ul>
+        <li>病変部位の確認</li>
+        <li>診断根拠の説明</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">デバッグ</span>
+    <h3>モデル解析</h3>
+    <ul>
+        <li>誤分類原因の調査</li>
+        <li>学習異常の発見</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- CAM比較 -->
+<div class="section-title">⚔️ CAM vs Grad-CAM</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>項目</th>
+<th>CAM</th>
+<th>Grad-CAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAP</td>
+<td class="warning">必須</td>
+<td class="highlight">不要</td>
+</tr>
+<tr>
+<td>適用範囲</td>
+<td>GAP搭載モデルのみ</td>
+<td>ほぼ任意のCNN</td>
+</tr>
+<tr>
+<td>柔軟性</td>
+<td>低い</td>
+<td>高い</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- XAI -->
+<div class="section-title">🧠 XAI（Explainable AI）</div>
+
+<div class="card">
+
+<div class="flow">
+
+ブラックボックスAI
+
+<br><span class="arrow">↓</span><br>
+
+なぜそう判断した？
+
+<br><span class="arrow">↓</span><br>
+
+説明可能AI（XAI）
+
+<br><span class="arrow">↓</span><br>
+
+人間が理解できる根拠を提示
+
+</div>
+
+</div>
+
+<!-- XAI一覧 -->
+<div class="section-title">📚 主要なXAI手法</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>手法</th>
+<th>内容</th>
+<th>対象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Grad-CAM</b></td>
+<td>勾配によるヒートマップ</td>
+<td>CNN</td>
+</tr>
+<tr>
+<td><b>LIME</b></td>
+<td>局所線形モデルで近似</td>
+<td>モデル非依存</td>
+</tr>
+<tr>
+<td><b>SHAP</b></td>
+<td>シャープレイ値で寄与度計算</td>
+<td>モデル非依存</td>
+</tr>
+<tr>
+<td>Attention可視化</td>
+<td>Attention重みを表示</td>
+<td>Transformer</td>
+</tr>
+<tr>
+<td>Saliency Map</td>
+<td>画素ごとの勾配可視化</td>
+<td>CNN</td>
+</tr>
+<tr>
+<td>Occlusion法</td>
+<td>画像を隠して影響確認</td>
+<td>CNN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- White vs Black -->
+<div class="section-title">⚖️ ホワイトボックス vs ブラックボックス</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>ホワイトボックス</th>
+<th>ブラックボックス</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内部構造</td>
+<td>理解可能</td>
+<td class="danger">理解困難</td>
+</tr>
+<tr>
+<td>例</td>
+<td>決定木・線形回帰</td>
+<td>ディープラーニング</td>
+</tr>
+<tr>
+<td>XAI必要性</td>
+<td>低い</td>
+<td class="highlight">高い</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 目的別 -->
+<div class="section-title">🎯 可視化手法の目的別まとめ</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>目的</th>
+<th>代表手法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>どこを見ているか</td>
+<td>Grad-CAM・CAM・Saliency Map・Occlusion</td>
+</tr>
+<tr>
+<td>どの特徴が重要か</td>
+<td>SHAP・LIME</td>
+</tr>
+<tr>
+<td>中間層を理解</td>
+<td>t-SNE・ZFNet Deconvolution</td>
+</tr>
+<tr>
+<td>Transformer解析</td>
+<td>Attention可視化</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- G検定まとめ -->
+<div class="section-title">✅ G検定頻出まとめ</div>
+
+<div class="flow">
+
+GAP
+
+<br><span class="arrow">↓</span><br>
+
+パラメータ数ゼロ
+
+<br><span class="arrow">↓</span><br>
+
+過学習抑制
+
+<br><span class="arrow">↓</span><br>
+
+CAM
+
+（GAP必須）
+
+<br><span class="arrow">↓</span><br>
+
+Grad-CAM
+
+（GAP不要）
+
+<br><span class="arrow">↓</span><br>
+
+XAI
+
+<br><span class="arrow">↓</span><br>
+
+SHAP・LIME
+
+<br><span class="arrow">↓</span><br>
+
+説明可能AI
+
+</div>
+
+<div class="footer">
+G検定では「GAP＝パラメータゼロ」「CAM＝GAP必須」「Grad-CAM＝任意のCNNに適用可能」「SHAP・LIME＝モデル非依存」「XAI＝ブラックボックスAIの説明」が頻出ポイントです。
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重回帰分析と周辺知識（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+
+.header p{
+    color:#94a3b8;
+}
+
+.section-title{
+    margin:28px 0 12px;
+    color:#38bdf8;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+
+.card h3{
+    margin-top:0;
+    color:#f8fafc;
+}
+
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+
+.danger{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+ul{
+    margin:0;
+    padding-left:18px;
+}
+
+li{
+    margin:6px 0;
+}
+
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+
+.compare th{
+    background:#1e293b;
+}
+
+.compare td,
+.compare th{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+
+.formula{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    font-size:1.3rem;
+    font-weight:bold;
+}
+
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    line-height:1.8;
+}
+
+.arrow{
+    color:#38bdf8;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+
+@media(max-width:768px){
+    body{
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>📈 重回帰分析と周辺知識</h1>
+    <p>G検定頻出ポイントまとめ（回帰・評価指標・正則化・ロジスティック回帰）</p>
+</div>
+
+<!-- 基本 -->
+<div class="section-title">📊 回帰分析の基本</div>
+
+<div class="grid">
+
+    <div class="card">
+        <span class="badge">単回帰分析</span>
+        <h3>説明変数が1つ</h3>
+        <ul>
+            <li>気温 → アイス売上</li>
+            <li>年齢 → 年収</li>
+            <li>シンプルな線形モデル</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <span class="badge">重回帰分析</span>
+        <h3>説明変数が複数</h3>
+        <ul>
+            <li>人口・面積・品目数 → 売上高</li>
+            <li>複数要因を同時に考慮</li>
+            <li>実務で最もよく使われる回帰手法</li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="formula">
+y = a₁x₁ + a₂x₂ + ... + aₙxₙ + b
+</div>
+
+<div class="card" style="margin-top:16px;">
+<ul>
+<li><b>y</b>：目的変数</li>
+<li><b>x</b>：説明変数</li>
+<li><b>a</b>：回帰係数</li>
+<li><b>b</b>：切片</li>
+</ul>
+</div>
+
+<!-- 最小二乗法 -->
+<div class="section-title">🎯 最小二乗法</div>
+
+<div class="card">
+<h3>残差の二乗和を最小化</h3>
+
+<div class="flow">
+実測値 − 予測値
+<br>
+<span class="arrow">↓</span>
+<br>
+残差（誤差）
+<br>
+<span class="arrow">↓</span>
+<br>
+残差²を合計
+<br>
+<span class="arrow">↓</span>
+<br>
+最も小さくなる係数を求める
+</div>
+
+<p>
+重回帰分析では最も基本的なパラメータ推定手法。
+</p>
+</div>
+
+<!-- 関連概念 -->
+<div class="section-title">🧠 重要な関連概念</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">説明力</span>
+    <h3>決定係数 R²</h3>
+    <ul>
+        <li>0～1で表現</li>
+        <li>1に近いほど良い</li>
+        <li>モデルの説明力を示す</li>
+        <li>説明変数を増やすだけで上昇する欠点あり</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">補正版</span>
+    <h3>自由度調整済み決定係数</h3>
+    <ul>
+        <li>変数を増やしすぎる問題を補正</li>
+        <li>モデル比較でよく使用</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">試験頻出</span>
+    <h3>多重共線性</h3>
+    <ul>
+        <li>説明変数同士が強く相関</li>
+        <li>回帰係数が不安定になる</li>
+        <li>解釈が困難になる</li>
+        <li><span class="danger">VIF > 10</span> が警戒目安</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 回帰と分類 -->
+<div class="section-title">⚔️ 回帰 vs 分類</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>回帰</th>
+<th>分類</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的変数</td>
+<td>連続値</td>
+<td>カテゴリ</td>
+</tr>
+<tr>
+<td>例</td>
+<td>売上・気温・株価</td>
+<td>犬猫判定・スパム判定</td>
+</tr>
+<tr>
+<td>評価指標</td>
+<td>MSE・RMSE・MAE・R²</td>
+<td>正解率・F値・AUC</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 評価指標 -->
+<div class="section-title">📏 評価指標（回帰）</div>
+
+<div class="grid">
+
+<div class="card">
+    <h3>MSE</h3>
+    <ul>
+        <li>誤差二乗の平均</li>
+        <li>外れ値に敏感</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>RMSE</h3>
+    <ul>
+        <li>MSEの平方根</li>
+        <li>元の単位で解釈可能</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>MAE</h3>
+    <ul>
+        <li>誤差絶対値の平均</li>
+        <li>外れ値に頑健</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>R²</h3>
+    <ul>
+        <li>説明力を表す</li>
+        <li>1に近いほど良い</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 正則化 -->
+<div class="section-title">🛡️ 正則化（過学習対策）</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>手法</th>
+<th>ペナルティ</th>
+<th>特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Ridge回帰</b></td>
+<td>L2</td>
+<td>係数を小さくする</td>
+</tr>
+<tr>
+<td><b>Lasso回帰</b></td>
+<td>L1</td>
+<td><span class="highlight">係数を0にできる</span></td>
+</tr>
+<tr>
+<td><b>ElasticNet</b></td>
+<td>L1＋L2</td>
+<td>両者の中間</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- ロジスティック回帰 -->
+<div class="section-title">⚠️ 線形回帰 vs ロジスティック回帰</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>線形回帰</th>
+<th>ロジスティック回帰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>連続値予測</td>
+<td><b>2値分類</b></td>
+</tr>
+<tr>
+<td>出力</td>
+<td>実数</td>
+<td>0～1の確率</td>
+</tr>
+<tr>
+<td>活性化</td>
+<td>なし</td>
+<td>シグモイド関数</td>
+</tr>
+<tr>
+<td>損失関数</td>
+<td>MSE</td>
+<td>交差エントロピー</td>
+</tr>
+</tbody>
+</table>
+
+<div style="margin-top:15px;">
+<span class="warning">
+⚠️ ロジスティック回帰は名前に「回帰」と付くが分類アルゴリズム
+</span>
+</div>
+
+</div>
+
+<!-- その他回帰 -->
+<div class="section-title">🚀 その他の回帰手法</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>多項式回帰</h3>
+<ul>
+<li>x²やx³を追加</li>
+<li>非線形関係を表現</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>決定木回帰</h3>
+<ul>
+<li>木構造で予測</li>
+<li>解釈しやすい</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>SVR</h3>
+<ul>
+<li>SVMの回帰版</li>
+<li>高次元データに強い</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>ランダムフォレスト回帰</h3>
+<ul>
+<li>決定木のアンサンブル</li>
+<li>高精度・過学習しにくい</li>
+</ul>
+</div>
+
+</div>
+
+<!-- G検定まとめ -->
+<div class="section-title">✅ G検定頻出まとめ</div>
+
+<div class="flow">
+
+重回帰分析
+<br>
+（説明変数が複数）
+<br><span class="arrow">↓</span><br>
+
+最小二乗法
+<br>
+（残差二乗和最小）
+<br><span class="arrow">↓</span><br>
+
+決定係数 R²
+<br>
+（説明力）
+<br><span class="arrow">↓</span><br>
+
+多重共線性
+<br>
+（VIF > 10に注意）
+<br><span class="arrow">↓</span><br>
+
+Lasso = 変数選択可能
+<br>
+Ridge = 係数縮小
+<br><span class="arrow">↓</span><br>
+
+ロジスティック回帰
+<br>
+＝分類手法
+
+</div>
+
+<div class="footer">
+G検定では「重回帰分析」「最小二乗法」「決定係数R²」「多重共線性（VIF）」「Lasso/Ridge」「ロジスティック回帰は分類」の組み合わせで頻出です。
+</div>
+
+</div>
+
+</body>
+</html>

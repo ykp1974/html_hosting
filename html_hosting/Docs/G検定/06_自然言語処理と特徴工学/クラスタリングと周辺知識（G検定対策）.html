@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クラスタリングと周辺知識（G検定対策）</title>
+
+<style>
+body{
+    margin:0;
+    padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:#0f172a;
+    color:#e5e7eb;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+.header{
+    border-left:6px solid #38bdf8;
+    padding-left:16px;
+    margin-bottom:24px;
+}
+.header h1{
+    margin:0;
+    font-size:2rem;
+}
+.header p{
+    color:#94a3b8;
+}
+.section-title{
+    margin:28px 0 12px;
+    color:#38bdf8;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:16px;
+}
+.card{
+    background:#111827;
+    border:1px solid #1f2937;
+    border-radius:12px;
+    padding:18px;
+}
+.card h3{
+    margin-top:0;
+}
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#1e293b;
+    color:#38bdf8;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.compare{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+}
+.compare th{
+    background:#1e293b;
+}
+.compare th,
+.compare td{
+    border:1px solid #374151;
+    padding:10px;
+    text-align:center;
+}
+.flow{
+    background:#020617;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    line-height:1.8;
+}
+.arrow{
+    color:#38bdf8;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+.highlight{
+    color:#22c55e;
+    font-weight:bold;
+}
+.warning{
+    color:#f59e0b;
+    font-weight:bold;
+}
+.danger{
+    color:#ef4444;
+    font-weight:bold;
+}
+.footer{
+    margin-top:24px;
+    color:#94a3b8;
+    font-size:0.85rem;
+}
+ul{
+    margin:0;
+    padding-left:18px;
+}
+li{
+    margin:6px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>🧩 クラスタリングと周辺知識</h1>
+    <p>G検定頻出ポイントまとめ（教師なし学習・k-means・DBSCAN・GMM・PCA）</p>
+</div>
+
+<!-- クラスタリング -->
+<div class="section-title">📌 クラスタリングとは？</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">教師なし学習</span>
+    <h3>クラスタリングの目的</h3>
+    <ul>
+        <li>似ているデータ同士をグループ化</li>
+        <li>正解ラベルは不要</li>
+        <li>顧客分析・異常検知で利用</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">教師あり学習との違い</span>
+    <h3>最大のポイント</h3>
+    <ul>
+        <li>分類・回帰 → ラベル必要</li>
+        <li>クラスタリング → ラベル不要</li>
+        <li>データ構造の発見が目的</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 教師ありvs教師なし -->
+<div class="section-title">⚔️ 教師あり学習 vs 教師なし学習</div>
+
+<div class="card">
+<table class="compare">
+<thead>
+<tr>
+<th></th>
+<th>教師あり学習</th>
+<th>教師なし学習</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ラベル</td>
+<td>必要</td>
+<td><b>不要</b></td>
+</tr>
+<tr>
+<td>代表手法</td>
+<td>分類・回帰</td>
+<td><b>クラスタリング・次元削減</b></td>
+</tr>
+<tr>
+<td>例</td>
+<td>スパム判定・売上予測</td>
+<td>顧客分析・異常検知</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- k-means -->
+<div class="section-title">🎯 k-means法（最頻出）</div>
+
+<div class="card">
+
+<div class="flow">
+① k を決定
+<br><span class="arrow">↓</span><br>
+
+② 重心（Centroid）を配置
+<br><span class="arrow">↓</span><br>
+
+③ 最も近い重心へ割り当て
+<br><span class="arrow">↓</span><br>
+
+④ 重心を再計算
+<br><span class="arrow">↓</span><br>
+
+⑤ 収束するまで繰り返し
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">メリット</span>
+    <ul>
+        <li>シンプル</li>
+        <li>計算が高速</li>
+        <li>実装しやすい</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">デメリット</span>
+    <ul>
+        <li><span class="warning">kを事前に決める必要</span></li>
+        <li>初期値依存</li>
+        <li>外れ値に弱い</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">前提</span>
+    <ul>
+        <li>球状クラスタ向き</li>
+        <li>複雑形状は苦手</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- エルボー法 -->
+<div class="section-title">📉 エルボー法</div>
+
+<div class="card">
+<div class="flow">
+
+kを1,2,3,4...
+<br><span class="arrow">↓</span><br>
+
+WCSS計算
+<br><span class="arrow">↓</span><br>
+
+グラフ作成
+<br><span class="arrow">↓</span><br>
+
+急激に折れ曲がる点
+<br><span class="arrow">↓</span><br>
+
+最適なkの候補
+
+</div>
+
+<p style="margin-top:15px;">
+<span class="highlight">WCSS（クラスタ内誤差平方和）</span>が急激に減少しなくなる地点を選ぶ。
+</p>
+
+</div>
+
+<!-- 階層 -->
+<div class="section-title">🌳 階層的クラスタリング</div>
+
+<div class="grid">
+
+<div class="card">
+    <h3>特徴</h3>
+    <ul>
+        <li>段階的に統合または分割</li>
+        <li>kを事前指定不要</li>
+        <li>デンドログラムで可視化</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>凝集型</h3>
+    <ul>
+        <li>小さなクラスタから統合</li>
+        <li>ボトムアップ方式</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>分割型</h3>
+    <ul>
+        <li>全体から分割</li>
+        <li>トップダウン方式</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- リンケージ -->
+<div class="section-title">🔗 リンケージ法</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>方法</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>単連結法</td>
+<td>クラスタ間の最短距離</td>
+</tr>
+<tr>
+<td>完全連結法</td>
+<td>クラスタ間の最長距離</td>
+</tr>
+<tr>
+<td>平均連結法</td>
+<td>全点間距離の平均</td>
+</tr>
+<tr>
+<td><b>ウォード法</b></td>
+<td>クラスタ内誤差平方和の増加を最小化</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- DBSCAN -->
+<div class="section-title">🔥 DBSCAN</div>
+
+<div class="grid">
+
+<div class="card">
+    <span class="badge">密度ベース</span>
+    <h3>特徴</h3>
+    <ul>
+        <li>密集領域をクラスタ化</li>
+        <li>k不要</li>
+        <li>任意形状に対応</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">最大の強み</span>
+    <h3>外れ値検出</h3>
+    <ul>
+        <li><span class="highlight">異常値を自動検出</span></li>
+        <li>ノイズを別扱いできる</li>
+    </ul>
+</div>
+
+<div class="card">
+    <span class="badge">弱点</span>
+    <h3>計算コスト</h3>
+    <ul>
+        <li>大規模データで重くなる</li>
+        <li>パラメータ調整が必要</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- GMM -->
+<div class="section-title">📊 混合ガウスモデル（GMM）</div>
+
+<div class="card">
+
+<ul>
+<li>複数のガウス分布の混合を仮定</li>
+<li><span class="highlight">EMアルゴリズム</span>で推定</li>
+<li>k-meansの確率的拡張版</li>
+<li>各クラスタへの<span class="highlight">所属確率</span>が得られる</li>
+</ul>
+
+</div>
+
+<!-- 評価 -->
+<div class="section-title">📏 評価指標</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>指標</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>シルエット係数</td>
+<td>−1〜1、1に近いほど良い</td>
+</tr>
+<tr>
+<td>WCSS</td>
+<td>クラスタ内誤差平方和（小さいほど良い）</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 次元削減 -->
+<div class="section-title">📉 次元削減（関連する教師なし学習）</div>
+
+<div class="grid">
+
+<div class="card">
+    <h3>PCA</h3>
+    <ul>
+        <li>主成分分析</li>
+        <li>分散最大方向へ射影</li>
+        <li>線形手法</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>t-SNE</h3>
+    <ul>
+        <li>高次元可視化</li>
+        <li>非線形変換</li>
+        <li>2D・3D表示に利用</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>UMAP</h3>
+    <ul>
+        <li>t-SNEより高速</li>
+        <li>大規模データ向け</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>オートエンコーダ</h3>
+    <ul>
+        <li>Encoder＋Decoder</li>
+        <li>深層学習ベースの次元削減</li>
+    </ul>
+</div>
+
+</div>
+
+<!-- 比較 -->
+<div class="section-title">✅ クラスタリング手法比較</div>
+
+<div class="card">
+
+<table class="compare">
+<thead>
+<tr>
+<th>手法</th>
+<th>k指定</th>
+<th>形状</th>
+<th>外れ値対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k-means</td>
+<td><span class="danger">必要</span></td>
+<td>球状向き</td>
+<td>弱い</td>
+</tr>
+<tr>
+<td>階層的</td>
+<td>不要</td>
+<td>柔軟</td>
+<td>普通</td>
+</tr>
+<tr>
+<td>DBSCAN</td>
+<td><span class="highlight">不要</span></td>
+<td>任意形状</td>
+<td><span class="highlight">自動検出</span></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<!-- 試験まとめ -->
+<div class="section-title">🎓 G検定頻出まとめ</div>
+
+<div class="flow">
+
+教師なし学習
+<br><span class="arrow">↓</span><br>
+
+クラスタリング
+<br><span class="arrow">↓</span><br>
+
+k-means
+（k指定・エルボー法）
+
+<br><span class="arrow">↓</span><br>
+
+階層的クラスタリング
+（デンドログラム）
+
+<br><span class="arrow">↓</span><br>
+
+DBSCAN
+（密度ベース・外れ値検出）
+
+<br><span class="arrow">↓</span><br>
+
+GMM
+（EMアルゴリズム）
+
+<br><span class="arrow">↓</span><br>
+
+PCA / t-SNE / UMAP
+（次元削減）
+
+</div>
+
+<div class="footer">
+G検定では「教師なし学習 → クラスタリング → k-means → エルボー法 → DBSCAN → PCA」の流れで出題されることが非常に多いです。特に「k-meansはk指定が必要」「DBSCANは外れ値に強い」は頻出ポイントです。
+</div>
+
+</div>
+
+</body>
+</html>
