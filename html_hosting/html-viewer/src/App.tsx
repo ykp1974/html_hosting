@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
-import { CheckCircle2, Circle, FileText, FileType2, FolderOpen, LayoutTemplate, Presentation, Search, Zap } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Circle, FileText, FileType2, FolderOpen, LayoutTemplate, Presentation, Search, Zap } from 'lucide-react';
 import HtmlViewer from './components/HtmlViewer';
 import { getFileKind, stripExt, type FileKind } from './fileKind';
 
@@ -30,6 +30,8 @@ function FileList() {
   const [status, setStatus] = useState<StatusMap>({});
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  // Quick Jumpで開いている親フォルダ（同時に開くのは1つだけ）
+  const [openParent, setOpenParent] = useState<string | null>(null);
   const [recentSummaries, setRecentSummaries] = useState<ProcessedEntry[]>([]);
 
   // 【2. データの取得】
@@ -173,6 +175,16 @@ function FileList() {
     return dir.replace(/^Docs\//, '').replace(/\//g, ' > ');
   };
 
+  // Quick Jump用に、フォルダを親フォルダ単位でまとめる
+  const dirsByParent: Record<string, string[]> = {};
+  for (const dir of Object.keys(filesByDir).sort((a, b) => a.localeCompare(b))) {
+    const parent = formatDirName(dir).split(' > ')[0];
+    (dirsByParent[parent] ??= []).push(dir);
+  }
+  const openDirs = openParent ? dirsByParent[openParent] ?? [] : [];
+  const jumpClass = 'px-4 py-2 rounded-lg border transition-all text-sm font-medium hover:shadow-sm';
+  const jumpIdleClass = 'bg-white border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-300';
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -272,17 +284,41 @@ function FileList() {
           <span className="w-full text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">
             Quick Jump
           </span>
-          {Object.keys(filesByDir)
-            .sort((a, b) => a.localeCompare(b))
-            .map(dir => (
-              <a
-                key={dir}
-                href={`#${dir}`}
-                className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-300 hover:shadow-sm transition-all text-sm font-medium"
+          {Object.entries(dirsByParent).map(([parent, dirs]) => {
+            // 子フォルダが無ければ、押すとそのまま移動する
+            if (dirs.length === 1 && formatDirName(dirs[0]) === parent) {
+              return (
+                <a key={parent} href={`#${dirs[0]}`} className={`${jumpClass} ${jumpIdleClass}`}>
+                  {parent}
+                </a>
+              );
+            }
+            const isOpen = openParent === parent;
+            return (
+              <button
+                key={parent}
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpenParent(isOpen ? null : parent)}
+                className={`${jumpClass} inline-flex items-center gap-1.5 ${isOpen ? 'bg-indigo-600 border-indigo-600 text-white' : jumpIdleClass}`}
               >
-                {formatDirName(dir)}
-              </a>
-            ))}
+                {parent}
+                <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+              </button>
+            );
+          })}
+          {openDirs.length > 0 && (
+            <div className="w-full flex flex-wrap gap-3 pt-3 border-t border-slate-200">
+              {openDirs.map(dir => {
+                const label = formatDirName(dir);
+                return (
+                  <a key={dir} href={`#${dir}`} className={`${jumpClass} ${jumpIdleClass}`}>
+                    {label === openParent ? `${label}（直下）` : label.slice(`${openParent} > `.length)}
+                  </a>
+                );
+              })}
+            </div>
+          )}
         </nav>
       )}
 
