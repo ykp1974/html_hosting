@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a0b15">
+<title>Transformer・BERT・GPT・LLM｜G検定要点サマリー</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0b15;--panel:#121526;--line:#303653;--text:#f0f2ff;--muted:#a9aec8;--cyan:#72e3ef;--purple:#b6a0ff;--pink:#ff9ecb;--amber:#ffd27a;--green:#7be2b0;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#302659 0,transparent 34%),radial-gradient(ellipse at 0 28%,#10343c 0,transparent 27%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.7;letter-spacing:.012em}
+main{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:48px 0 60px}
+.hero{position:relative;overflow:hidden;padding:36px 38px;border-radius:26px;border:1px solid #4d4c75;background:linear-gradient(135deg,#191a32ee,#101624ee);box-shadow:0 18px 60px #0005}
+.eyebrow,.kicker{color:var(--cyan);font-weight:850;font-size:.73rem;letter-spacing:.14em}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.2;letter-spacing:-.03em;margin:14px 0 12px}
+.grad{background:linear-gradient(100deg,#f1f3ff,#79e8ef 48%,#c1a6ff);color:transparent;-webkit-background-clip:text;background-clip:text}
+.lede{color:var(--muted);font-size:1rem;margin:0;max-width:800px}
+.hero-call{margin-top:22px;padding:13px 16px;border:1px solid #72e3ef3b;border-radius:13px;background:#72e3ef0c;color:#dceaf3;font-size:.9rem}.hero-call b{color:var(--cyan)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+.map a{display:block;text-decoration:none;padding:12px 14px;border-radius:13px;background:#0b1220aa;border:1px solid #303953;color:#e0e6f6;font-size:.8rem}
+.map a b{display:block;font-size:.74rem;letter-spacing:.06em;margin-bottom:2px}
+.map a:nth-child(1) b{color:var(--cyan)}.map a:nth-child(2) b{color:var(--pink)}.map a:nth-child(3) b{color:var(--purple)}.map a:nth-child(4) b{color:var(--green)}
+.section{margin-top:46px}
+.sh{margin-bottom:16px}.sh h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.3;margin:4px 0 4px}.sh p{color:var(--muted);font-size:.88rem;margin:0}
+.grid{display:grid;gap:13px}.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.card{padding:19px;border-radius:var(--radius);background:linear-gradient(145deg,#151a2d,#101624);border:1px solid var(--line)}
+.card h3{font-size:.98rem;margin:0 0 6px}.card p,.card li{color:var(--muted);font-size:.84rem;margin:0}.card ul{margin:6px 0 0;padding-left:1.2em}.card li{margin:3px 0}
+.card .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;border:1px solid #39415d;color:#c7cde0;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.c-cyan{border-top:2px solid var(--cyan)}.c-pink{border-top:2px solid var(--pink)}.c-purple{border-top:2px solid var(--purple)}.c-amber{border-top:2px solid var(--amber)}.c-green{border-top:2px solid var(--green)}
+em{font-style:normal;color:#fff;font-weight:700}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px;font-size:.8rem}
+.flow span{padding:6px 11px;border-radius:10px;background:#0b1020;border:1px solid #2b3150;color:#dfe4f7}
+.flow i{font-style:normal;color:var(--muted)}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#dfd6ff;font-size:.82rem;background:#0b1020;border:1px solid #2b3150;padding:7px 10px;border-radius:9px;display:inline-block;margin:8px 0 2px}
+.warn{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #ff9ecb42;background:#ff9ecb0c;color:#ebdce7;font-size:.85rem}.warn b{color:#ffb6d4}
+.tip{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #7be2b042;background:#7be2b00c;color:#dcefe6;font-size:.85rem}.tip b{color:var(--green)}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.83rem;background:#0f1523;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid #ffffff10;text-align:left;vertical-align:top}
+thead th{color:var(--cyan);font-size:.76rem;letter-spacing:.06em;background:#121a2b}
+tbody th{color:#fff;white-space:nowrap}td{color:#cfd4e6}
+.quiz details{margin:8px 0;border:1px solid var(--line);border-radius:13px;background:#0f1523;padding:11px 15px}
+.quiz summary{cursor:pointer;font-size:.88rem;color:#e8ebf8}.quiz summary::marker{color:var(--cyan)}
+.quiz details p{margin:8px 0 0;color:var(--green);font-size:.86rem}
+footer{margin-top:44px;color:#6f7590;font-size:.75rem;text-align:center}
+@media (max-width:820px){.three,.map{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){main{width:calc(100% - 32px);padding-top:24px}.hero{padding:24px 20px}.two,.three,.map{grid-template-columns:1fr}h1{font-size:1.75rem}}
+</style>
+
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">G検定 ／ 07 自然言語処理</div>
+  <h1><span class="grad">Transformer</span><br>BERT・GPT・LLM</h1>
+  <p class="lede">単語を数値で表す方法から、Transformer、事前学習モデル、そしてChatGPTのような大規模言語モデル（LLM）まで。出題の多い★★★が集中する分野です。</p>
+  <div class="hero-call"><b>最重要の3点</b>：Transformerは<em>Self-Attention＋位置エンコーディング</em>／BERTは<em>エンコーダでMLM・NSP</em>、GPTは<em>デコーダで次の単語予測</em>／LLMは<em>RLHF・RAG・ハルシネーション</em>をセットで。</div>
+  <nav class="map">
+    <a href="#words"><b>単語の表現</b>BoW・TF-IDF・word2vec</a>
+    <a href="#transformer"><b>Transformer</b>Self-Attention・位置</a>
+    <a href="#pretrain"><b>事前学習モデル</b>BERT・GPT・T5</a>
+    <a href="#llm"><b>LLM</b>プロンプト・RLHF・RAG</a>
+  </nav>
+</header>
+
+<section class="section" id="words">
+  <div class="sh"><div class="kicker">WORD REPRESENTATION</div><h2>単語の表現</h2><p>コンピュータで扱うために、文章や単語を数値（ベクトル）にする。</p></div>
+  <div class="grid three">
+    <div class="card c-cyan"><span class="tag">局所表現</span><h3>one-hot表現</h3><p>語彙数の長さのベクトルで、該当する単語の位置だけ1、他は0。単純だが<em>次元が巨大でスカスカ</em>。単語どうしの<em>意味の近さを表せない</em>（どの2語も直交）。</p></div>
+    <div class="card c-pink"><span class="tag">文書の表現</span><h3>Bag-of-Words（BoW）</h3><p>文書を「各単語が何回出たか」で表す。<em>語順を無視</em>する（袋に単語を放り込むイメージ）。</p></div>
+    <div class="card c-purple"><span class="tag">文書の表現</span><h3>TF-IDF</h3><p>TF（文書内での出現頻度）× IDF（多くの文書に出る語ほど小さくなる値）。「この文書に特徴的な単語」ほど大きくなる。「は」「の」のようなどこにでも出る語は小さくなる。</p></div>
+    <div class="card c-amber"><span class="tag">並びの表現</span><h3>N-gram</h3><p>連続するN個の単語（または文字）を1まとまりとして扱う。2個ならバイグラム、3個ならトライグラム。BoWが失う語順を少し補える。</p></div>
+    <div class="card c-green"><span class="tag">分散表現</span><h3>分散表現（単語埋め込み）</h3><p>単語を数百次元程度の<em>密な実数ベクトル</em>で表す。意味が近い単語はベクトルも近くなる。「王−男＋女≒女王」のような演算ができる。土台は「単語の意味は周囲の単語で決まる」という<em>分布仮説</em>。</p></div>
+    <div class="card"><span class="tag">2013 ／ ミコロフ（Google）</span><h3>word2vec</h3><p>分散表現を学習する代表的手法。<em>CBOW</em>は周囲の単語から中心の単語を予測、<em>Skip-gram</em>は中心の単語から周囲の単語を予測する。</p></div>
+  </div>
+  <div class="grid three" style="margin-top:13px">
+    <div class="card"><span class="tag">2016 ／ Facebook</span><h3>fastText</h3><p>単語をさらに<em>文字N-gram（部分語）</em>に分けて学習。学習データにない単語（未知語）や活用形にも対応しやすい。</p></div>
+    <div class="card"><span class="tag">2014 ／ スタンフォード</span><h3>GloVe</h3><p>コーパス全体での単語の共起回数（共起行列）をもとに分散表現を学習する。</p></div>
+    <div class="card c-cyan"><span class="tag">2018 ／ AllenAI</span><h3>ELMo</h3><p><em>双方向LSTM</em>で、文脈に応じて単語のベクトルを変える。「銀行の<b>bank</b>」と「川岸の<b>bank</b>」を区別できる（word2vecは1単語1ベクトル）。</p></div>
+  </div>
+  <div class="warn"><b>ひっかけ注意</b>：<b>CBOW＝周り→中心</b>、<b>Skip-gram＝中心→周り</b>。逆にした選択肢がよく出る。word2vecは文脈によらず<b>1単語に1つのベクトル</b>（多義語を区別できない）。</div>
+</section>
+
+<section class="section" id="transformer">
+  <div class="sh"><div class="kicker">TRANSFORMER</div><h2>Transformer</h2><p>2017年、Googleの論文「Attention Is All You Need」で発表。RNNもCNNも使わず、Attentionだけで系列を処理する。</p></div>
+  <div class="card c-purple">
+    <h3>全体構造</h3>
+    <div class="flow"><span>入力の埋め込み＋位置エンコーディング</span><i>→</i><span>エンコーダ（N層）</span><i>→</i><span>デコーダ（N層）</span><i>→</i><span>出力（次の単語の確率）</span></div>
+    <ul>
+      <li>エンコーダの各層：<em>Multi-Head Self-Attention</em> → <em>位置ごとの全結合層（FFN）</em>。それぞれに<em>残差結合とレイヤー正規化</em>が付く。</li>
+      <li>デコーダの各層：未来の単語を見ないよう隠した <em>Masked Self-Attention</em> → エンコーダの出力を参照する <em>Source-Target Attention</em> → FFN。</li>
+      <li>RNNのように1語ずつ順番に処理しないので、<em>並列計算ができ学習が速い</em>。遠く離れた単語の関係も1回で直接計算できる。</li>
+    </ul>
+  </div>
+  <div class="grid three" style="margin-top:13px">
+    <div class="card c-cyan"><h3>Self-Attention</h3><p>文中の各単語が、<em>同じ文の他のすべての単語</em>との関連度を計算し、その重みで情報を集める。Query・Key・Valueを使う。</p><div class="formula">softmax( QKᵀ / √dₖ ) V</div><p>√dₖで割るのは、内積が大きくなりすぎて勾配が小さくなるのを防ぐため（Scaled Dot-Product Attention）。</p></div>
+    <div class="card c-pink"><h3>Multi-Head Attention</h3><p>Attentionを<em>複数（ヘッド）並列</em>に計算し、結果を連結する。ヘッドごとに文法的な関係、意味的な関係など<em>異なる観点</em>の関係を捉えられる。</p></div>
+    <div class="card c-amber"><h3>位置エンコーディング</h3><p>Self-Attentionだけでは<em>語順の情報がない</em>（単語の集合として扱ってしまう）。そこで、単語の位置を表すベクトルを埋め込みに<em>足し合わせる</em>。元論文では<em>sin・cos関数</em>で作る。</p></div>
+  </div>
+  <div class="tip"><b>周辺知識</b>：Transformerは自然言語以外にも広がった。画像を小さなパッチに分けて単語のように扱う <b>Vision Transformer（ViT）</b>、音声認識の Whisper など。</div>
+</section>
+
+<section class="section" id="pretrain">
+  <div class="sh"><div class="kicker">PRE-TRAINED MODELS</div><h2>事前学習モデル</h2><p>大量のテキストで<em>事前学習</em>し、個別のタスクに合わせて<em>ファインチューニング</em>する。正解ラベル不要のテキストから学ぶ自己教師あり学習。</p></div>
+  <div class="grid two">
+    <div class="card c-cyan">
+      <span class="tag">2018 ／ Google</span>
+      <h3>BERT</h3>
+      <p>Bidirectional Encoder Representations from Transformers。Transformerの<em>エンコーダだけ</em>を使い、文の<em>前後両方向</em>の文脈を同時に見る。文の分類・質問応答など<em>文章の理解</em>が得意。</p>
+      <ul>
+        <li><em>MLM（Masked Language Model）</em>：入力の単語の一部（約15%）を[MASK]などで隠し、それを当てる。</li>
+        <li><em>NSP（Next Sentence Prediction）</em>：2つの文が連続しているかを当てる。</li>
+      </ul>
+    </div>
+    <div class="card c-pink">
+      <span class="tag">2018〜 ／ OpenAI</span>
+      <h3>GPT</h3>
+      <p>Generative Pre-trained Transformer。Transformerの<em>デコーダだけ</em>を使い、前の単語から<em>次の単語を予測</em>する（自己回帰型・一方向）。<em>文章の生成</em>が得意。モデルを大きくするほど性能が上がることを示した。</p>
+    </div>
+  </div>
+  <div class="tw" style="margin-top:13px"><table>
+    <thead><tr><th>モデル</th><th>年</th><th>パラメータ数</th><th>ポイント</th></tr></thead>
+    <tbody>
+      <tr><th>GPT（初代）</th><td>2018</td><td>約1.2億</td><td>事前学習＋ファインチューニング</td></tr>
+      <tr><th>BERT（Large）</th><td>2018</td><td>約3.4億</td><td>双方向、MLM・NSP</td></tr>
+      <tr><th>GPT-2</th><td>2019</td><td>約15億</td><td>ファインチューニングなしでも多様なタスク。悪用を懸念し段階的に公開</td></tr>
+      <tr><th>T5</th><td>2019</td><td>最大約110億</td><td>すべてのタスクを「テキスト→テキスト」に統一（Google、エンコーダ・デコーダ型）</td></tr>
+      <tr><th>GPT-3</th><td>2020</td><td>約1750億</td><td>Few-shot（例を数個見せるだけ）で多様なタスクをこなす</td></tr>
+      <tr><th>GPT-4</th><td>2023</td><td>非公開</td><td>画像も入力できるマルチモーダル</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><b>BERTの改良版</b>：<b>RoBERTa</b>（NSPをやめ、より多くのデータで長く学習）、<b>ALBERT</b>（パラメータ共有で軽量化）、<b>DistilBERT</b>（知識の蒸留で小型化）。<b>XLNet</b> は単語の並べ替えで双方向の文脈を学ぶ。</div>
+  <div class="warn"><b>ひっかけ注意</b>：<b>BERT＝エンコーダ・双方向・理解向き</b>、<b>GPT＝デコーダ・一方向（左から右）・生成向き</b>、<b>T5＝エンコーダ・デコーダ両方</b>。「BERTは次の単語を予測して学習」は誤り。</div>
+</section>
+
+<section class="section" id="llm">
+  <div class="sh"><div class="kicker">LLM</div><h2>大規模言語モデル（LLM）</h2><p>数十億〜数千億以上のパラメータを持つ言語モデル。2022年11月公開のChatGPTで一気に普及した。</p></div>
+
+  <div class="sh" style="margin-bottom:10px"><h2 style="font-size:1.2rem">使い方の工夫（プロンプト側）</h2></div>
+  <div class="grid two">
+    <div class="card c-cyan"><h3>プロンプトエンジニアリング</h3><p>LLMへの指示文（プロンプト）を工夫して、望む出力を引き出す技術。役割の指定、出力形式の指定、手順の明示など。</p></div>
+    <div class="card c-purple"><h3>In-Context Learning（文脈内学習）</h3><p>モデルの<em>パラメータを更新せず</em>、プロンプト内の説明や例だけでタスクをこなす能力。GPT-3で注目された。</p></div>
+    <div class="card c-pink"><h3>Zero-shot ／ One-shot ／ Few-shot</h3><p>プロンプトに入れる例の数で区別。例なし＝Zero-shot、1つ＝One-shot、数個＝Few-shot。ここでの「shot」は<em>学習ではなくプロンプト内の例</em>。</p></div>
+    <div class="card c-amber"><h3>Chain-of-Thought（CoT）</h3><p>答えだけでなく<em>途中の考え方（推論の過程）</em>を書かせることで、計算や論理の問題の正答率を上げる。「ステップごとに考えて」と一言加えるだけでも効果がある（Zero-shot CoT）。</p></div>
+  </div>
+
+  <div class="sh" style="margin:22px 0 10px"><h2 style="font-size:1.2rem">学習の工夫（モデル側）</h2></div>
+  <div class="grid two">
+    <div class="card c-green"><h3>インストラクションチューニング</h3><p>「指示」と「望ましい回答」の組を大量に使ってファインチューニングし、<em>指示に従う能力</em>を高める（例：FLAN）。</p></div>
+    <div class="card c-cyan"><h3>RLHF（人間のフィードバックによる強化学習）</h3><p>人間の好みに合う回答をするよう調整する。ChatGPTの前身 InstructGPT で使われた。</p>
+      <ul>
+        <li>① 人間が書いた模範回答で教師ありファインチューニング</li>
+        <li>② 複数の回答を人間が順位付けし、<em>報酬モデル</em>を学習</li>
+        <li>③ 報酬モデルの評価が高くなるよう強化学習（PPO）で調整</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sh" style="margin:22px 0 10px"><h2 style="font-size:1.2rem">課題と対策</h2></div>
+  <div class="grid two">
+    <div class="card c-pink"><span class="tag">課題</span><h3>ハルシネーション（幻覚）</h3><p>事実と異なる内容を<em>もっともらしく</em>生成してしまう現象。LLMは「正しさ」ではなく「文章としての自然さ」で次の単語を選ぶために起きる。学習データにない最新情報や社内情報にも答えられない。</p></div>
+    <div class="card c-green"><span class="tag">対策</span><h3>RAG（検索拡張生成）</h3><p>Retrieval-Augmented Generation。質問に関連する文書を<em>外部のデータベースから検索</em>し、その内容をプロンプトに加えて回答させる。モデルを再学習せずに最新・社内の情報を使え、ハルシネーションも減らせる。根拠となる出典も示しやすい。</p></div>
+  </div>
+  <div class="tip"><b>周辺キーワード</b>：<b>トークン</b>（LLMが扱う文字列の単位）、<b>コンテキストウィンドウ</b>（一度に扱えるトークン数の上限）、<b>LoRA</b>（一部の小さな行列だけを学習する軽量なファインチューニング）、<b>スケーリング則</b>（パラメータ数・データ量・計算量を増やすと性能が予測どおり上がる）、<b>創発的能力</b>（規模が一定を超えると急に現れる能力）、<b>AIエージェント</b>（LLMが外部ツールを使って複数の手順を自律的にこなす仕組み）。</div>
+</section>
+
+<section class="section">
+  <div class="sh"><div class="kicker">NLP BASICS</div><h2>自然言語処理の基本処理と評価</h2></div>
+  <div class="grid three">
+    <div class="card"><h3>形態素解析</h3><p>文を意味を持つ最小単位（形態素）に分け、品詞を付ける。日本語は単語の間に空白がないため特に重要。ツール例：MeCab。</p></div>
+    <div class="card"><h3>構文解析</h3><p>単語どうしの係り受けや文の構造（どの語がどの語を修飾するか）を解析する。その後に意味解析、文脈解析と続く。</p></div>
+    <div class="card"><h3>BLEU</h3><p>機械翻訳の評価指標。機械の訳と人間の参照訳で、<em>N-gramがどれだけ一致するか</em>を測る。0〜1（または0〜100）で、高いほど良い。</p></div>
+  </div>
+</section>
+
+<section class="section quiz">
+  <div class="sh"><div class="kicker">CHECK</div><h2>一問一答（タップで答え）</h2><p>隙間時間の確認用です。</p></div>
+  <details><summary>Q1. 文書内の頻度と、多くの文書に出る語ほど小さくなる値を掛けた指標は？</summary><p>TF-IDF</p></details>
+  <details><summary>Q2. word2vecで、周囲の単語から中心の単語を予測する方式は？</summary><p>CBOW（逆に中心→周囲は Skip-gram）</p></details>
+  <details><summary>Q3. 部分語（文字N-gram）を使い、未知語に強い単語埋め込みは？</summary><p>fastText</p></details>
+  <details><summary>Q4. 双方向LSTMで、文脈に応じて単語ベクトルを変えるモデルは？</summary><p>ELMo</p></details>
+  <details><summary>Q5. Transformerを発表した論文名は？</summary><p>「Attention Is All You Need」（2017年、Google）</p></details>
+  <details><summary>Q6. Self-Attentionだけでは失われる語順の情報を補う仕組みは？</summary><p>位置エンコーディング（元論文ではsin・cos関数）</p></details>
+  <details><summary>Q7. Attentionを複数並列に計算し、異なる観点の関係を捉える仕組みは？</summary><p>Multi-Head Attention</p></details>
+  <details><summary>Q8. BERTの2つの事前学習タスクは？</summary><p>MLM（隠した単語を当てる）と NSP（2文が連続しているかを当てる）</p></details>
+  <details><summary>Q9. GPTはTransformerのどの部分を使う？</summary><p>デコーダ（次の単語を予測する自己回帰型）</p></details>
+  <details><summary>Q10. すべてのタスクをテキスト→テキストの形に統一したGoogleのモデルは？</summary><p>T5</p></details>
+  <details><summary>Q11. GPT-3のパラメータ数は？</summary><p>約1750億</p></details>
+  <details><summary>Q12. パラメータを更新せず、プロンプト内の例だけでタスクをこなす能力は？</summary><p>In-Context Learning（文脈内学習）</p></details>
+  <details><summary>Q13. 途中の推論過程を書かせて正答率を上げる手法は？</summary><p>Chain-of-Thought（CoT）</p></details>
+  <details><summary>Q14. 人間の順位付けから報酬モデルを作り、強化学習で調整する手法は？</summary><p>RLHF</p></details>
+  <details><summary>Q15. 外部の文書を検索してプロンプトに加え、回答させる手法は？</summary><p>RAG（検索拡張生成）</p></details>
+  <details><summary>Q16. 事実と異なる内容をもっともらしく生成する現象は？</summary><p>ハルシネーション</p></details>
+  <details><summary>Q17. 機械翻訳の評価で、N-gramの一致度を測る指標は？</summary><p>BLEU</p></details>
+</section>
+
+<footer>G検定対策 ／ 07 自然言語処理 ／ 作成 2026-12</footer>
+</main>
+</body>
+</html>

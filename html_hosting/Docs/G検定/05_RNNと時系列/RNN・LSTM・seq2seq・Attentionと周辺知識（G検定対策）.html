@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a0b15">
+<title>RNN・LSTM・seq2seq・Attention｜G検定要点サマリー</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0b15;--panel:#121526;--line:#303653;--text:#f0f2ff;--muted:#a9aec8;--cyan:#72e3ef;--purple:#b6a0ff;--pink:#ff9ecb;--amber:#ffd27a;--green:#7be2b0;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#302659 0,transparent 34%),radial-gradient(ellipse at 0 28%,#10343c 0,transparent 27%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.7;letter-spacing:.012em}
+main{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:48px 0 60px}
+.hero{position:relative;overflow:hidden;padding:36px 38px;border-radius:26px;border:1px solid #4d4c75;background:linear-gradient(135deg,#191a32ee,#101624ee);box-shadow:0 18px 60px #0005}
+.eyebrow,.kicker{color:var(--cyan);font-weight:850;font-size:.73rem;letter-spacing:.14em}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.2;letter-spacing:-.03em;margin:14px 0 12px}
+.grad{background:linear-gradient(100deg,#f1f3ff,#79e8ef 48%,#c1a6ff);color:transparent;-webkit-background-clip:text;background-clip:text}
+.lede{color:var(--muted);font-size:1rem;margin:0;max-width:800px}
+.hero-call{margin-top:22px;padding:13px 16px;border:1px solid #72e3ef3b;border-radius:13px;background:#72e3ef0c;color:#dceaf3;font-size:.9rem}.hero-call b{color:var(--cyan)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+.map a{display:block;text-decoration:none;padding:12px 14px;border-radius:13px;background:#0b1220aa;border:1px solid #303953;color:#e0e6f6;font-size:.8rem}
+.map a b{display:block;font-size:.74rem;letter-spacing:.06em;margin-bottom:2px}
+.map a:nth-child(1) b{color:var(--cyan)}.map a:nth-child(2) b{color:var(--pink)}.map a:nth-child(3) b{color:var(--purple)}.map a:nth-child(4) b{color:var(--green)}
+.section{margin-top:46px}
+.sh{margin-bottom:16px}.sh h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.3;margin:4px 0 4px}.sh p{color:var(--muted);font-size:.88rem;margin:0}
+.grid{display:grid;gap:13px}.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.card{padding:19px;border-radius:var(--radius);background:linear-gradient(145deg,#151a2d,#101624);border:1px solid var(--line)}
+.card h3{font-size:.98rem;margin:0 0 6px}.card p,.card li{color:var(--muted);font-size:.84rem;margin:0}.card ul{margin:6px 0 0;padding-left:1.2em}.card li{margin:3px 0}
+.card .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;border:1px solid #39415d;color:#c7cde0;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.c-cyan{border-top:2px solid var(--cyan)}.c-pink{border-top:2px solid var(--pink)}.c-purple{border-top:2px solid var(--purple)}.c-amber{border-top:2px solid var(--amber)}.c-green{border-top:2px solid var(--green)}
+em{font-style:normal;color:#fff;font-weight:700}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px;font-size:.8rem}
+.flow span{padding:6px 11px;border-radius:10px;background:#0b1020;border:1px solid #2b3150;color:#dfe4f7}
+.flow i{font-style:normal;color:var(--muted)}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#dfd6ff;font-size:.82rem;background:#0b1020;border:1px solid #2b3150;padding:7px 10px;border-radius:9px;display:inline-block;margin:8px 0 2px}
+.warn{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #ff9ecb42;background:#ff9ecb0c;color:#ebdce7;font-size:.85rem}.warn b{color:#ffb6d4}
+.tip{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #7be2b042;background:#7be2b00c;color:#dcefe6;font-size:.85rem}.tip b{color:var(--green)}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.83rem;background:#0f1523;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid #ffffff10;text-align:left;vertical-align:top}
+thead th{color:var(--cyan);font-size:.76rem;letter-spacing:.06em;background:#121a2b}
+tbody th{color:#fff;white-space:nowrap}td{color:#cfd4e6}
+.quiz details{margin:8px 0;border:1px solid var(--line);border-radius:13px;background:#0f1523;padding:11px 15px}
+.quiz summary{cursor:pointer;font-size:.88rem;color:#e8ebf8}.quiz summary::marker{color:var(--cyan)}
+.quiz details p{margin:8px 0 0;color:var(--green);font-size:.86rem}
+footer{margin-top:44px;color:#6f7590;font-size:.75rem;text-align:center}
+@media (max-width:820px){.three,.map{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){main{width:calc(100% - 32px);padding-top:24px}.hero{padding:24px 20px}.two,.three,.map{grid-template-columns:1fr}h1{font-size:1.75rem}}
+</style>
+
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">G検定 ／ 06 RNNと系列モデル</div>
+  <h1><span class="grad">RNN・LSTM</span><br>seq2seq と Attention</h1>
+  <p class="lede">文章・音声・株価のように「順番に意味がある」データ（系列データ）を扱うモデル群。Transformer・BERT・GPTを理解する土台になります。</p>
+  <div class="hero-call"><b>最重要の3点</b>：RNNは<em>BPTTで学習し勾配消失が起きやすい</em>／LSTMは<em>3つのゲートとセル</em>で長期記憶を保つ／Attentionは<em>seq2seqの固定長ボトルネック</em>を解消した。</div>
+  <nav class="map">
+    <a href="#rnn"><b>RNN</b>再帰構造とBPTT</a>
+    <a href="#lstm"><b>LSTM・GRU</b>ゲートで長期記憶</a>
+    <a href="#seq2seq"><b>seq2seq</b>エンコーダ・デコーダ</a>
+    <a href="#attention"><b>Attention</b>必要な所に注目</a>
+  </nav>
+</header>
+
+<section class="section" id="rnn">
+  <div class="sh"><div class="kicker">RNN</div><h2>RNN（再帰型ニューラルネットワーク）</h2><p>前の時刻の情報を「隠れ状態」として次の時刻へ引き継ぐ。</p></div>
+  <div class="card c-cyan">
+    <h3>仕組み</h3>
+    <div class="flow"><span>x₁</span><i>→</i><span>h₁</span><i>→</i><span>h₂（x₂も入力）</span><i>→</i><span>h₃（x₃も入力）</span><i>→ …</i></div>
+    <ul>
+      <li>各時刻で「今の入力」と「1つ前の隠れ状態」から新しい隠れ状態を計算する。</li>
+      <li>すべての時刻で<em>同じ重みを使い回す</em>（重み共有）。そのため、長さの違う系列も扱える。</li>
+      <li>代表例：エルマンネットワーク（隠れ層を戻す）、ジョーダンネットワーク（出力層を戻す）。</li>
+    </ul>
+    <div class="formula">hₜ = tanh( W·xₜ ＋ U·hₜ₋₁ ＋ b )</div>
+  </div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card c-purple"><span class="tag">学習方法</span><h3>BPTT（通時的誤差逆伝播）</h3><p>Backpropagation Through Time。RNNを<em>時間方向に展開</em>して、普通の深いネットワークとみなして誤差逆伝播する。系列が長いと計算が重いため、一定の長さで区切る<em>Truncated BPTT</em>もよく使われる。</p></div>
+    <div class="card c-pink"><span class="tag">弱点</span><h3>勾配消失・勾配爆発</h3><p>時間をさかのぼるたびに同じ重みを何度も掛けるため、勾配が<em>極端に小さく（消失）</em>または<em>大きく（爆発）</em>なる。結果、<em>遠い過去の情報を学習できない</em>（長期依存性の問題）。</p></div>
+  </div>
+  <div class="tip"><b>対策の対応関係</b>：勾配<b>爆発</b> → <b>勾配クリッピング</b>（勾配の大きさに上限を設ける）。勾配<b>消失</b> → <b>LSTM・GRU</b> などゲート付きの構造。</div>
+</section>
+
+<section class="section" id="lstm">
+  <div class="sh"><div class="kicker">LSTM / GRU</div><h2>LSTM と GRU</h2><p>ゲートで「何を覚え、何を忘れるか」を調整し、長期の依存関係を学習できるようにした。</p></div>
+  <div class="card c-cyan">
+    <span class="tag">1997 ／ ホッフライター、シュミットフーバー</span>
+    <h3>LSTM（Long Short-Term Memory）</h3>
+    <p>隠れ状態とは別に、長期の情報を運ぶ<em>セル（記憶セル）</em>を持つ。セルの値はほぼそのまま次の時刻へ流れるため、勾配が消えにくい（<em>CEC：Constant Error Carousel</em>）。</p>
+  </div>
+  <div class="grid three" style="margin-top:13px">
+    <div class="card c-pink"><span class="tag">FORGET</span><h3>忘却ゲート</h3><p>セルに残っている過去の情報を<em>どれだけ忘れるか</em>を決める。初期のLSTMにはなく、後から追加された（2000年）。</p></div>
+    <div class="card c-purple"><span class="tag">INPUT</span><h3>入力ゲート</h3><p>新しい情報を<em>どれだけセルに書き込むか</em>を決める。</p></div>
+    <div class="card c-amber"><span class="tag">OUTPUT</span><h3>出力ゲート</h3><p>セルの情報を<em>どれだけ隠れ状態として出力するか</em>を決める。</p></div>
+  </div>
+  <div class="tip"><b>ゲートの中身</b>：各ゲートは<b>シグモイド関数</b>で0〜1の値を出し、「どれだけ通すか」の割合として掛け合わせる。書き込む候補の値には <b>tanh</b> を使う。</div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card c-green"><span class="tag">2014 ／ チョ（Cho）ら</span><h3>GRU（Gated Recurrent Unit）</h3><p>LSTMを簡略化したもの。セルを持たず、ゲートは<em>リセットゲート</em>（過去の情報をどれだけ無視するか）と<em>更新ゲート</em>（過去と新しい情報の混ぜ具合）の<em>2つ</em>だけ。パラメータが少なく計算が軽い。</p></div>
+    <div class="card c-cyan"><span class="tag">構造の工夫</span><h3>双方向RNN（Bidirectional RNN）</h3><p>過去→未来と、未来→過去の<em>2方向</em>のRNNを組み合わせ、前後両方の文脈を使う。文全体が手元にある翻訳や品詞タグ付けに有効。未来の入力が必要なので、<em>リアルタイムの逐次予測には使えない</em>。ELMoは双方向LSTMを使う。</p></div>
+  </div>
+  <div class="tw" style="margin-top:13px"><table>
+    <thead><tr><th>モデル</th><th>ゲート</th><th>セル</th><th>特徴</th></tr></thead>
+    <tbody>
+      <tr><th>RNN</th><td>なし</td><td>なし</td><td>単純。長期依存が苦手（勾配消失）</td></tr>
+      <tr><th>LSTM</th><td>忘却・入力・出力の3つ</td><td>あり</td><td>長期記憶に強い。パラメータが多い</td></tr>
+      <tr><th>GRU</th><td>リセット・更新の2つ</td><td>なし</td><td>LSTMの簡略版。軽くて性能は同程度</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><b>ひっかけ注意</b>：「GRUには忘却ゲートがある」「LSTMのゲートは2つ」は誤り。<b>LSTM＝3つ（忘却・入力・出力）</b>、<b>GRU＝2つ（リセット・更新）</b>。</div>
+</section>
+
+<section class="section" id="seq2seq">
+  <div class="sh"><div class="kicker">SEQ2SEQ</div><h2>seq2seq（エンコーダ・デコーダ）</h2><p>2014年、Googleのサツケヴァー（Sutskever）らが提案。系列を受け取って別の系列を出す。機械翻訳で有名に。</p></div>
+  <div class="card c-purple">
+    <div class="flow"><span>入力文「I am a cat」</span><i>→</i><span>エンコーダ（RNN/LSTM）</span><i>→</i><span>文脈ベクトル（固定長）</span><i>→</i><span>デコーダ（RNN/LSTM）</span><i>→</i><span>出力文「吾輩は猫である」</span></div>
+    <ul>
+      <li><em>エンコーダ</em>：入力系列を読み込み、最後の隠れ状態を<em>文脈ベクトル</em>にまとめる。</li>
+      <li><em>デコーダ</em>：文脈ベクトルを受け取り、1単語ずつ出力する。前に出した単語を次の入力にする（自己回帰）。</li>
+      <li>応用：機械翻訳、文章要約、対話システム、画像キャプション生成（エンコーダをCNNに替える）。</li>
+    </ul>
+  </div>
+  <div class="warn"><b>seq2seqの弱点</b>：入力がどんなに長くても<b>固定長の文脈ベクトル1つ</b>に押し込むため、長い文では情報が失われ、精度が落ちる。これを解決したのが <b>Attention</b>。</div>
+
+  <div class="grid two" style="margin-top:13px">
+    <div class="card c-amber"><span class="tag">学習の工夫</span><h3>Teacher Forcing（教師強制）</h3><p>デコーダの学習時、次の入力に<em>自分の予測ではなく正解の単語</em>を与える方法。学習が速く安定する。一方、推論時は自分の予測を使うため、学習時と条件がずれる<em>露出バイアス（exposure bias）</em>が起きる。対策に、正解と予測を確率的に混ぜる<em>スケジュールドサンプリング</em>がある。</p></div>
+    <div class="card c-green"><span class="tag">推論の工夫</span><h3>ビームサーチ</h3><p>デコーダで毎回最も確率の高い単語だけを選ぶ（貪欲法）のではなく、<em>上位k個の候補を並行して保持</em>しながら出力文を探す方法。より自然な文を見つけやすい。</p></div>
+  </div>
+</section>
+
+<section class="section" id="attention">
+  <div class="sh"><div class="kicker">ATTENTION</div><h2>Attention（注意機構）</h2><p>2014〜2015年、バダナウ（Bahdanau）らが機械翻訳に導入。出力の各時点で「入力のどこに注目するか」を学習する。</p></div>
+  <div class="card c-cyan">
+    <h3>仕組み</h3>
+    <ul>
+      <li>文脈ベクトル1つだけでなく、エンコーダの<em>すべての時刻の隠れ状態</em>をデコーダが参照できるようにする。</li>
+      <li>デコーダが1単語出すたびに、各入力単語との<em>関連度（重み）</em>を計算し、重み付きの和を使う。「猫」を出すときは「cat」に強く注目する、という具合。</li>
+      <li>重みを見ると、どの入力に注目したかが分かるため、<em>解釈性</em>の手がかりにもなる。</li>
+    </ul>
+  </div>
+  <div class="grid three" style="margin-top:13px">
+    <div class="card c-pink"><h3>Source-Target Attention</h3><p>デコーダ側（Target）から、エンコーダ側（Source）の情報を参照する。seq2seqでのAttentionはこれ。</p></div>
+    <div class="card c-purple"><h3>Self-Attention</h3><p>同じ系列の中で、各単語が<em>他のすべての単語</em>との関係を計算する。Transformerの中心。</p></div>
+    <div class="card c-amber"><h3>Query・Key・Value</h3><p>Queryで問い合わせ、Keyとの類似度で重みを決め、その重みでValueを足し合わせる。Transformerの説明で使われる枠組み。</p></div>
+  </div>
+  <div class="tip"><b>次へのつながり</b>：2017年の論文「Attention Is All You Need」で、RNNを使わずAttentionだけで作った <b>Transformer</b> が登場。RNNと違い<b>並列計算</b>ができ、長い依存関係も直接扱える。ここから BERT・GPT・LLM へと続く。</div>
+</section>
+
+<section class="section">
+  <div class="sh"><div class="kicker">SUMMARY</div><h2>流れで覚える</h2><p>「何の弱点を何で解決したか」をつなげる。</p></div>
+  <div class="tw"><table>
+    <thead><tr><th>段階</th><th>弱点</th><th>解決策</th></tr></thead>
+    <tbody>
+      <tr><th>RNN</th><td>長期依存を学べない（勾配消失）</td><td>LSTM・GRU（ゲート構造）</td></tr>
+      <tr><th>RNN</th><td>勾配爆発</td><td>勾配クリッピング</td></tr>
+      <tr><th>単方向RNN</th><td>後ろの文脈が使えない</td><td>双方向RNN</td></tr>
+      <tr><th>seq2seq</th><td>固定長の文脈ベクトルに情報が収まらない</td><td>Attention</td></tr>
+      <tr><th>RNN＋Attention</th><td>逐次処理で並列化できず遅い</td><td>Transformer（Self-Attentionのみ）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="section quiz">
+  <div class="sh"><div class="kicker">CHECK</div><h2>一問一答（タップで答え）</h2><p>隙間時間の確認用です。</p></div>
+  <details><summary>Q1. RNNを時間方向に展開して誤差逆伝播する学習法は？</summary><p>BPTT（Backpropagation Through Time）</p></details>
+  <details><summary>Q2. RNNの勾配爆発への代表的な対策は？</summary><p>勾配クリッピング</p></details>
+  <details><summary>Q3. LSTMの3つのゲートは？</summary><p>忘却ゲート・入力ゲート・出力ゲート</p></details>
+  <details><summary>Q4. LSTMで、誤差をほぼそのまま流して勾配消失を防ぐ仕組みは？</summary><p>CEC（Constant Error Carousel）＝記憶セル</p></details>
+  <details><summary>Q5. GRUの2つのゲートは？</summary><p>リセットゲート・更新ゲート</p></details>
+  <details><summary>Q6. LSTMのゲートが0〜1の値を出すために使う活性化関数は？</summary><p>シグモイド関数</p></details>
+  <details><summary>Q7. 過去と未来の両方向から文脈を使うRNNは？使えない場面は？</summary><p>双方向RNN。未来の入力が必要なので、リアルタイムの逐次予測には使えない。</p></details>
+  <details><summary>Q8. seq2seqでエンコーダが入力をまとめたものは？その弱点は？</summary><p>文脈ベクトル。固定長なので長い入力だと情報が失われる。</p></details>
+  <details><summary>Q9. デコーダの学習時に、前の出力として正解を与える方法は？</summary><p>Teacher Forcing（教師強制）</p></details>
+  <details><summary>Q10. Teacher Forcingで学習時と推論時の条件がずれる問題は？</summary><p>露出バイアス（exposure bias）</p></details>
+  <details><summary>Q11. seq2seqの固定長ボトルネックを解決した仕組みは？</summary><p>Attention（注意機構）</p></details>
+  <details><summary>Q12. RNNを使わずAttentionだけで構成したモデルと、その論文名は？</summary><p>Transformer。「Attention Is All You Need」（2017年）</p></details>
+</section>
+
+<footer>G検定対策 ／ 06 RNNと系列モデル ／ 作成 2026-12</footer>
+</main>
+</body>
+</html>
