@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a0b15">
+<title>生成モデル（VAE・GAN・拡散モデル）｜G検定要点サマリー</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0b15;--panel:#121526;--line:#303653;--text:#f0f2ff;--muted:#a9aec8;--cyan:#72e3ef;--purple:#b6a0ff;--pink:#ff9ecb;--amber:#ffd27a;--green:#7be2b0;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#302659 0,transparent 34%),radial-gradient(ellipse at 0 28%,#10343c 0,transparent 27%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.7;letter-spacing:.012em}
+main{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:48px 0 60px}
+.hero{position:relative;overflow:hidden;padding:36px 38px;border-radius:26px;border:1px solid #4d4c75;background:linear-gradient(135deg,#191a32ee,#101624ee);box-shadow:0 18px 60px #0005}
+.eyebrow,.kicker{color:var(--cyan);font-weight:850;font-size:.73rem;letter-spacing:.14em}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.2;letter-spacing:-.03em;margin:14px 0 12px}
+.grad{background:linear-gradient(100deg,#f1f3ff,#79e8ef 48%,#c1a6ff);color:transparent;-webkit-background-clip:text;background-clip:text}
+.lede{color:var(--muted);font-size:1rem;margin:0;max-width:800px}
+.hero-call{margin-top:22px;padding:13px 16px;border:1px solid #72e3ef3b;border-radius:13px;background:#72e3ef0c;color:#dceaf3;font-size:.9rem}.hero-call b{color:var(--cyan)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+.map a{display:block;text-decoration:none;padding:12px 14px;border-radius:13px;background:#0b1220aa;border:1px solid #303953;color:#e0e6f6;font-size:.8rem}
+.map a b{display:block;font-size:.74rem;letter-spacing:.06em;margin-bottom:2px}
+.map a:nth-child(1) b{color:var(--cyan)}.map a:nth-child(2) b{color:var(--pink)}.map a:nth-child(3) b{color:var(--purple)}.map a:nth-child(4) b{color:var(--green)}
+.section{margin-top:46px}
+.sh{margin-bottom:16px}.sh h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.3;margin:4px 0 4px}.sh p{color:var(--muted);font-size:.88rem;margin:0}
+.grid{display:grid;gap:13px}.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.card{padding:19px;border-radius:var(--radius);background:linear-gradient(145deg,#151a2d,#101624);border:1px solid var(--line)}
+.card h3{font-size:.98rem;margin:0 0 6px}.card p,.card li{color:var(--muted);font-size:.84rem;margin:0}.card ul{margin:6px 0 0;padding-left:1.2em}.card li{margin:3px 0}
+.card .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;border:1px solid #39415d;color:#c7cde0;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.c-cyan{border-top:2px solid var(--cyan)}.c-pink{border-top:2px solid var(--pink)}.c-purple{border-top:2px solid var(--purple)}.c-amber{border-top:2px solid var(--amber)}.c-green{border-top:2px solid var(--green)}
+em{font-style:normal;color:#fff;font-weight:700}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px;font-size:.8rem}
+.flow span{padding:6px 11px;border-radius:10px;background:#0b1020;border:1px solid #2b3150;color:#dfe4f7}
+.flow i{font-style:normal;color:var(--muted)}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#dfd6ff;font-size:.82rem;background:#0b1020;border:1px solid #2b3150;padding:7px 10px;border-radius:9px;display:inline-block;margin:8px 0 2px}
+.warn{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #ff9ecb42;background:#ff9ecb0c;color:#ebdce7;font-size:.85rem}.warn b{color:#ffb6d4}
+.tip{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #7be2b042;background:#7be2b00c;color:#dcefe6;font-size:.85rem}.tip b{color:var(--green)}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.83rem;background:#0f1523;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid #ffffff10;text-align:left;vertical-align:top}
+thead th{color:var(--cyan);font-size:.76rem;letter-spacing:.06em;background:#121a2b}
+tbody th{color:#fff;white-space:nowrap}td{color:#cfd4e6}
+.quiz details{margin:8px 0;border:1px solid var(--line);border-radius:13px;background:#0f1523;padding:11px 15px}
+.quiz summary{cursor:pointer;font-size:.88rem;color:#e8ebf8}.quiz summary::marker{color:var(--cyan)}
+.quiz details p{margin:8px 0 0;color:var(--green);font-size:.86rem}
+footer{margin-top:44px;color:#6f7590;font-size:.75rem;text-align:center}
+@media (max-width:820px){.three,.map{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){main{width:calc(100% - 32px);padding-top:24px}.hero{padding:24px 20px}.two,.three,.map{grid-template-columns:1fr}h1{font-size:1.75rem}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">G検定 ／ 09 生成モデル</div>
+  <h1><span class="grad">生成モデル</span><br>VAE・GAN・拡散モデル</h1>
+  <p class="lede">データの「分布」を学習して、本物そっくりの新しいデータを作り出すモデル群。シラバスの重点項目で、近年の出題が増えている分野です。</p>
+  <div class="hero-call"><b>最重要の3点</b>：VAEは<em>潜在空間を確率分布</em>で学ぶ／GANは<em>生成器と識別器の対決</em>／拡散モデルは<em>ノイズを少しずつ取り除いて</em>生成する。</div>
+  <nav class="map">
+    <a href="#vae"><b>VAE</b>確率的なオートエンコーダ</a>
+    <a href="#gan"><b>GAN と派生</b>DCGAN・Pix2Pix・CycleGAN・StyleGAN</a>
+    <a href="#diffusion"><b>拡散モデル</b>DDPM・Stable Diffusion</a>
+    <a href="#multimodal"><b>マルチモーダル</b>CLIP・DALL·E・VQA</a>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="sh"><div class="kicker">BASICS</div><h2>識別モデルと生成モデル</h2><p>まず「何を学ぶか」の違いを押さえる。</p></div>
+  <div class="grid two">
+    <div class="card c-cyan"><span class="tag">識別モデル</span><h3>入力からラベルを当てる</h3><p>画像を見て「犬か猫か」を判定する。条件付き確率 <em>P(y|x)</em> を学ぶ。<br>例：ロジスティック回帰、SVM、一般的なCNN分類器</p></div>
+    <div class="card c-pink"><span class="tag">生成モデル</span><h3>データそのものの分布を学ぶ</h3><p>「犬の画像らしさ」の分布 <em>P(x)</em>（または <em>P(x, y)</em>）を学び、そこから新しいサンプルを作る。<br>例：VAE、GAN、拡散モデル、自己回帰モデル（GPTなど）</p></div>
+  </div>
+  <div class="tip"><b>キーワード「潜在変数（潜在空間）」</b>：データの背後にある少数の要因を表す変数。潜在空間の点を少し動かすと、生成される画像も少しずつ変わる（例：笑顔の度合い、顔の向き）。</div>
+</section>
+
+<section class="section" id="vae">
+  <div class="sh"><div class="kicker">VAE</div><h2>VAE（変分オートエンコーダ）</h2><p>2013年、キングマ（Kingma）らが提案。オートエンコーダを確率モデルに拡張したもの。</p></div>
+  <div class="card c-cyan">
+    <h3>仕組み</h3>
+    <div class="flow"><span>入力画像 x</span><i>→</i><span>エンコーダ</span><i>→</i><span>平均 μ と 分散 σ²</span><i>→</i><span>z をサンプリング</span><i>→</i><span>デコーダ</span><i>→</i><span>復元画像</span></div>
+    <ul>
+      <li>通常のオートエンコーダは入力を<em>1つの点</em>に圧縮するが、VAEは<em>正規分布（平均と分散）</em>として表す。</li>
+      <li>その分布から潜在変数 z をサンプリングしてデコーダに渡す。学習後はデコーダだけを使い、z を変えれば新しい画像が作れる。</li>
+      <li>サンプリングは微分できないため、<em>再パラメータ化トリック</em>（z = μ + σ・ε、εは標準正規分布からの乱数）で誤差逆伝播を可能にする。</li>
+    </ul>
+    <div class="formula">損失 = 再構成誤差 ＋ KLダイバージェンス（潜在分布と標準正規分布のずれ）</div>
+  </div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card"><h3>長所</h3><p>学習が安定している。潜在空間がなめらかで、2つの画像の中間を補間しやすい。</p></div>
+    <div class="card"><h3>短所</h3><p>生成画像が<em>ぼやけやすい</em>。GANや拡散モデルに比べて鮮明さで劣る。</p></div>
+  </div>
+  <div class="tip"><b>関連</b>：VQ-VAE（潜在変数を離散的なコードにしたもの。初代DALL·Eで利用）。Stable Diffusion でも、画像を潜在空間に圧縮する部分にVAEが使われている。</div>
+</section>
+
+<section class="section" id="gan">
+  <div class="sh"><div class="kicker">GAN</div><h2>GAN（敵対的生成ネットワーク）</h2><p>2014年、グッドフェロー（Ian Goodfellow）らが提案。ルカンが「過去10年で最も面白いアイデア」と評したことでも有名。</p></div>
+  <div class="grid two">
+    <div class="card c-pink"><span class="tag">GENERATOR</span><h3>生成器（ジェネレータ）</h3><p>ランダムなノイズ z から偽物の画像を作る。<em>識別器をだます</em>ことが目標。<br>たとえ：偽札を作る人</p></div>
+    <div class="card c-purple"><span class="tag">DISCRIMINATOR</span><h3>識別器（ディスクリミネータ）</h3><p>入力が本物の画像か、生成器の偽物かを見分ける。<em>見破る</em>ことが目標。<br>たとえ：偽札を見抜く警察</p></div>
+  </div>
+  <div class="card" style="margin-top:13px">
+    <h3>学習の考え方</h3>
+    <ul>
+      <li>2つのネットワークを交互に学習させる<em>ミニマックスゲーム</em>。互いに競い合うことで、生成器が本物と区別できない画像を作れるようになる。</li>
+      <li>理想的な到達点は、識別器の出力が常に0.5（本物か偽物か五分五分）になる<em>ナッシュ均衡</em>。</li>
+    </ul>
+  </div>
+  <div class="warn"><b>GANの弱点（頻出）</b>：①学習が不安定で収束しにくい　②<em>モード崩壊</em>（生成器が識別器をだましやすい似たような画像ばかり作り、多様性がなくなる）。対策の例として、損失にワッサースタイン距離を使う <b>WGAN</b> がある。</div>
+
+  <div class="sh" style="margin-top:28px"><h2 style="font-size:1.3rem">GANの派生モデル</h2><p>何が新しいかを1行で言えるようにする。</p></div>
+  <div class="grid three">
+    <div class="card c-cyan"><span class="tag">2015</span><h3>DCGAN</h3><p>生成器・識別器に<em>畳み込み層（CNN）</em>を使ったGAN。プーリングを使わず、バッチ正規化を導入して学習を安定させた。潜在ベクトルの足し引きで画像を操作できることも示した。</p></div>
+    <div class="card c-pink"><span class="tag">2014</span><h3>条件付きGAN（cGAN）</h3><p>ラベルなどの<em>条件</em>を生成器・識別器に与え、「数字の7を作る」のように生成内容を指定できるようにしたもの。Pix2Pixの土台。</p></div>
+    <div class="card c-purple"><span class="tag">2016</span><h3>Pix2Pix</h3><p>画像から画像への変換（線画→写真、昼→夜など）。<em>ペアになった画像</em>（変換前と変換後の対）で学習する条件付きGAN。生成器にU-Netを使う。</p></div>
+    <div class="card c-amber"><span class="tag">2017</span><h3>CycleGAN</h3><p>Pix2Pixと違い<em>ペア画像が不要</em>。馬⇔シマウマのように2つのドメイン間を変換する。A→B→Aと戻したとき元に戻るよう求める<em>サイクル一貫性損失</em>が特徴。</p></div>
+    <div class="card c-green"><span class="tag">2018</span><h3>StyleGAN</h3><p>NVIDIAが開発。潜在変数を各層に「スタイル」として入れ、顔の向き・髪型などを<em>階層的に制御</em>できる。実在しない人物の高解像度な顔画像で有名。前身は解像度を段階的に上げる Progressive GAN。</p></div>
+    <div class="card"><span class="tag">応用</span><h3>GANの使われ方</h3><p>画像生成、超解像（SRGAN）、画像修復、データ拡張、異常検知（AnoGAN）。一方でディープフェイクの悪用も問題になっている。</p></div>
+  </div>
+  <div class="tip"><b>ひっかけ注意</b>：「Pix2Pixはペア不要」は誤り。ペアが<b>必要</b>なのがPix2Pix、<b>不要</b>なのがCycleGAN。</div>
+</section>
+
+<section class="section" id="diffusion">
+  <div class="sh"><div class="kicker">DIFFUSION</div><h2>拡散モデル（Diffusion Model）</h2><p>2020年のDDPM（ホー Ho ら）で性能が大きく向上し、現在の画像生成AIの主流になった。</p></div>
+  <div class="grid two">
+    <div class="card c-cyan"><span class="tag">拡散過程（前向き）</span><h3>画像に少しずつノイズを足す</h3><p>本物の画像にガウスノイズを何百〜何千ステップかけて加え、最後は完全なノイズにする。この過程は<em>学習不要</em>で、決まった手順で行う。</p></div>
+    <div class="card c-pink"><span class="tag">逆拡散過程（後ろ向き）</span><h3>ノイズを少しずつ取り除く</h3><p>各ステップで「加えられたノイズ」を予測するネットワーク（主に<em>U-Net</em>）を学習する。生成時は純粋なノイズから出発し、ノイズ除去を繰り返して画像を作る。</p></div>
+  </div>
+  <div class="flow"><span>画像</span><i>→ ノイズ付加 →</i><span>ノイズ</span><i>→ ノイズ除去（学習した部分）→</i><span>新しい画像</span></div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card"><h3>長所</h3><p>高品質で多様な画像が作れる。GANより学習が安定し、モード崩壊が起きにくい。</p></div>
+    <div class="card"><h3>短所</h3><p>何十〜何百ステップも繰り返すため、<em>生成に時間がかかる</em>（GANは1回の計算で生成できる）。</p></div>
+  </div>
+
+  <div class="card c-purple" style="margin-top:13px">
+    <span class="tag">2022 ／ Stability AI・ミュンヘン大学ほか</span>
+    <h3>Stable Diffusion（潜在拡散モデル）</h3>
+    <ul>
+      <li>画像をそのまま扱わず、<em>VAEで圧縮した潜在空間</em>の上で拡散・ノイズ除去を行う（Latent Diffusion Model）。そのため計算量が少なく、家庭用GPUでも動く。</li>
+      <li>入力された文章を<em>CLIPのテキストエンコーダ</em>でベクトルにし、U-Netに条件として与える（テキスト→画像生成）。</li>
+      <li>モデルが<em>オープンに公開</em>され、利用が急速に広がった。同時期の代表例に DALL·E 2（OpenAI）、Imagen（Google）、Midjourney がある。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sh"><div class="kicker">COMPARE</div><h2>3つの生成モデルの比較</h2><p>この表を説明できれば、比較問題はほぼ解ける。</p></div>
+  <div class="tw"><table>
+    <thead><tr><th>モデル</th><th>考え方</th><th>画質</th><th>学習の安定性</th><th>生成速度</th><th>キーワード</th></tr></thead>
+    <tbody>
+      <tr><th>VAE</th><td>潜在空間を確率分布で学ぶ</td><td>ぼやけやすい</td><td>安定</td><td>速い</td><td>再パラメータ化トリック、KLダイバージェンス</td></tr>
+      <tr><th>GAN</th><td>生成器と識別器の敵対的学習</td><td>鮮明</td><td>不安定</td><td>速い</td><td>モード崩壊、ナッシュ均衡</td></tr>
+      <tr><th>拡散モデル</th><td>ノイズ除去を繰り返す</td><td>非常に高い</td><td>安定</td><td>遅い</td><td>DDPM、U-Net、潜在拡散</td></tr>
+      <tr><th>自己回帰モデル</th><td>前の要素から次を1つずつ予測</td><td>高い</td><td>安定</td><td>遅い</td><td>PixelCNN、GPT、WaveNet</td></tr>
+      <tr><th>フローベース</th><td>可逆な変換で分布を写す</td><td>中〜高</td><td>安定</td><td>速い</td><td>Glow、尤度を正確に計算できる</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="section" id="multimodal">
+  <div class="sh"><div class="kicker">MULTIMODAL</div><h2>マルチモーダル</h2><p>画像・テキスト・音声など複数の種類（モダリティ）のデータを組み合わせて扱う。</p></div>
+  <div class="grid two">
+    <div class="card c-cyan"><span class="tag">2021 ／ OpenAI</span><h3>CLIP</h3><p>Web上の約4億組の<em>画像とテキストのペア</em>を使い、対応するペアのベクトルが近く、違うペアが遠くなるように学習（<em>対照学習</em>）。学習していないクラスでも、ラベル名の文章と比べるだけで分類できる<em>ゼロショット分類</em>が可能。</p></div>
+    <div class="card c-pink"><span class="tag">2021〜 ／ OpenAI</span><h3>DALL·E</h3><p>文章から画像を生成するモデル。初代はTransformerと離散VAE、DALL·E 2（2022）はCLIPと拡散モデルを組み合わせた方式、DALL·E 3（2023）はChatGPTと連携。</p></div>
+    <div class="card c-purple"><span class="tag">画像→テキスト</span><h3>画像キャプション生成</h3><p>画像を見て説明文を作るタスク。初期はCNNで画像の特徴を取り出し、RNN（LSTM）で文章を作る構成が代表例（Show and Tell など）。</p></div>
+    <div class="card c-amber"><span class="tag">画像＋質問→回答</span><h3>VQA（Visual Question Answering）</h3><p>画像と質問文を入力し、答えを出力するタスク。例：画像を見せて「傘は何色？」→「赤」。</p></div>
+  </div>
+  <div class="tip"><b>周辺知識</b>：テキストから動画を作るモデル（Sora など）、画像も読めるLLM（GPT-4V など）もマルチモーダルの例。NeRFは複数の写真から3次元の場面を再構成する技術。</div>
+</section>
+
+<section class="section quiz">
+  <div class="sh"><div class="kicker">CHECK</div><h2>一問一答（タップで答え）</h2><p>隙間時間の確認用です。</p></div>
+  <details><summary>Q1. GANを構成する2つのネットワークは？</summary><p>生成器（ジェネレータ）と識別器（ディスクリミネータ）</p></details>
+  <details><summary>Q2. GANの生成器が似た画像ばかり作り、多様性を失う現象は？</summary><p>モード崩壊</p></details>
+  <details><summary>Q3. VAEでサンプリングを微分可能にする工夫は？</summary><p>再パラメータ化トリック（z = μ + σ・ε）</p></details>
+  <details><summary>Q4. VAEの損失関数を構成する2つの項は？</summary><p>再構成誤差 と KLダイバージェンス</p></details>
+  <details><summary>Q5. ペア画像なしでドメイン変換（馬⇔シマウマ）を行うGANは？その鍵となる損失は？</summary><p>CycleGAN。サイクル一貫性損失</p></details>
+  <details><summary>Q6. ペア画像で学習する画像変換GANは？</summary><p>Pix2Pix（条件付きGAN、生成器はU-Net）</p></details>
+  <details><summary>Q7. 畳み込み層とバッチ正規化を取り入れたGANは？</summary><p>DCGAN</p></details>
+  <details><summary>Q8. 高解像度の顔画像を、スタイルを階層的に制御しながら生成するNVIDIAのモデルは？</summary><p>StyleGAN</p></details>
+  <details><summary>Q9. 拡散モデルで、学習するのは前向き・後ろ向きどちらの過程？</summary><p>後ろ向き（ノイズを取り除く逆拡散過程）。前向きのノイズ付加は学習不要。</p></details>
+  <details><summary>Q10. Stable Diffusionが計算量を減らせる理由は？</summary><p>VAEで圧縮した潜在空間の上で拡散を行うから（潜在拡散モデル）</p></details>
+  <details><summary>Q11. 画像とテキストのペアを対照学習し、ゼロショット分類ができるモデルは？</summary><p>CLIP（OpenAI、2021年）</p></details>
+  <details><summary>Q12. GANを提案した人物は？</summary><p>イアン・グッドフェロー（2014年）</p></details>
+</section>
+
+<footer>G検定対策 ／ 09 生成モデル ／ 作成 2026-12</footer>
+</main>
+</body>
+</html>
