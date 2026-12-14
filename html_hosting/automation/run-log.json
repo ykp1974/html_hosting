@@ -328,5 +328,15 @@
     "processed": 0,
     "failed": 0,
     "failures": []
+  },
+  {
+    "runAt": "2026-12-14T08:56:57.006Z",
+    "pending": 4,
+    "processed": 2,
+    "failed": 2,
+    "failures": [
+      "https://www.aljazeera.com/video/newsfeed/2026/12/14/death-tolls-rises-after-earthquake-hits-northwest-china?traffic_source=rss",
+      "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss"
+    ]
   }
 ]
