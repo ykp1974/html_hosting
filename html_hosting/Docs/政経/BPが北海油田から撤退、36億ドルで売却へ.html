@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPが北海事業を売却し60年の歴史に幕</title>
+    <style>
+        :root {
+            --bp-green: #005A36;
+            --bp-dark: #111827;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--bp-dark), var(--bp-green));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--bp-green);
+            border-color: var(--bp-green);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #f0fdf4;
+            border-bottom: 4px solid var(--bp-green);
+        }
+
+        .summary-box strong {
+            color: var(--bp-green);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--bp-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--bp-green);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--bp-dark);
+            font-weight: bold;
+        }
+
+        /* グリッドカード */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-green h3 { color: var(--bp-green); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        /* リレーションボックス */
+        .relation-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--bp-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--bp-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BP agrees $3.6bn deal to exit North Sea after 60 years</h1>
+        <p>〜 英国のエネルギー戦略と北海油田の今後に関する分析報告書 〜</p>
+        <a href="https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o" class="source-link" target="_blank">
+            BBC News 記事原文を読む（外部サイト）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        英エネルギー大手BPは、英国領北海に残る全ての資産を36億ドル（約28億ポンド）で英セリカ・エネルギー社（Serica Energy）へ売却し、60年間にわたる北海での事業から撤退することを発表しました。この歴史的な決定は、英国のエネルギー戦略や石油・ガス産業の将来をめぐる新たな議論を引き起こすと見られています。
+    </div>
+
+    <div class="section-title">1. 取引の概要と背景</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th>内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>売却額</strong></td>
+                    <td>36億ドル（約28億ポンド）</td>
+                </tr>
+                <tr>
+                    <td><strong>買受企業</strong></td>
+                    <td>英セリカ・エネルギー（Serica Energy）</td>
+                </tr>
+                <tr>
+                    <td><strong>完了予定時期</strong></td>
+                    <td>2027年末まで（来年末まで）</td>
+                </tr>
+                <tr>
+                    <td><strong>対象資産</strong></td>
+                    <td>中央北海のEastern Trough Area Projectを含む4資産、シェトランド諸島西方沖の3油田</td>
+                </tr>
+                <tr>
+                    <td><strong>影響を受ける従業員数</strong></td>
+                    <td>1,100人</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 主要な論点</div>
+    <div class="grid-3">
+        <div class="card c-green">
+            <h3>BPの経営判断</h3>
+            <p>新最高経営責任者（CEO）メグ・オニールによる見直しを経て7月に売却計画が発表されました。オニールCEOは「BPのグローバルポートフォリオにおいて、北海事業は資本競争力がない」と述べています。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>過酷な税制環境と政策</h3>
+            <p>元BPの戦略・政策担当グループ副社長ニック・バトラー氏は、高額な税金（ウインドフォール税）や労働党政権による新規採掘ライセンスの完全禁止などにより、北海が石油・ガス企業にとって「敵対的な環境」になっていると指摘しています。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>買受企業セリカの影響と雇用への懸念</h3>
+            <p>セリカは北海の成熟資産の取得を重ねておりガス生産の約10%を担いますが、BPに比べ小規模であり、バトラー氏はコスト削減や異なる管理手法が取られると予測。アバディーンやサプライチェーンの雇用主等にとって「悪い日である」と述べています。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 歴史的背景と政治的議論</div>
+    <div class="relation-box">
+        <p style="margin-top: 0;"><strong>北海油田の歴史と周辺状況：</strong></p>
+        <ul style="margin-bottom: 0; padding-left: 20px;">
+            <li>BPは1964年に初の北海ライセンスを取得し、1960年代に北海油田の開発を先駆けて進めました。</li>
+            <li>初年の1965年には掘削リグ「Sea Gem」の崩落事故で14人の作業員が死亡する歴史的事故もありました。</li>
+            <li>1970年代には「フォーティーズ油田」を発見し、ピーク時には日産50万バレルの原油を生産しました（2003年に大半を米アパッチ社に売却）。</li>
+            <li>近年では、ジャックダウ（Jackdaw）ガス田の開発承認や、ローズバンク（Rosebank）油田の是非をめぐり、エネルギー安全保障や気候変動対策の観点から政治的・環境的な議論が続いています。</li>
+        </ul>
+    </div>
+
+    <div class="section-title">4. 結論・今後の注目点</div>
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            セリカとの取引完了に伴い、BPは北海での原油生産を完全に終了することになります。<br>
+            新規探索の禁止や高負担な税制が続く中でのメジャー企業の撤退は、英国のエネルギー戦略、エネルギー安全保障、および北海の将来の生産体制に大きな影を落としており、今後の動向が注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

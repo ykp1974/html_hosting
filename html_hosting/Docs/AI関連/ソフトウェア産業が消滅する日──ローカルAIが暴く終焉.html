@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ソフトウェア産業が消滅する日──小さなローカルAIが暴く「プログラムを売る」という商売の終焉</title>
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-blue: #2563eb;
+            --accent-purple: #7c3aed;
+            --accent-red: #dc2626;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--primary-blue);
+        }
+
+        .summary-box strong {
+            color: var(--primary-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--primary-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--primary-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-blue h3 { color: var(--primary-blue); }
+        .c-purple h3 { color: var(--accent-purple); }
+        .c-red h3 { color: var(--accent-red); }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        .mechanism-sub {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            margin: 0 30px 30px;
+            border-radius: 8px;
+        }
+
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ソフトウェア産業が消滅する日</h1>
+        <p>──小さなローカルAIが暴く「プログラムを売る」という商売の終焉──</p>
+        <a href="https://wirelesswire.jp/2026/11/94903/" class="source-link" target="_blank">
+            元記事を読む（WirelessWire）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：<br></strong>
+        Apple Silicon搭載Mac上で小さなローカルLLM（約9Bモデル）をClaude Codeから利用できるようにする「mightyCode」の開発を発端とし、AIエージェントにおける「長い記憶（コンテキスト）の不要論」やリバースエンジニアリングの容易化が、従来の「プログラムを売る」というソフトウェア産業のビジネスモデルをいかに根底から覆すかについての考察。
+    </div>
+
+    <div class="section-title">1. 小さなローカルAIとClaude Codeの結合（mightyCode）</div>
+    <div class="grid-3">
+        <div class="card c-blue">
+            <h3>mightyCodeの仕組み</h3>
+            <p>Apple Silicon搭載Mac上で小さなローカルLLM（90億パラメータのDeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-hereticなど）を動かし、Claude Codeが使用するAPIをローカルLLM向けに変換して接続するプログラム。</p>
+        </div>
+        <div class="card c-blue">
+            <h3>ローカル動作のメリット</h3>
+            <p>外部APIを呼び出さないため、使えば使うほど料金がかかることがなく、5時間制限や週次制限もない。ファイル読み込み、プログラム作成、テスト、修正の作業をローカルで実行できる。</p>
+        </div>
+        <div class="card c-blue">
+            <h3>重要なポイント</h3>
+            <p>モデル自体の知能は本物のClaudeに遠く及ばないが、「十分に安い知能が、十分に長い時間、試行錯誤を繰り返せるようになった」という点に本質的な意味がある。</p>
+        </div>
+    </div>
+
+    <div class="section-title">2. NVIDIAの研究が示す「長いコンテキストは必要ない」</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>手法・概念</th>
+                    <th>概要</th>
+                    <th>特徴・効果</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>EoCC</strong><br>（End-of-Conversation Compaction）</td>
+                    <td>一定の長さまで仕事を進めたら作業を短い文章にまとめ、古い会話履歴を捨てる方式。</td>
+                    <td>長い履歴を保持し続ける方式と比較して、ソフトウェア開発ベンチマークの成功率がほぼ変わらないか改善する。</td>
+                </tr>
+                <tr>
+                    <td><strong>SAC</strong><br>（Single-Action Compaction）</td>
+                    <td>AIに一つだけ作業をさせ、結果を要約させ、会話をすべて捨ててから次の作業をさせる方式。</td>
+                    <td>SWE-bench VerifiedやTerminal-Benchにおいて、従来方式と同等以上の高い成績を記録。</td>
+                </tr>
+                <tr>
+                    <td><strong>SSSM</strong><br>（Semantic State Space Model）</td>
+                    <td>過去の会話を大量に覚える代わりに、現在の仕事の状態を自然言語で保持する概念。</td>
+                    <td>AIに必要なのは過去の思考の完全な記録ではなく、現在の状態と次に取るべき行動であることを示す。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mechanism-sub">
+        <strong>💡 mightyCodeへの実装</strong><br>
+        推定48Kトークンを閾値としてローカルLLM自身に要約を行わせるEoCC方式を組み込むことで、メモリを圧迫したり推論が遅くなったりする問題を抑えている。これにより、限られた知能とメモリを持つAIでも長時間の作業が可能になる。
+    </div>
+
+    <div class="section-title">3. 「プログラムを売る」という商売の終焉</div>
+    <div class="grid-3">
+        <div class="card c-purple">
+            <h3>リバースエンジニアリングの壁の崩壊</h3>
+            <p>従来のリバースエンジニアリングは人間の膨大な労働時間が必要だったが、LLMとハーネスの組み合わせにより、解析・仮説・実装・テスト・修正のサイクルをコンピュータが低コストで高速に繰り返せるようになる。</p>
+        </div>
+        <div class="card c-purple">
+            <h3>「ソースコード非公開」の無効化</h3>
+            <p>ユーザーが買っているのはソースコードではなく「機能」である。実際の振る舞いを観察し、同じ入出力を持つ互換プログラムをAIが再実装・オープンソース化していく動きが容易になる。</p>
+        </div>
+        <div class="card c-red">
+            <h3>AAAゲームの例外性と限界</h3>
+            <p>巨大なAAAゲームは、プログラム以外のコンテンツ（3Dアセット、音楽、配信基盤など）に価値があるため一時的に生き残る可能性があるが、生成AIやオープンソース化の波からは逃れられない。</p>
+        </div>
+    </div>
+
+    <div class="section-title">4. 限界費用ゼロの試行錯誤がもたらす構造変化</div>
+    <div class="grid-3">
+        <div class="card c-blue">
+            <h3>限界費用の低下</h3>
+            <p>クラウド上の高性能LLMとは異なり、ローカルLLMの試行錯誤にかかるコストは主に電力と計算機の減価償却費のみであり、追加のAPI料金がかからない。</p>
+        </div>
+        <div class="card c-blue">
+            <h3>中央集権的な制御の通用限界</h3>
+            <p>UNCENSOREDモデルを含むオープンウェイトモデルが手元のMacで動作するため、サービス提供者の利用規約やアクセス制御といった中央集権的対策が通用しにくい。</p>
+        </div>
+        <div class="card c-blue">
+            <h3>産業構造のシフト</h3>
+            <p>パッケージソフトウェアのライセンス販売は成立しなくなり、生き残るのは独自のデータ、信用、運用責任、コミュニティといったソフトウェア以外の価値を提供する企業やサービスになる。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            ソフトウェア産業を守ってきた最大の防壁は、人間がプログラムを理解し作り直すために必要な途方もない時間と労力だった。<br>
+            ローカルAIと効率的なハーネスの登場により、その防壁が崩れ、ソフトウェアは「購入する製品」から「必要に応じて生成・再実装される一時的な道具」へと変わりつつある。<br>
+            僕たちは、プログラムを作ることが特別な価値を持っていた時代の、最後の瞬間に立ち会っている。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

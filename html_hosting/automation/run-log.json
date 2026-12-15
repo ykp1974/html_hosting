@@ -338,5 +338,15 @@
       "https://www.aljazeera.com/video/newsfeed/2026/12/14/death-tolls-rises-after-earthquake-hits-northwest-china?traffic_source=rss",
       "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss"
     ]
+  },
+  {
+    "runAt": "2026-12-15T14:56:43.261Z",
+    "pending": 5,
+    "processed": 3,
+    "failed": 2,
+    "failures": [
+      "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html",
+      "https://www.aljazeera.com/news/2026/12/14/cyprus-operation-breaks-up-48-million-euro-crypto-scam-with-2600-victims?traffic_source=rss"
+    ]
   }
 ]
