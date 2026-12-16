@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>キプロス拠点の48百万ユーロ規模の仮想通貨詐欺摘発 分析報告書</title>
+    <style>
+        :root {
+            --win-blue: #2563eb;
+            --win-dark: #1e293b;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--win-dark), var(--win-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--win-blue);
+            border-color: var(--win-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--win-blue);
+        }
+
+        .summary-box strong {
+            color: var(--win-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--win-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--win-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--win-dark);
+            font-weight: bold;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--win-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>キプロス作戦：4,800万ユーロ規模の仮想通貨詐欺摘発</h1>
+        <p>〜 2,600人の被害者を出した欧州横断型詐欺スキームの全貌 〜</p>
+        <a href="https://www.aljazeera.com/news/2026/12/14/cyprus-operation-breaks-up-48-million-euro-crypto-scam-with-2600-victims" class="source-link" target="_blank">
+            Al Jazeera 記事原文を読む
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        フランス当局の発表によると、2026年12月上旬にキプロスで実施された作戦により、欧州全域を巻き込んだ大規模な仮想通貨投資詐欺グループが摘発されました。欧州全体で2,600人の被害者が特定され、被害総額は推計4,800万ユーロ（5,160万ドル）に上ります。
+    </div>
+
+    <div class="section-title">1. 被害の概要と統計</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th>詳細</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>総被害者数</strong></td>
+                    <td>2,600人（欧州全域）</td>
+                </tr>
+                <tr>
+                    <td><strong>被害総額</strong></td>
+                    <td>推計 4,800万ユーロ（5,160万ドル）</td>
+                </tr>
+                <tr>
+                    <td><strong>フランス国内の状況</strong></td>
+                    <td>被害者600人、被害額約1,100万ユーロ（1,180万ドル）</td>
+                </tr>
+                <tr>
+                    <td><strong>押収資産価値</strong></td>
+                    <td>560万ユーロ（600万ドル）〜 680万ユーロ（730万ドル）相当（高級品および銀行口座）</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 捜査の経緯と詐欺の手口</div>
+    <div class="grid-3">
+        <div class="card c-orange">
+            <h3>捜査の端緒</h3>
+            <p>フランス・トロワの検察庁に2025年夏季、約12件の苦情が寄せられたことから捜査が開始されました。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>資金流出の仕組み</h3>
+            <p>複数の偽プラットフォームやポーランドのペーパーカンパニーを通じて資金が不正に流出していました。これらの取締役の大部分はキプロス国籍者でした。</p>
+        </div>
+        <div class="card c-red">
+            <h3>摘発と法的措置</h3>
+            <p>12月3日から12月8日にかけてニコシアとリマソールで作戦が実行されました。約15人が事情聴取を受けましたが、現時点で逮捕者は出ていません。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 協力機関と国際的な背景</div>
+    <div class="effect-flex">
+        <div class="effect-item">
+            <strong>国際協力体制</strong>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">トロワの検察官イスベル・ヴェリッシモ氏の指揮のもと、キプロス当局に加え、欧州連合（EU）機関であるユーロジャスト（欧州司法機構）およびユーロポール（欧州警察機関）が連携して捜査が行われました。</p>
+        </div>
+        <div class="effect-item">
+            <strong>デジタル資産犯罪への動向</strong>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">今回の摘発は、欧州および世界中でデジタル資産犯罪に対する監視が厳しさを増す中で行われました。ブロックチェーン分析企業TRM Labsによれば、2025年にはサイバー犯罪者が約150件の事件で28億7,000万ドルの暗号資産を盗み出したと報告されています。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            本件ではキプロスでの摘発と数百万ユーロ規模の資産差し押さえが行われたものの、現時点で逮捕者は出ていません。<br>
+            欧州全体で広がる仮想通貨関連の詐欺スキームに対する国際的な捜査や、今後の容疑者逮捕の行方に注目が集まっています。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

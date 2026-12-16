@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レディシスがサイバー攻撃を認める：最大300万枚のカード情報流出の懸念</title>
+    <style>
+        :root {
+            --win-blue: #004080;
+            --win-dark: #101827;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--win-dark), var(--win-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--win-blue);
+            border-color: var(--win-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--win-blue);
+        }
+
+        .summary-box strong {
+            color: var(--win-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--win-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--win-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--win-dark);
+            font-weight: bold;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+        .c-blue h3 { color: var(--win-blue); }
+
+        .relation-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--win-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Redsys reconoce un ciberataque durante el Cyber Monday sobre medio millón de tarjetas bancarias</h1>
+        <p>〜 レディシスにおけるサイバー攻撃とカード情報流出に関する概要説明資料 〜</p>
+        <a href="https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html" class="source-link" target="_blank">
+            EL PAÍS 記事元リンク
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        スペインの決済インフラを担うプラットフォーム企業「レディシス（Redsys）」は、11月末のサイバーマンデー期間中に発生したサイバー攻撃を認めました。カード番号、有効期限、セキュリティコードが不正取得されたものであり、影響を受けたカードの規模や不正防止策の対応を巡って公式発表と銀行間情報の間で議論が生じています。
+    </div>
+
+    <div class="section-title">1. 事件の概要と被害規模の食い違い</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>情報源・主体</th>
+                    <th>推定影響カード数</th>
+                    <th>詳細・主張</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>レディシス（公式発表）</strong></td>
+                    <td>約50万枚（システム全体の0.34%未満）</td>
+                    <td>11月30日のサイバーマンデーにおける手動入力のEコマース取引に限定。現時点で関連する不正は確認されていないと主張。</td>
+                </tr>
+                <tr>
+                    <td><strong>銀行関係者・報道ソース</strong></td>
+                    <td>200万〜300万枚（全体の2%〜3%）</td>
+                    <td>流出データに基づき、2億〜3億ユーロ相当の不正決済が検知・阻止されたと指摘。公式発表より広範な影響を懸念。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 攻撃の手口と影響範囲の特定</div>
+    <div class="grid-3">
+        <div class="card c-red">
+            <h3>取得されたデータ</h3>
+            <p>カードの完全な番号、有効期限、CVVまたはCVCセキュリティコードがサイバー犯罪者によって入手されました。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>対象となった取引</h3>
+            <p>11月30日のサイバーマンデーに行われた、購入者が手動でカード情報を入力した電子商取引（Eコマース）に限定されています。</p>
+        </div>
+        <div class="card c-blue">
+            <h3>影響なしとされた領域</h3>
+            <p>実店舗での物理的な端末決済、Bizum（送金システム）、事前に保存されていたカード情報を用いたネットショッピングへの影響は否定されています。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. レディシスの対応と公表を巡る判断</div>
+    <div class="relation-box">
+        <strong>🔒 セキュリティ対策と非公表の理由</strong>
+        <p style="margin-top: 10px; font-size: 0.95rem;">
+            レディシスはインシデント検知当日（11月30日）に攻撃を中立化し、認証メカニズムの強化や不正防止ルールの導入など追加の保護措置を金融機関と連携して講じました。また、これまで公表を控えた理由について、犯罪者が情報を悪用するのを防ぐためのセキュリティ基準および欧州データ保護規則（RGPD）第34条3項b号に基づく例外規定（権利に対する高リスクが継続しないと判断される場合）を挙げています。さらに、スペイン銀行、スペインデータ保護庁（AEPD）、重要インフラ保護国家センター（CNPIC）、サイバーセキュリティ調整室への報告を行っています。
+        </p>
+    </div>
+
+    <div class="section-title">4. 今後の注目点・推奨される対応</div>
+    <div class="effect-flex">
+        <div class="effect-item">
+            <strong>機関による調査の行方</strong>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">関係当局および金融機関による調査が継続しており、公式見積もりと銀行側ソースによる見積もりの乖離や、実際の被害拡大有無の検証に注目が集まります。</p>
+        </div>
+        <div class="effect-item">
+            <strong>利用者向け推奨策</strong>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">銀行口座の入出金通知の有効化、不審な引き落としの速やかな報告、個人情報やコードを求める連絡への警戒が呼びかけられています。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            レディシスは今回のサイバー攻撃による直接的な不正利用は確認されていないとしていますが、数百万枚規模に及ぶ可能性が指摘されるカード情報の漏洩リスクに対し、継続的なモニタリングと当局による調査の進展が注視されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
