@@ -268,5 +268,37 @@
     "sourceTitle": "BP agrees $3.6bn deal to exit North Sea after 60 years",
     "htmlTitle": "BPが北海油田から撤退、36億ドルで売却へ",
     "processedAt": "2026-12-15T14:57:52.524Z"
+  },
+  {
+    "videoId": null,
+    "url": "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html",
+    "file": "Docs/政経/レディシスがサイバー攻撃を認める：最大300万枚のカード情報流出の懸念.html",
+    "sourceTitle": "Redsys reconoce un ciberataque durante el Cyber Monday sobre medio millón de tarjetas bancarias",
+    "htmlTitle": "レディシスがサイバー攻撃を認める：最大300万枚のカード情報流出の懸念",
+    "processedAt": "2026-12-16T09:09:55.813Z"
+  },
+  {
+    "videoId": null,
+    "url": "https://www.aljazeera.com/news/2026/12/14/cyprus-operation-breaks-up-48-million-euro-crypto-scam-with-2600-victims?traffic_source=rss",
+    "file": "Docs/投資/キプロス拠点の48百万ユーロ規模の仮想通貨詐欺摘発.html",
+    "sourceTitle": "Cyprus operation breaks up 48-million-euro crypto scam with 2,600 victims",
+    "htmlTitle": "キプロス拠点の48百万ユーロ規模の仮想通貨詐欺摘発",
+    "processedAt": "2026-12-16T09:10:05.900Z"
+  },
+  {
+    "videoId": null,
+    "url": "https://www.aljazeera.com/news/2026/12/15/eu-seeks-ban-on-ai-use-to-discipline-fire-employees?traffic_source=rss",
+    "file": "Docs/政経/EU、従業員の解雇や処分へのAI使用禁止を提案.html",
+    "sourceTitle": "EU seeks ban on AI use to discipline, fire employees",
+    "htmlTitle": "EU、従業員の解雇や処分へのAI使用禁止を提案",
+    "processedAt": "2026-12-16T09:10:14.399Z"
+  },
+  {
+    "videoId": null,
+    "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss",
+    "file": "Docs/AI関連/人間がAIに追いつけなくなる「特異点」が始まったとAnthropic共同創設者が発言.html",
+    "sourceTitle": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
+    "htmlTitle": "人間がAIに追いつけなくなる「特異点」が始まったとAnthropic共同創設者が発言",
+    "processedAt": "2026-12-16T09:10:23.902Z"
   }
 ]

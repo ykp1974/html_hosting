@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU、従業員の解雇や処分へのAI使用禁止を提案 分析報告書</title>
+    <style>
+        :root {
+            --eu-blue: #003399;
+            --eu-dark: #071638;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--eu-dark), var(--eu-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--eu-blue);
+            border-color: var(--eu-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--eu-blue);
+        }
+
+        .summary-box strong {
+            color: var(--eu-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--eu-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--eu-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--eu-dark);
+            font-weight: bold;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        .relation-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--eu-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>EU seeks ban on AI use to discipline, fire employees</h1>
+        <p>〜 欧州委員会による労働環境におけるAI規制の提案に関する分析報告書 〜</p>
+        <a href="https://www.aljazeera.com/news/2026/12/15/eu-seeks-ban-on-ai-use-to-discipline-fire-employees" class="source-link" target="_blank">
+            Al Jazeera 記事元リンク
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        欧州委員会は火曜日、企業が従業員の解雇や処分にAIやアルゴリズムを使用することを禁止する新たな提案を発表しました。労働環境の進化に伴う権利強化を目的としており、雇用に関する決定は人間の手によって行われるべきであるとしています。また、勤務時間外に仕事から「連絡を断つ権利」の法制化も目指しています。
+    </div>
+
+    <div class="section-title">1. 提案の主な内容と規制の対象範囲</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>規制・権利項目</th>
+                    <th>詳細内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>AIによる解雇・処分の禁止</strong></td>
+                    <td>企業がAIやアルゴリズムを使用して従業員を解雇や処分することを禁止する。</td>
+                </tr>
+                <tr>
+                    <td><strong>説明要求と人間による審査</strong></td>
+                    <td>労働者は、AIが使用された主要な決定について、その根拠の説明を求め、人間による審査を求める権利を持つ。</td>
+                </tr>
+                <tr>
+                    <td><strong>対象となる重大な決定</strong></td>
+                    <td>一時的な解雇（サスペンション）、罰金、他ポジションへの異動が含まれる（警告は除く）。</td>
+                </tr>
+                <tr>
+                    <td><strong>連絡を断つ権利（Right to disconnect）</strong></td>
+                    <td>勤務時間外に仕事から連絡を断つ権利を法律で定める。現状、5人に1人以上の従業員が休日に月に数回連絡を受けている。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 「アルゴリズム管理」に関する禁止事項</div>
+    <div class="grid-3">
+        <div class="card c-red">
+            <h3>脳データの処理禁止</h3>
+            <p>企業が従業員の脳データをAIで処理することを禁止する。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>行動・権利行使の予測禁止</h3>
+            <p>個々の労働者がどのように行動するか、あるいは権利を行使するかを予測するためにAIを使用することを禁じる。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>過度な自動管理の制限</h3>
+            <p>27カ国加盟のブロック内で約4,800万人の労働者が「集中的なアルゴリズム管理」の対象と推定されており、自動化された監視システム等による負担を軽減する。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 背景と労働者代表の権利</div>
+    <div class="relation-box">
+        <strong>⚠️ 既存の法規制の補完と労働者代表の関与</strong>
+        <p style="margin-top: 10px; margin-bottom: 0;">
+            ヨーロッパにはすでに広範なAIおよびデータ保護規則が存在しているものの、ブリュッセル（欧州委員会）によれば、それらの法律では職場関連の問題には完全に対処できていなかったため、新たな法整備が進められています。また、労働者代表は、繰り返し苦情が発生した場合などに審査を要求することができるようになります。
+        </p>
+    </div>
+
+    <div class="section-title">4. 今後の法制化に向けたプロセス</div>
+    <div class="effect-flex">
+        <div class="effect-item">
+            <strong>品質雇用法（Quality Jobs Act）の承認</strong><br>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">提案された規則は、欧州議会およびEU加盟国の承認を必要とします。</p>
+        </div>
+        <div class="effect-item">
+            <strong>国内法への移行期間</strong><br>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">法案が発効した後、EUの27加盟国は2年以内に各国の国内法にこれらの規定を組み込む必要があります。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            EU担当のRoxana Minzatu氏は「労働の世界は変わった。私たちのルールもそれに追いつかなければならない。人々の仕事に関する決定は人間の手の中に残されなければならない」と述べています。<br>
+            今後は欧州議会および加盟国による承認プロセス、そして可決された場合の各国内法への移行期間（2年以内）の履行状況が注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
