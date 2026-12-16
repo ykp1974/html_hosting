@@ -25,3 +25,6 @@ dist-ssr
 
 # pptxから生成するスライド画像（ビルド時に作る）
 public/slides/
+
+# Docsから生成するファイル一覧（dev / build のたびに作る）
+public/files.json

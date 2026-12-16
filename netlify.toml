@@ -2,3 +2,6 @@
   base = "html_hosting/html-viewer"
   publish = "dist"
   command = "npm run build"
+  # 既定では base（html-viewer）内に変更がないとビルドが飛ばされるため、Docs の変更も判定に含める。
+  # 終了コード 0 = ビルドしない / 1 = ビルドする。毎日更新される自動化ログだけの変更ではビルドしない。
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ':(top)netlify.toml' ':(top)html_hosting/html-viewer' ':(top)html_hosting/Docs' ':(top,exclude)html_hosting/Docs/etc/*自動化ログ*'"
