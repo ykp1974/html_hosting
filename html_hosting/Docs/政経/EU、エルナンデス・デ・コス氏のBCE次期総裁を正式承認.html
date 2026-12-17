@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU、エルナンデス・デ・コス氏のBCE次期総裁を正式承認 分析報告書</title>
+    <style>
+        :root {
+            --bce-blue: #003399;
+            --bce-dark: #101827;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--bce-dark), var(--bce-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--bce-blue);
+            border-color: var(--bce-blue);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--bce-blue);
+        }
+
+        .summary-box strong {
+            color: var(--bce-blue);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--bce-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--bce-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--bce-dark);
+            font-weight: bold;
+        }
+
+        /* グリッドカード */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-blue h3 { color: var(--bce-blue); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        /* リストスタイル */
+        .content-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .content-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .content-box li {
+            margin-bottom: 10px;
+        }
+
+        .content-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--bce-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>EU、エルナンデス・デ・コス氏のBCE次期総裁を正式承認</h1>
+        <p>〜 欧州連合理事会によるクリスティン・ラガルド氏の後任人事の決定に関する分析報告書 〜</p>
+        <a href="https://elpais.com/economia/2026-12-16/la-ue-ratifica-a-hernandez-de-cos-como-proximo-presidente-del-bce-a-partir-de-febrero.html" class="source-link" target="_blank">
+            El País 記事元リンク（2026年12月16日）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        欧州連合（EU）理事会は、元スペイン銀行総裁のパブロ・エルナンデス・デ・コス氏を欧州中央銀行（BCE）の次期総裁として正式に承認しました。同氏は史上初のスペイン出身のBCE総裁となり、2027年2月8日にクリスティン・ラガルド氏の後任として就任します。また、ローレンス・ブーン氏とマルクス・R・ブルンネマイヤー氏の執行委員会への参画も決定しています。
+    </div>
+
+    <div class="section-title">1. 人事の概要と主要なスケジュール</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>役職・人物名</th>
+                    <th>就任日</th>
+                    <th>前任者・備考</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>パブロ・エルナンデス・デ・コス氏</strong>（総裁）</td>
+                    <td>2027年2月8日</td>
+                    <td>クリスティン・ラガルド氏の後任。初のスペイン出身のBCEトップ。</td>
+                </tr>
+                <tr>
+                    <td><strong>ローレンス・ブーン氏</strong>（市場運営担当）</td>
+                    <td>2026年1月5日</td>
+                    <td>辞任するイザベル・シュナーベル氏の後任（任期満了前）。</td>
+                </tr>
+                <tr>
+                    <td><strong>マルクス・R・ブルンネマイヤー氏</strong>（チーフエコノミスト）</td>
+                    <td>2027年6月1日</td>
+                    <td>任期を満了するフィリップ・レーン氏の後任。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. デ・コス氏が直面する主な課題</div>
+    <div class="grid-3">
+        <div class="card c-orange">
+            <h3>インフレの再燃対応</h3>
+            <p>ペルシャ湾での紛争に起因する高価格化に対応し、わずか4年間で2度目となるインフレの波を抑制することが求められます。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>フランスの公的債務プレッシャー</h3>
+            <p>フランスの公的債務に対する市場のプレッシャーと、それがユーロ圏の金融危機を引き起こす潜在的リスクへの対処が課題となります。</p>
+        </div>
+        <div class="card c-blue">
+            <h3>政治的混乱と機関の防衛</h3>
+            <p>欧州での相次ぐ選挙や極右の台頭といった政治的トーム（暴風雨）の中、BCEなどの主要機関を保護する役割を担います。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 決定に至るまでの経緯と背景</div>
+    <div class="content-box">
+        <ul>
+            <li><strong>手続きの完了：</strong>欧州理事会による単独候補としての指名後、欧州議会およびBCE自身の意見聴取（予備手続き）が12月最初の2週間に実施され、欧州議会では圧倒的多数の支持を獲得しました。</li>
+            <li><strong>選考レースの状況：</strong>当初の総裁レースでは、インフレ抑制に厳格な姿勢をとるオランダのノト氏がライバルでしたが、最終的にデ・コス氏のやや柔軟な姿勢とフランスの財政状況をめぐるリスク評価が評価され、バランスが傾きました。</li>
+            <li><strong>執行委員会の半数刷新：</strong>これら3名の起用により、半年間で6名からなるBCE指導部の半数が刷新されることになります。</li>
+        </ul>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            デ・コス氏のBCE総裁就任は、欧州政治が揺れ動き財政リスクが懸念されるなかで決定されました。<br>
+            2027年2月の正式就任に向け、新しい執行体制とともにインフレ圧力やユーロ圏の債務問題にどのように対処していくのかが引き続き注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
