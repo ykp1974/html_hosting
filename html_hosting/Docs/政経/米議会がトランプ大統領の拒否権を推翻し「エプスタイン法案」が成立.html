@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米議会がトランプ大統領の拒否権を推翻し「エプスタイン法案」が成立</title>
+    <style>
+        :root {
+            --win-blue: #1e3a8a;
+            --win-dark: #0f172a;
+            --accent-green: #059669;
+            --accent-orange: #d97706;
+            --accent-red: #dc2626;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--win-dark), var(--win-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--win-blue);
+            border-color: var(--win-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--win-blue);
+        }
+
+        .summary-box strong {
+            color: var(--win-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--win-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--win-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--win-dark);
+            font-weight: bold;
+        }
+
+        .mechanism-sub {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            margin: 0 30px 30px;
+            border-radius: 8px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        .relation-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--win-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>米議会がトランプ大統領の拒否権を推翻し「エプスタイン法案」が成立</h1>
+        <p>〜 故ジェフリー・エプスタイン関連ファイルの公開を巡る動向（2026年12月17日発表） 〜</p>
+        <a href="https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo" class="source-link" target="_blank">
+            BBC News 記事原文を読む
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        2026年12月17日、米議会（上下両院）はドナルド・トランプ大統領が拒否権を発動した「エプスタイン・ファイル・透明性法案第2弾（Epstein Files Transparency Act II）」について、大統領の拒否権を圧倒的多数で推翻（オーバーライド）し、同法案を法律として成立させました。共和党所属議員の多くも賛成に回り、大統領への異例の反逆となりました。
+    </div>
+
+    <div class="section-title">1. 法案成立に至る議会の動向</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>議会</th>
+                    <th>結果</th>
+                    <th>反対票の内訳</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>下院</strong></td>
+                    <td>415対5で拒否権を推翻</td>
+                    <td>反対した5議員は全員共和党</td>
+                </tr>
+                <tr>
+                    <td><strong>上院</strong></td>
+                    <td>98対1で拒否権を推翻</td>
+                    <td>反対は共和党のトミー・タブビル氏（アラバマ州）1人のみ</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mechanism-sub">
+        <strong>💡 拒否権推翻の背景</strong><br>
+        大統領の拒否権を無効化（推翻）するには、上下両院で3分の2以上の賛成が必要となります。共和党が多数を占める両院でほぼ全会一致の支持を集め、トランプ大統領の拒否権が覆されました。先月の中間選挙で有権者が共和党およびトランプ氏の姿勢に不満を示したことが、議員らの判断に影響を与えたと指摘されています。
+    </div>
+
+    <div class="section-title">2. トランプ大統領の主張と政権側の対応</div>
+    <div class="grid-3">
+        <div class="card c-red">
+            <h3>大統領の主張</h3>
+            <p>トランプ氏は拒否権発動の理由として、被害者のプライバシーが危険にさらされることや、米当局者が法的な「攻撃」に晒される恐れを挙げました。「隠し事は何もない、私がしているのは憲法の保護だ」と述べています。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>司法長官の見解</h3>
+            <p>トランプ政権の司法長官トッド・ブランシュ氏は、法案の施行を阻止するために法的闘争（裁判）を行う可能性を示唆しました。また、個別の訴訟対応により司法省職員の業務に影響が出る懸念も示しています。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>共和党内での温度差</h3>
+            <p>唯一上院で反対票を投じたトミー・タブビル上院議員は「最高司令官である大統領を信頼し、利益を譲る」と述べましたが、他の大多数の議員は世論や有権者の声に応えるべきだと判断しました。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 新法の主な内容と発効後の動き</div>
+    <div class="relation-box">
+        <strong>⚖️ 法制化に伴う法的措置と要求</strong>
+        <ul style="margin: 10px 0 0 20px; padding: 0;">
+            <li><strong>被害者・議員・州による提訴が可能に：</strong> 不当に非公開または黒塗りされたと判断される文書を巡り、司法省を提訴できるようになりました。</li>
+            <li><strong>生存者による訴訟：</strong> 法が成立して数時間以内に、エプスタインの虐待生存者らが司法省に対し、さらなるファイルの開示と被害者の身元保護を求める訴訟を提起しました。</li>
+            <li><strong>民主党側の資料要求：</strong> 民主党のロバート・ガルシア下院議員（来月から下院監視委員会の委員長就任予定）がブランシュ司法長官宛てに書簡を送り、トランプ氏に言及したすべての関連文書、証人インタビューの概要、起訴状メモの開示を要求しました。また、民主党の別の重鎮は12月24日までに検索可能な形式でファイルを公開するよう要求しています。</li>
+        </ul>
+    </div>
+
+    <div class="section-title">4. 結論・今後の注目点</div>
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            米議会による拒否権の推翻によってエプスタイン関連ファイルのさらなる公開に向けた法案が成立した一方、司法省側は裁判による対抗を示唆しています。<br>
+            今後は、12月24日の期限に向けた情報公開の動向や、生存者グループや議員による法的闘争、そしてトランプ政権の対応がどのように展開していくのかが注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
