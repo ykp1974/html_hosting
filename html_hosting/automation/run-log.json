@@ -378,5 +378,12 @@
     "failures": [
       "https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll?traffic_source=rss"
     ]
+  },
+  {
+    "runAt": "2026-12-19T22:52:54.521Z",
+    "pending": 8,
+    "processed": 8,
+    "failed": 0,
+    "failures": []
   }
 ]
