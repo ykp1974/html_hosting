@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アングロ・アメリカンのチリ銅鉱山、流出事故で操業停止命令</title>
+    <style>
+        :root {
+            --mine-dark: #1e293b;
+            --mine-copper: #b45309;
+            --accent-red: #ef4444;
+            --accent-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--mine-dark), var(--mine-copper));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--mine-copper);
+            border-color: var(--mine-copper);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #fffbeb;
+            border-bottom: 4px solid var(--mine-copper);
+        }
+
+        .summary-box strong {
+            color: var(--mine-copper);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--mine-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--mine-copper);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--mine-dark);
+            font-weight: bold;
+        }
+
+        /* 事故原因・影響のグリッド */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        /* フッター */
+        footer {
+            background-color: var(--mine-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--mine-copper);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Anglo American copper mine in Chile ordered to suspend operations after spill</h1>
+        <p>〜 チリのロス・ブロンセス銅鉱山における酸性溶液流出事故に関する概要説明資料 〜</p>
+        <a href="https://www.bbc.co.uk/news/articles/cm8686eyen6vo" class="source-link" target="_blank">
+            BBC News 記事を読む（外部サイト）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        2026年12月19日公表の報道によると、英鉱山大手アングロ・アメリカンが過半数を所有するチリのロス・ブロンセス銅鉱山において、銅を多く含む酸性溶液がマポチョ川の支流に流出する事故が発生しました。これを受け、チリの環境監視機関（SMA）は同鉱山に対し<strong>10日間の操業停止命令</strong>を下しました。飲料水への深刻な影響はないとされていますが、当局による刑事捜査や違反処分の可能性が浮上しています。
+    </div>
+
+    <div class="section-title">1. 事故および処分の概要</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th>詳細</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>対象鉱山</strong></td>
+                    <td>ロス・ブロンセス銅鉱山（チリの首都サンティアゴの東約65km / 40マイルに位置）</td>
+                </tr>
+                <tr>
+                    <td><strong>主要企業</strong></td>
+                    <td>アングロ・アメリカン（英鉱山大手。世界的に知られる銅資源の2%以上を占める）</td>
+                </tr>
+                <tr>
+                    <td><strong>発生日時</strong></td>
+                    <td>金曜日の真夜中頃に当局へ通報（発表日：2026年12月19日）</td>
+                </tr>
+                <tr>
+                    <td><strong>処分内容</strong></td>
+                    <td>環境監視機関（SMA）による10日間の操業停止命令（土曜日にアングロ社が順守を表明）</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 主要な論点（事故原因・影響・法的リスク）</div>
+    <div class="grid-3">
+        <div class="card c-orange">
+            <h3>事故の原因</h3>
+            <p>急激な雪解けによって溶液を保管する貯水池が過負荷状態となり、銅を含む酸性溶液がマポチョ川の支流へ流出しました。なお、前月にも停電によるポンプの不具合で同様の流出事故が発生していました。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>地域・インフラへの影響</h3>
+            <p>地域の一部の家庭に供給される水質に影響が及んだものの、政府や水道事業者アグアス・アンディーナスによると、飲料水は別の川や地下水源から引かれているため人間の消費には安全とされています。また、農業用水の灌漑に対するリスクもないとのことです。</p>
+        </div>
+        <div class="card c-red">
+            <h3>法的・刑事上のリスク</h3>
+            <p>環境監視機関（SMA）は前週木曜日にも現地の関連子会社を違反の疑いで告発しており、施設閉鎖、環境許可の取り消し、最大1380万ドル（約1080万ポンド）の罰金に直面する可能性があります。さらに、検察官による刑事捜査も開始されています。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 企業の対応と今後の姿勢</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>企業側の立場・コメント</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <ul>
+                            <li>環境監視機関（SMA）の命令に従い、土曜日に操業を一時停止する。</li>
+                            <li>ただし、操業停止自体は最優先事項である今回の事故解決に直接的な解決をもたらすものではないとの見解を示している。</li>
+                            <li>引き続き当局と協力し、すべての進展について地域社会への情報共有を継続する方針。</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            アングロ・アメリカン側は当局の10日間の操業停止命令に従う姿勢を示しているものの、相次ぐ流出事故により、最大1,380万ドルの罰金や環境許可の取り消し、さらには刑事捜査といった重い法的ペナルティに直面しています。今後は行政処分および刑事捜査の行方、そして再発防止に向けた抜本的な対策が注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
