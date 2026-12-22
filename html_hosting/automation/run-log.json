@@ -392,5 +392,15 @@
     "processed": 1,
     "failed": 0,
     "failures": []
+  },
+  {
+    "runAt": "2026-12-22T02:01:49.058Z",
+    "pending": 5,
+    "processed": 3,
+    "failed": 2,
+    "failures": [
+      "https://www.itmedia.co.jp/news/article/2612/21/2000004217/",
+      "https://www.itmedia.co.jp/news/article/2612/21/2000004217/"
+    ]
   }
 ]
