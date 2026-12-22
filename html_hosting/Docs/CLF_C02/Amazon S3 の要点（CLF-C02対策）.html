@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon S3 の要点（CLF-C02対策）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5;--surface:#fff;--surface2:#eef1ee;--line:#d9ded8;
+  --text:#18201c;--muted:#68736d;
+  --accent:#1f7a52;--accent-soft:#e3f3ea;
+  --warn:#9a6a0a;--warn-soft:#fbf3dc;
+  --info:#2c5e86;--info-soft:#e8f0f7;
+  --code:#f0f2ef;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121614;--surface:#1b201d;--surface2:#242a26;--line:#363e39;
+    --text:#e8ece9;--muted:#98a39c;
+    --accent:#5fcf97;--accent-soft:#16301f;
+    --warn:#e0b455;--warn-soft:#33270c;
+    --info:#7fb2dd;--info-soft:#182a3a;
+    --code:#242a26;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121614;--surface:#1b201d;--surface2:#242a26;--line:#363e39;
+  --text:#e8ece9;--muted:#98a39c;
+  --accent:#5fcf97;--accent-soft:#16301f;
+  --warn:#e0b455;--warn-soft:#33270c;
+  --info:#7fb2dd;--info-soft:#182a3a;
+  --code:#242a26;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans JP",sans-serif;font-size:15px;line-height:1.8;padding:24px 16px 60px}
+.page{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+header{background:var(--accent);color:#fff;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:10px}
+:root[data-theme="dark"] header,:root:not([data-theme="light"]) header{color:#0c1a12}
+header h1{font-family:"Noto Serif JP",serif;font-size:1.5rem;line-height:1.35}
+.meta{list-style:none;font-size:.82rem;display:flex;flex-direction:column;gap:2px;opacity:.95}
+.meta a{color:inherit}
+section{display:flex;flex-direction:column;gap:14px}
+h2{font-family:"Noto Serif JP",serif;font-size:1.12rem;border-left:4px solid var(--accent);padding-left:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+h3{font-size:.98rem;color:var(--info)}
+.star{font-size:.72rem;font-weight:700;background:var(--warn-soft);color:var(--warn);border-radius:20px;padding:2px 10px}
+.add{font-size:.7rem;font-weight:700;background:var(--info-soft);color:var(--info);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:560px}
+th{background:var(--surface2);color:var(--muted);text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:500}
+.hl{background:var(--accent-soft)}
+code{font-family:ui-monospace,Menlo,monospace;background:var(--code);border-radius:4px;padding:1px 6px;font-size:.88em}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:.84rem;line-height:1.9}
+ul,ol{padding-left:1.4em;display:flex;flex-direction:column;gap:5px}
+.three{counter-reset:n;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.three li{counter-increment:n;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 54px;position:relative}
+.three li::before{content:counter(n);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.box.supp{background:var(--info-soft);border-color:transparent}
+.note{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;font-size:.84rem}
+.qs{display:flex;flex-direction:column;gap:10px;list-style:none;padding:0}
+.qs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.qs b{color:var(--accent);margin-right:6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details ul{margin-top:10px;list-style:none;padding:0}
+details li b{color:var(--accent)}
+footer{font-size:.78rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Amazon S3 の要点（CLF-C02対策）</h1>
+  <ul class="meta">
+    <li>元ページ：<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" target="_blank" rel="noopener noreferrer">What is Amazon S3?（S3 ユーザーガイド）</a></li>
+    <li>整理日：2026-12-22</li>
+    <li>対応する試験範囲：主にタスク3.6（ストレージサービス）。セキュリティ部分は分野2、アクセス方法はタスク3.1にも関係します。</li>
+    <li>重要度（★）は、試験ガイドの記載をもとにした目安です。AWSが公表しているものではありません。</li>
+    <li><span class="add" style="background:rgba(255,255,255,.85)">補足</span> は元ページにない内容です。試験ガイドの範囲を理解するため、他のAWS公式ページや一般知識から足しました。</li>
+  </ul>
+</header>
+
+<section>
+  <h2>1. まず覚える3行</h2>
+  <ol class="three">
+    <li>S3は、容量を気にせず使える<strong>オブジェクトストレージ</strong>。</li>
+    <li>データは<strong>バケット</strong>（入れ物）に<strong>オブジェクト</strong>（ファイル＋メタデータ）として保存する。</li>
+    <li>アクセス頻度に合う<strong>ストレージクラス</strong>を選び、<strong>ライフサイクル</strong>で自動的に移してコストを下げる。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>2. 基本用語 <span class="star">★★★</span></h2>
+  <div class="scroll"><table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>バケット</td><td>オブジェクトの入れ物。作成後に名前とリージョンは変更できない</td></tr>
+      <tr><td>オブジェクト</td><td>データ本体とメタデータの組</td></tr>
+      <tr><td>キー</td><td>バケット内でオブジェクトを一意に識別する名前（例：<code>photos/puppy.jpg</code>）</td></tr>
+      <tr><td>バージョニング</td><td>同じオブジェクトの複数の版を残す機能。誤削除や上書きから復元できる</td></tr>
+      <tr><td>リージョン</td><td>保存先の地域。自分で転送やレプリケーションをしない限り、データはリージョンの外に出ない</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>主な用途</strong>：データレイク、Webサイト、モバイルアプリ、バックアップと復元、アーカイブ、ビッグデータ分析</p>
+
+  <h3>他のストレージとの見分け方 <span class="add">補足</span></h3>
+  <div class="scroll"><table>
+    <thead><tr><th>種類</th><th>サービス</th><th>問題文の手がかり</th></tr></thead>
+    <tbody>
+      <tr><td>オブジェクト</td><td><strong>S3</strong></td><td>画像、動画、ログ、バックアップ、静的Webサイト</td></tr>
+      <tr><td>ブロック</td><td><strong>EBS</strong>、インスタンスストア</td><td>EC2に接続するディスク。インスタンスストアは一時的</td></tr>
+      <tr><td>ファイル</td><td><strong>EFS</strong>、<strong>FSx</strong></td><td>複数のサーバーで共有するファイルシステム</td></tr>
+      <tr><td>ハイブリッド</td><td><strong>Storage Gateway</strong></td><td>オンプレミスからAWSのストレージを使う</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>3. ストレージクラス <span class="star">★★★（最重要）</span></h2>
+  <div class="scroll"><table style="min-width:700px">
+    <thead><tr><th>クラス</th><th>向いているデータ</th><th>取り出し</th><th>AZ数</th><th>最低保存期間</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Standard</strong></td><td>頻繁にアクセスする</td><td>ミリ秒</td><td>3以上</td><td>なし</td></tr>
+      <tr><td><strong>Intelligent-Tiering</strong></td><td>アクセス頻度が<strong>不明、変化する</strong></td><td>ミリ秒（※1）</td><td>3以上</td><td>なし</td></tr>
+      <tr><td><strong>Standard-IA</strong></td><td>低頻度だが、<strong>すぐ必要</strong></td><td>ミリ秒</td><td>3以上</td><td>30日</td></tr>
+      <tr class="hl"><td><strong>One Zone-IA</strong></td><td>低頻度で、<strong>再作成できる</strong></td><td>ミリ秒</td><td><strong>1</strong></td><td>30日</td></tr>
+      <tr><td><strong>Glacier Instant Retrieval</strong></td><td>四半期に1回程度。すぐ必要</td><td>ミリ秒</td><td>3以上</td><td>90日</td></tr>
+      <tr><td><strong>Glacier Flexible Retrieval</strong></td><td>年1回程度</td><td>数分〜数時間</td><td>3以上</td><td>90日</td></tr>
+      <tr><td><strong>Glacier Deep Archive</strong></td><td>年1回未満の長期保管。<strong>最も安い</strong></td><td>数時間（12時間以上かかる場合もある）</td><td>3以上</td><td>180日</td></tr>
+      <tr class="hl"><td><strong>Express One Zone</strong></td><td>1桁ミリ秒の超低遅延が必要</td><td>1桁ミリ秒</td><td><strong>1</strong></td><td>（※2）</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>※1 任意設定のアーカイブ階層に移ったデータは、取り出しに時間がかかります。</li>
+    <li>※2 AWSの公式ページ間で「なし」と「1時間」に記載が分かれています。覚える必要はありません。</li>
+    <li>表の数値は <span class="add">補足</span> です（<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html" target="_blank" rel="noopener noreferrer" style="color:var(--info)">ストレージクラスの公式ドキュメント</a>などを参照）。</li>
+  </ul>
+
+  <div class="box">
+    <h3>覚え方</h3>
+    <ul>
+      <li>耐久性は、上の表のどのクラスも <strong>99.999999999%（イレブンナイン）</strong> の設計。違いが出るのは可用性、AZ数、取り出し時間、料金。<span class="add">補足</span></li>
+      <li>「One Zone」はAZが1つだけなので、そのAZが失われるとデータも失う可能性がある。</li>
+      <li>IA（低頻度アクセス）とGlacier系は、保存料金が安い代わりに<strong>取り出し料金</strong>がかかる。<span class="add">補足</span></li>
+    </ul>
+  </div>
+
+  <h3>選び方</h3>
+<pre>アクセス頻度が読めない          → Intelligent-Tiering
+頻繁に使う                      → Standard
+たまに使う、すぐ必要            → Standard-IA（再作成できるなら One Zone-IA）
+ほぼ使わない、すぐ必要          → Glacier Instant Retrieval
+ほぼ使わない、数時間待てる      → Glacier Flexible Retrieval
+長期保管、とにかく安く          → Glacier Deep Archive</pre>
+</section>
+
+<section>
+  <h2>4. 管理機能 <span class="star">★★★</span></h2>
+  <div class="scroll"><table>
+    <thead><tr><th>機能</th><th>できること</th><th>問題文の手がかり</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ライフサイクル</strong></td><td>期間に応じて安いクラスへ移行、または自動削除</td><td>「30日後に移行」「1年後に削除」「コスト最適化」</td></tr>
+      <tr><td><strong>レプリケーション</strong></td><td>同じ、または別のリージョンのバケットへ複製</td><td>「災害対策」「別リージョンにコピー」</td></tr>
+      <tr><td><strong>オブジェクトロック</strong></td><td>一定期間または無期限に、削除と上書きを禁止（WORM）</td><td>「規制対応」「改ざん防止」</td></tr>
+      <tr><td>バッチオペレーション</td><td>大量のオブジェクトを一括処理</td><td>「数十億のオブジェクト」</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>5. セキュリティ <span class="star">★★★</span></h2>
+  <ul>
+    <li><strong>バケットとオブジェクトは、初期状態で非公開</strong>。</li>
+    <li><strong>ブロックパブリックアクセス</strong>：公開を防ぐ設定。バケットでは初期状態で有効。</li>
+    <li><strong>IAM</strong>：誰がS3を操作できるかを管理する。</li>
+    <li><strong>バケットポリシー</strong>：バケット単位でアクセス許可を設定する。</li>
+    <li><strong>ACL</strong>：古い方式。初期状態で無効で、ポリシーの利用が推奨されている。</li>
+    <li><strong>IAM Access Analyzer for S3</strong>：外部に公開、共有されているバケットを見つける。</li>
+    <li><strong>PCI DSS</strong>（カード情報のセキュリティ基準）に準拠。</li>
+  </ul>
+  <div class="box supp">
+    <h3>補足</h3>
+    <ul>
+      <li>新しいオブジェクトは、自動的に暗号化して保存される（SSE-S3）。</li>
+      <li>責任共有モデルでは、設備や基盤の保護は<strong>AWS</strong>、アクセス権の設定とデータの管理は<strong>利用者</strong>の責任。「バケットを誤って公開した」は利用者側の責任になる。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>6. 監視と分析 <span class="star">★★</span></h2>
+  <div class="scroll"><table>
+    <thead><tr><th>知りたいこと</th><th>使うもの</th></tr></thead>
+    <tbody>
+      <tr><td><strong>誰が何を操作したか</strong>（API操作の記録）</td><td><strong>CloudTrail</strong></td></tr>
+      <tr><td><strong>メトリクスの監視とアラーム</strong></td><td><strong>CloudWatch</strong></td></tr>
+      <tr><td>バケットへのリクエストの詳細</td><td>サーバーアクセスログ</td></tr>
+      <tr><td>設定が推奨に沿っているか</td><td>Trusted Advisor</td></tr>
+      <tr><td>ストレージ全体の使用状況</td><td>S3 Storage Lens</td></tr>
+    </tbody>
+  </table></div>
+  <p>イベント通知を使うと、アップロードなどをきっかけに<strong>Lambda、SNS、SQS</strong>へ連携できます。</p>
+</section>
+
+<section>
+  <h2>7. アクセス方法と料金 <span class="star">★★</span></h2>
+  <ul>
+    <li><strong>アクセス方法</strong>：マネジメントコンソール、AWS CLI、AWS SDK、REST API</li>
+    <li><strong>料金</strong>：使った分だけ支払う従量課金。初期費用や容量の事前確保は不要。</li>
+    <li><span class="add">補足</span> 課金の主な要素は、保存容量、リクエスト数、取り出し、インターネットなどへのデータ転送（送信）。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. 深入りしなくてよい内容</h2>
+  <div class="note">元ページに載っていますが、CLF-C02では優先度が低いと判断したものです。</div>
+  <ul>
+    <li>データ整合性の細かい動作（「書き込み直後から最新データを読める＝<strong>強い整合性</strong>」だけで十分）</li>
+    <li>ディレクトリバケット、テーブルバケット、ベクトルバケットの詳細</li>
+    <li>アクセスポイント、S3 Object Lambda、S3 インベントリの設定</li>
+    <li>バケットポリシーの容量制限、バージョンIDの扱い、SOAPの廃止</li>
+  </ul>
+</section>
+
+<section>
+  <h2>9. 確認問題（自作）</h2>
+  <ul class="qs">
+    <li><b>Q1.</b>アクセス頻度が予測できないデータのコストを、自動で最適化したい。どのクラスを選ぶか。</li>
+    <li><b>Q2.</b>7年間の保管義務があり、ほぼ参照しないデータを最も安く保存したい。取り出しに半日かかってもよい。どのクラスを選ぶか。</li>
+    <li><b>Q3.</b>作成から90日後にアーカイブへ移し、1年後に削除したい。どの機能を使うか。</li>
+    <li><b>Q4.</b>S3バケットを誤って公開し、情報が漏れた。責任共有モデルでは誰の責任か。</li>
+    <li><b>Q5.</b>保管期間中、誰にも削除や上書きをさせたくない。どの機能を使うか。</li>
+    <li><b>Q6.</b>複数のEC2インスタンスから、共有のファイルシステムとして使いたい。S3とEFSのどちらが適切か。</li>
+  </ul>
+  <details>
+    <summary>答えを見る</summary>
+    <ul>
+      <li><b>A1.</b> S3 Intelligent-Tiering。「頻度が不明」が手がかり。</li>
+      <li><b>A2.</b> S3 Glacier Deep Archive。長期保管で最も安い。</li>
+      <li><b>A3.</b> S3 ライフサイクル。移行と削除の両方を自動化できる。</li>
+      <li><b>A4.</b> 利用者。アクセス権の設定は利用者の責任。</li>
+      <li><b>A5.</b> S3 オブジェクトロック。WORM（一度書いたら変更不可）を実現する。</li>
+      <li><b>A6.</b> EFS。S3はオブジェクトストレージで、共有ファイルシステムの用途にはEFSが合う。</li>
+    </ul>
+  </details>
+</section>
+
+<footer>Amazon S3 の要点（CLF-C02対策）｜整理日 2026-12-22</footer>
+</div>
+</body>
+</html>
