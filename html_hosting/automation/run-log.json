@@ -355,5 +355,52 @@
     "processed": 4,
     "failed": 0,
     "failures": []
+  },
+  {
+    "runAt": "2026-12-17T01:21:14.280Z",
+    "pending": 1,
+    "processed": 1,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "runAt": "2026-12-17T23:28:24.436Z",
+    "pending": 0,
+    "processed": 0,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "runAt": "2026-12-18T23:28:28.229Z",
+    "pending": 2,
+    "processed": 1,
+    "failed": 1,
+    "failures": [
+      "https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll?traffic_source=rss"
+    ]
+  },
+  {
+    "runAt": "2026-12-19T22:52:54.521Z",
+    "pending": 8,
+    "processed": 8,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "runAt": "2026-12-20T23:16:06.511Z",
+    "pending": 1,
+    "processed": 1,
+    "failed": 0,
+    "failures": []
+  },
+  {
+    "runAt": "2026-12-22T02:01:49.058Z",
+    "pending": 5,
+    "processed": 3,
+    "failed": 2,
+    "failures": [
+      "https://www.itmedia.co.jp/news/article/2612/21/2000004217/",
+      "https://www.itmedia.co.jp/news/article/2612/21/2000004217/"
+    ]
   }
 ]

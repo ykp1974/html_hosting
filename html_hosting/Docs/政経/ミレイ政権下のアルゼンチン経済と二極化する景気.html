@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ミレイ政権下のアルゼンチン経済と二極化する景気 分析報告書</title>
+    <style>
+        :root {
+            --eco-blue: #0284c7;
+            --eco-dark: #0f172a;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--eco-dark), var(--eco-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--eco-blue);
+            border-color: var(--eco-blue);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--eco-blue);
+        }
+
+        .summary-box strong {
+            color: var(--eco-blue);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--eco-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--eco-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--eco-dark);
+            font-weight: bold;
+        }
+
+        /* グリッドカード */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-green h3 { color: var(--accent-green); }
+        .c-red h3 { color: var(--accent-red); }
+
+        /* フッター */
+        footer {
+            background-color: var(--eco-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ミレイ政権下のアルゼンチン経済と二極化する景気</h1>
+        <p>〜 インフレ抑制と財政黒字化の裏で起きている景気後退のメカニズム 〜</p>
+        <a href="https://www.bbc.com/mundo/watch/cwz007v3zej8o" class="source-link" target="_blank">
+            【BBC News Mundo】Por qué la Argentina de Milei cayó en recesión en medio de una economía "a dos velocidades"
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        ハビエル・ミレイ政権がインフレ抑制と財政黒字化を達成した一方で、アルゼンチン経済は再び景気後退（リセッション）に陥っています。鉱業、エネルギー、 agroindustria（アグリビジネス）が成長する一方で、工業、商業、建設業は打撃を受け、失業率が8.3%、非公式雇用が45%に達するなど、「二速度」の対照的な経済状況が生じています。
+    </div>
+
+    <div class="section-title">1. 主要な論点：二速度で進む経済の現状</div>
+    <div class="grid-2">
+        <div class="card c-green">
+            <h3>成長しているセクター</h3>
+            <p><strong>鉱業、エネルギー、アグリビジネス（agroindustria）</strong>などは成長を記録しています。</p>
+        </div>
+        <div class="card c-red">
+            <h3>困難に直面しているセクター</h3>
+            <p><strong>工業、商業、建設業</strong>などは深刻な困難に直面しており、全体の経済を冷え込ませています。</p>
+        </div>
+    </div>
+
+    <div class="section-title">2. 労働市場の指標</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>指標項目</th>
+                    <th>数値</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>失業率</strong></td>
+                    <td>8.3%</td>
+                </tr>
+                <tr>
+                    <td><strong>非公式雇用（労働のインフォーマリティ）</strong></td>
+                    <td>45%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">3. 疑問と分析のポイント</div>
+    <div class="summary-box" style="background-color: #f8fafc; border-bottom: none; border-left: 4px solid var(--eco-blue);">
+        <ul style="margin: 0; padding-left: 20px;">
+            <li>ハビエル・ミレイ政権がインフレ率の低下と財政黒字化（superávit fiscal）を達成したにもかかわらず、なぜアルゼンチンは再びリセッションに陥ったのか。</li>
+            <li>ミレイの経済調整（ajuste económico）がもたらした効果とは何か。</li>
+            <li>なぜ一部の経済学者は、アルゼンチンで2つの経済が正反対の方向に進んでいると指摘しているのか。</li>
+        </ul>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            ミレイ政権の経済政策による財政・インフレ面の成果がある一方で、技術的リセッション（recesión técnica）の発生や高水準の失業・非公式雇用といった構造的課題が表面化しています。成長産業と不振産業が混在する「二速度の経済」が今後どのように収斂していくのかが注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>キューバのGDP急減と米国による新制裁の全容 分析報告書</title>
+    <style>
+        :root {
+            --cuba-blue: #1e3a8a;
+            --cuba-dark: #0f172a;
+            --accent-red: #dc2626;
+            --accent-orange: #d97706;
+            --accent-green: #059669;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--cuba-dark), var(--cuba-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--cuba-blue);
+            border-color: var(--cuba-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--cuba-blue);
+        }
+
+        .summary-box strong {
+            color: var(--cuba-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--cuba-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--cuba-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--cuba-dark);
+            font-weight: bold;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--cuba-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Cuba’s GDP collapses, US imposes new sanctions: What we know</h1>
+        <p>〜 キューバ経済の崩壊と米国による追加制裁に関する分析報告書 〜</p>
+        <a href="https://www.aljazeera.com/news-analysis/2026/12/18/cubas-gdp-collapses-us-imposes-new-sanctions-what-we-know" class="source-link" target="_blank">
+            Al Jazeera 記事原文を読む（外部サイト）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        米国務省は金曜日、キューバの金融サービス、製造業、エネルギー部門を標的とした新たな制裁を発表しました。キューバ経済が縮小を続ける中での追加措置となり、今年のキューバのGDPは12%縮小する見通しです。
+    </div>
+
+    <div class="section-title">1. 主要な論点：新制裁の内容</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>対象セクター・組織</th>
+                    <th>具体的な内容・対象者</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>金融サービス部門</strong></td>
+                    <td>キューバ中央銀行が株式の大半を保有するロンドン拠点の「Havin Bank」、その会長、取締役2名、非業務執行取締役の英国国民。さらに4つのキューバ金融サービス企業とそのパナマ子会社、1社の社長。</td>
+                </tr>
+                <tr>
+                    <td><strong>製造業・貿易部門</strong></td>
+                    <td>重冶金を専門とする企業を含む2つの製造企業、卸売貿易企業、中国から太陽光パネル等を輸入するキューバ・中国合弁企業。</td>
+                </tr>
+                <tr>
+                    <td><strong>エネルギー部門</strong></td>
+                    <td>キューバ最大の国営石油会社の子会社（「ロシアのキューバエネルギー部門関与を促進した」として指定）。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 主要な論点：米国による経済圧力の影響</div>
+    <div class="grid-3">
+        <div class="card c-red">
+            <h3>GDPの急激な縮小</h3>
+            <p>キューバ政府は金曜日、米国の圧力キャンペーンが経済を崩壊の寸前に追い込んでいるとし、今年のGDPが<strong>12%縮小</strong>する見通しであることを発表しました。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>観光業への壊滅的打撃</h3>
+            <p>経済相のホアキン・アロンソ・バスケス氏によると、観光客は予定の30%にとどまり、ホテル全体の73%が閉鎖、ホテル客室の46%を支配していた7つの国際ホテルチェーンが撤退しました。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>基幹産業の停止と歴史的危機</h3>
+            <p>ニッケル・コバルトの採掘が停止し、かつての生命線であった砂糖生産もほぼ停止状態にあります。今回の外部経済圧力は、ソ連崩壊後の危機期以来で最も深刻なものとされています。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 主要な論点：「政権交代」の可能性と緊張の高まり</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>動向・報道</th>
+                    <th>詳細</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>武力による政権転覆の懸念</strong></td>
+                    <td>キューバのカルロス・フェルナンデス・デ・コシオ外務次官は12月初旬、米国が武力によって政権を転覆させる可能性を真剣に受け止めていると表明。</td>
+                </tr>
+                <tr>
+                    <td><strong>侵攻の脅威と指導部の亡命報道</strong></td>
+                    <td>ニューヨーク・タイムズ紙は、キューバ指導部が亡命しない限り島への侵攻を行うと米国が脅迫したと報道（トルコが亡命先の候補とされた）。</td>
+                </tr>
+                <tr>
+                    <td><strong>グアンタナモ基地への兵力増強</strong></td>
+                    <td>米国防総省が訓練演習のためにグアンタナモ湾の米軍基地へ数百人の軍人を移動させる計画を進めていると、米メディアが報道。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">結論・今後の注目点</div>
+    <div class="effect-flex">
+        <div class="effect-item">
+            <strong>今後の見通しと注目点</strong>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">
+                元米国高官によれば、今回の追加制裁自体の経済的影響は「限定的」とされるものの、トランプ政権が圧力を緩める姿勢を見せないため、米国によるさらなる制裁対象の模索や軍事的圧力の動向が引き続き注目されます。トランプ大統領自身は差し迫った軍事行動の可能性をトーンダウンさせつつも、「キューバに関して近いうちに何かが起こるだろう」と言及しています。
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">分析完了</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            米国の新制裁と燃料・経済封鎖により、キューバ経済は記録的な縮小と構造的危機に直面しています。<br>
+            軍事的緊張や政権の行く末をめぐり、両国間の動向から目が離せない状況が続いています。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
