@@ -402,5 +402,12 @@
       "https://www.itmedia.co.jp/news/article/2612/21/2000004217/",
       "https://www.itmedia.co.jp/news/article/2612/21/2000004217/"
     ]
+  },
+  {
+    "runAt": "2026-12-23T00:15:49.243Z",
+    "pending": 3,
+    "processed": 3,
+    "failed": 0,
+    "failures": []
   }
 ]
