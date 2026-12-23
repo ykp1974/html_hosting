@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon EC2 リージョン・ゾーン構造およびインフラストラクチャ設計サマリー</title>
+    <style>
+        :root {
+            --aws-dark: #232f3e;
+            --aws-orange: #ff9900;
+            --aws-blue: #0073bb;
+            --bg-light: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+            --warn-bg: #fff7ed;
+            --warn-border: #fdba74;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(35, 47, 62, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--aws-dark) 0%, #37475a 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+            border-bottom: 5px solid var(--aws-orange);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        main {
+            padding: 36px 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--aws-dark);
+            border-left: 5px solid var(--aws-orange);
+            padding-left: 12px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            color: var(--aws-blue);
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.96rem;
+        }
+
+        .summary-box ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
+            margin-bottom: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--aws-dark);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f9fafb;
+        }
+
+        code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.88em;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.82rem;
+            overflow-x: auto;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .card ul, .card ol {
+            padding-left: 18px;
+            font-size: 0.92rem;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .highlight-warn {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            border-left: 5px solid var(--aws-orange);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .badge-orange { background: #ffedd5; color: #c2410c; }
+        .badge-dark { background: #e2e8f0; color: #1e293b; }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            header, main { padding: 24px 20px; }
+            header h1 { font-size: 1.45rem; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Amazon EC2 リージョン・ゾーン構造およびインフラストラクチャ設計</h1>
+            <p>ブリーフィング・ドキュメント サマリー（グローバル配置・エッジ環境・Outpostsストレージ・運用エコシステム）</p>
+        </header>
+
+        <main>
+            <!-- エグゼクティブ・サマリー -->
+            <section class="section">
+                <h2>エグゼクティブ・サマリー</h2>
+                <div class="summary-box">
+                    <p>Amazon EC2は、<strong>AWSリージョン・アベイラビリティゾーン（AZ）・Local Zones・Wavelength Zones・AWS Outposts</strong>の5つの要素でグローバルに展開されています。耐久性・障害耐性・低遅延・法規制準拠を満たすには、要件に応じた適切なロケーション選択が不可欠です。</p>
+                    <ul>
+                        <li>リージョン間は<strong>完全隔離</strong>され、リソースの自動複製は行われない。</li>
+                        <li>AZ分散に加え、エッジゾーンやOutpostsの活用で高可用性と低遅延を両立。</li>
+                        <li>AWS Outpostsは<strong>ラック（EBS対応）</strong>と<strong>サーバー（EBS非対応・インスタンスストアのみ）</strong>でストレージ制約が大きく異なる。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 1. グローバルインフラストラクチャの構成要素 -->
+            <section class="section">
+                <h2>1. グローバルインフラストラクチャの構成要素</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 22%;">要素</th>
+                            <th style="width: 50%;">概要と主な目的</th>
+                            <th style="width: 28%;">識別子 / コード例</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>AWS Region</strong></td>
+                            <td>地理的に離れた独立領域。障害耐性・安定性最大化のため他リージョンから完全隔離。</td>
+                            <td><code>us-east-1</code>, <code>us-west-2</code>, <code>us-east-2</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Availability Zone (AZ)</strong></td>
+                            <td>各リージョン内の複数の隔離されたロケーション。単一拠点障害から保護。</td>
+                            <td><code>us-east-1a</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Local Zone</strong></td>
+                            <td>エンドユーザー近傍に計算・ストレージ資源を配置し、低遅延アクセスを提供する拡張機能。</td>
+                            <td><code>us-west-2-lax-1</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wavelength Zone</strong></td>
+                            <td>5GキャリアのエッジにAWSリソースを配置し、モバイル向け超低遅延アプリを実現。</td>
+                            <td><code>us-east-1-wl1-bos-wlz-1</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AWS Outposts</strong></td>
+                            <td>顧客のオンプレミス環境にAWSのインフラ・API・運用モデルを直接拡張。</td>
+                            <td><code>arn:aws:outposts:...</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 2. リージョンおよびAZの設計方針 -->
+            <section class="section">
+                <h2>2. リージョンおよびアベイラビリティゾーンの設計方針</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="badge badge-blue">Region</span>
+                        <h3>AWSリージョン</h3>
+                        <ul>
+                            <li><strong>分離設計：</strong>他リージョンから完全隔離され、最大の障害耐性を確保。</li>
+                            <li><strong>リソースの独立性：</strong>自動複製はなし。指定リージョン内のリソースのみ可視。</li>
+                            <li><strong>選択基準：</strong>顧客への地理的近接性、国・地域の法的・規制要件。</li>
+                            <li><strong>操作：</strong>API/CLI利用時は該当するRegional endpointを指定。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">Availability Zone</span>
+                        <h3>アベイラビリティゾーン（AZ）</h3>
+                        <ul>
+                            <li><strong>構成：</strong>リージョンコード末尾に英字を付与（例：<code>us-east-1a</code>）。</li>
+                            <li><strong>障害対策：</strong>複数AZへ分散配置し、単一ロケーション障害の影響を遮断。</li>
+                            <li><strong>初期起動時：</strong>健全性とキャパシティに基づきAWS側へ自動選択させるのを推奨。</li>
+                            <li><strong>追加起動時：</strong>既存インスタンスとの近接／意図的分離が必要な場合のみ明示指定。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. エッジコンピューティング環境 -->
+            <section class="section">
+                <h2>3. エッジコンピューティング環境の技術要件</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="badge badge-dark">Edge</span>
+                        <h3>Local Zones</h3>
+                        <ul>
+                            <li>自前のインターネット接続・AWS Direct Connect対応。</li>
+                            <li><strong>手順：</strong>Opt-in（有効化）→ サブネット作成 → 起動時指定。</li>
+                            <li><strong>IP：</strong>Network Border GroupからElastic IPv4や一部ゾーンでIPv6 VPCアドレスを割当。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-dark">5G Edge</span>
+                        <h3>Wavelength Zones</h3>
+                        <ul>
+                            <li>5Gキャリア拠点内に展開され、親リージョンのコントロールプレーンが管理。</li>
+                            <li><strong>手順：</strong>Opt-in → Wavelengthサブネット作成・配置 → <strong>Carrier IP</strong>割当。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-orange">On-Premises</span>
+                        <h3>AWS Outposts</h3>
+                        <ul>
+                            <li>顧客施設内のAWS計算・ストレージ資源をAWSが遠隔で運用・監視・管理。</li>
+                            <li>同一VPC内でプライベートIPによるリージョンとの通信が可能。</li>
+                            <li>セキュリティグループ・SSHキーペア制御をAZ同様に適用。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. AWS Outposts ストレージ仕様 -->
+            <section class="section">
+                <h2>4. AWS Outposts ストレージ仕様比較（ラック vs サーバー）</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="badge badge-blue">EBS対応</span>
+                        <h3>Outposts racks（ラック）</h3>
+                        <ul>
+                            <li>Outpostサブネット内にAmazon EBSボリュームを作成・運用可能。</li>
+                            <li><code>gp2</code>ボリュームはデタッチ不要でサイズを動的変更可能。</li>
+                            <li><strong>推奨設計：</strong>
+                                <ul>
+                                    <li>ルートボリュームは <strong>30 GiB以下</strong> に抑え、追加容量はデータボリュームで対応。</li>
+                                    <li>スパースEBSボリュームの構築を推奨。</li>
+                                    <li>ルートボリュームのNVMeタイムアウト値を増加設定。</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <div class="code-block">aws ec2 create-volume --availability-zone us-east-2a --outpost-arn arn:aws:outposts:us-east-2:123456789012:outpost/op-03e6fecad652a6138 --size 50</div>
+                    </div>
+                    <div class="card highlight-warn">
+                        <span class="badge badge-orange">EBS非対応</span>
+                        <h3>Outposts servers（サーバー）</h3>
+                        <ul>
+                            <li><strong>EBS非対応：</strong>インスタンスストア（Instance Store）ボリュームのみ提供。</li>
+                            <li><strong>AMI選択ルール：</strong>単一のEBSスナップショットのみを持つEBSバックAMIを選択する必要がある。</li>
+                            <li><strong>サイズ選定：</strong>必要ストレージ容量を満たすインスタンスストア付きインスタンスサイズを選択。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. EC2 運用・機能エコシステム -->
+            <section class="section">
+                <h2>5. Amazon EC2 運用および機能エコシステムの全容</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>5.1 AMI 管理</h3>
+                        <ul>
+                            <li>EBS/S3バックAMI作成、Windows Sysprep（EC2Launch v2等）、リージョン間コピー</li>
+                            <li>暗号化、Organizations/OU共有、パブリックアクセスブロック</li>
+                            <li>脆弱性スキャン、非推奨化・無効化・登録解除保護</li>
+                            <li>UEFI、UEFI Secure Boot、NitroTPM対応</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>5.2 購買・キャパシティ管理</h3>
+                        <ul>
+                            <li>オンデマンド、RI、スポット、Dedicated Hosts/Instances</li>
+                            <li>スポット中断管理、再バランス勧告、Spot Placement Score</li>
+                            <li>On-Demand Capacity Reservations、Capacity Blocks for ML</li>
+                            <li>EC2 Capacity Manager（メトリクス集計・S3出力）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>5.3 ネットワーク・接続性</h3>
+                        <ul>
+                            <li>IPv4/IPv6、セカンダリIP、EIP移転・逆引きDNS、BYOIP</li>
+                            <li>ENI、Prefix Delegation</li>
+                            <li>ENA / ENA Express、Intel 82599 VF、EFA（HPC向け）</li>
+                            <li>Placement Groups（クラスタ / パーティション / スプレッド）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>5.4 ストレージ技術</h3>
+                        <ul>
+                            <li>Amazon EBS制限・動的変更・Windows VSS整合性スナップショット</li>
+                            <li>インスタンスストア（NVMe統計・SSD初期化・永続性制約）</li>
+                            <li>Torn Write Prevention（書き込み分断防止）、ルートボリューム保持・置換</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>5.5 セキュリティ・診断</h3>
+                        <ul>
+                            <li>IAMポリシー/ロール、キーペア、STIG準拠</li>
+                            <li>IMDSv2移行・アクセス制限、インスタンスIDドキュメント検証</li>
+                            <li>CloudWatch、EventBridge、CloudTrail、Time Sync Service</li>
+                            <li>Serial Console、EC2Rescue、診断割り込み</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

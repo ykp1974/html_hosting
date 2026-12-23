@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWSセキュリティ資格情報およびアクセス管理サマリー</title>
+    <style>
+        :root {
+            --aws-dark: #232f3e;
+            --aws-orange: #ff9900;
+            --aws-blue: #0073bb;
+            --danger-red: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --safe-green: #15803d;
+            --safe-bg: #f0fdf4;
+            --safe-border: #bbf7d0;
+            --bg-light: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(35, 47, 62, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--aws-dark) 0%, #37475a 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+            border-bottom: 5px solid var(--aws-orange);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        main {
+            padding: 36px 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--aws-dark);
+            border-left: 5px solid var(--aws-orange);
+            padding-left: 12px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            color: var(--aws-blue);
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.96rem;
+        }
+
+        .summary-box ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
+            margin-bottom: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .card ul, .card ol {
+            padding-left: 18px;
+            font-size: 0.92rem;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .card-danger {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            border-left: 5px solid var(--danger-red);
+        }
+
+        .card-danger h3 {
+            color: var(--danger-red);
+        }
+
+        .card-safe {
+            background: var(--safe-bg);
+            border: 1px solid var(--safe-border);
+            border-left: 5px solid var(--safe-green);
+        }
+
+        .card-safe h3 {
+            color: var(--safe-green);
+        }
+
+        .card-warn {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--aws-orange);
+        }
+
+        .card-warn h3 {
+            color: #b45309;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--aws-dark);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f9fafb;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-orange { background: #ffedd5; color: #c2410c; }
+        .badge-dark { background: #e2e8f0; color: #1e293b; }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            header, main { padding: 24px 20px; }
+            header h1 { font-size: 1.45rem; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AWSセキュリティ資格情報およびアクセス管理</h1>
+            <p>ブリーフィング・ドキュメント サマリー（認証・認可・ユーザー分類・長期 vs 一時的資格情報・ベストプラクティス）</p>
+        </header>
+
+        <main>
+            <!-- エグゼクティブ・サマリー -->
+            <section class="section">
+                <h2>エグゼクティブ・サマリー</h2>
+                <div class="summary-box">
+                    <p>AWSセキュリティ資格情報は、リソース要求時の<strong>認証（身元確認）</strong>と<strong>認可（権限確認）</strong>を担うコアメカニズムです。AWSはリスク最小化のため、長期資格情報の運用を避け、<strong>IAMロールやフェデレーションによる「一時的セキュリティ資格情報」</strong>の優先利用を強く推奨しています。</p>
+                    <ul>
+                        <li><strong>資格情報の役割：</strong>保護されたS3バケット等のリソースアクセスに必須（パブリック共有ファイルは不要）。</li>
+                        <li><strong>長期資格情報の厳重管理：</strong>失効しないため、パスワード変更・アクセスキー管理・全ユーザーへのMFA適用が不可欠。</li>
+                        <li><strong>ルートユーザーの保護：</strong>日常利用を避け、権限制限はIAMポリシーではなく<strong>AWS OrganizationsのSCP</strong>を使用。</li>
+                        <li><strong>一時的資格情報の優位性：</strong>動的生成・短期失効により、資格情報の埋め込み防止や安全な外部連携を実現。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 1. 基本概念 -->
+            <section class="section">
+                <h2>1. AWSセキュリティ資格情報の基本概念</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="badge badge-blue">Core</span>
+                        <h3>認証と認可</h3>
+                        <p style="font-size: 0.92rem;">要求主体が「誰であるか（認証）」および「アクション実行権限があるか（認可）」を検証。権限が確認できない場合はリクエストを拒否。</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-green">Exception</span>
+                        <h3>例外事項</h3>
+                        <p style="font-size: 0.92rem;">パブリックに共有されているAmazon S3バケット内のファイル等をダウンロードする場合は、AWSセキュリティ資格情報は不要。</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-dark">Isolation</span>
+                        <h3>アカウント固有性</h3>
+                        <p style="font-size: 0.92rem;">資格情報はアカウントごとに独立。複数のAWSアカウントへアクセスするユーザーは、アカウント別に個別の資格情報を管理。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ユーザータイプと資格情報の分類 -->
+            <section class="section">
+                <h2>2. ユーザータイプとアクセス方式による使い分け</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>2.1 4つのユーザータイプ</h3>
+                        <ul>
+                            <li><strong>ルートユーザー（アカウント所有者）：</strong>アカウント作成時に自動生成。全リソースへのフルアクセス権限を持ち、<strong>長期資格情報</strong>を保持。</li>
+                            <li><strong>IAM Identity Center ユーザー：</strong>Identity Center内で中央管理されるユーザー。<strong>一時的資格情報</strong>を使用。</li>
+                            <li><strong>フェデレーテッドプリンシパル：</strong>外部IdPからフェデレーション経由で一時アクセスを許可されたユーザー。<strong>一時的資格情報</strong>を使用。</li>
+                            <li><strong>IAM ユーザー：</strong>IAM内で直接作成される個別ユーザー。<strong>長期または一時的資格情報</strong>のいずれかを使用可能。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>2.2 アクセス方式による使い分け</h3>
+                        <ul>
+                            <li><strong>AWS Management Console：</strong><br>サインイン資格情報（ユーザー名、パスワード等）を使用してアクセス。</li>
+                            <li style="margin-top: 12px;"><strong>プログラムによるアクセス（CLI / API / SDK）：</strong><br>アクセスキー（アクセスキーIDとシークレットアクセスキー）を使用してリクエストに署名。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 長期 vs 一時的資格情報 -->
+            <section class="section">
+                <h2>3. 長期セキュリティ資格情報 vs 一時的セキュリティ資格情報</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 18%;">比較項目</th>
+                            <th style="width: 41%;">長期セキュリティ資格情報（Long-term）</th>
+                            <th style="width: 41%;">一時的セキュリティ資格情報（Temporary）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>対象</strong></td>
+                            <td>ルートユーザー、IAMユーザー、アクセスキー</td>
+                            <td>IAMロール、IAM Identity Centerユーザー、AWS STSフェデレーテッドユーザー</td>
+                        </tr>
+                        <tr>
+                            <td><strong>有効期限</strong></td>
+                            <td>自動失効しない（無期限）</td>
+                            <td>短期（数分〜数時間で設定可能）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>保管・生成</strong></td>
+                            <td>ユーザー / アカウントに永続保存</td>
+                            <td>動的に生成されリクエスト時に提供（非永続）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>管理要件</strong></td>
+                            <td>パスワード変更、アクセスキー管理、MFA有効化が必要</td>
+                            <td>有効期限切れによる自動無効化（手動撤回不要）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>主な用途</strong></td>
+                            <td>緊急アクセス用ユーザー、初期設定</td>
+                            <td>日常運用、アプリケーション通信、フェデレーション</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="grid-2" style="margin-top: 18px;">
+                    <div class="card card-warn">
+                        <span class="badge badge-orange">Long-term Management</span>
+                        <h3>長期資格情報の管理と集約</h3>
+                        <ul>
+                            <li>パスワード定期変更、アクセスキー管理、MFA強制適用が必須。</li>
+                            <li><strong>AWS Organizations集約管理：</strong>「ルートアクセスの集約管理（Centrally manage root access）」を有効化すると、長期的なルート資格情報の削除・復旧防止を中央で制御可能。</li>
+                        </ul>
+                    </div>
+                    <div class="card card-safe">
+                        <span class="badge badge-green">Temporary Benefits</span>
+                        <h3>一時的資格情報の3大メリット</h3>
+                        <ol>
+                            <li><strong>埋め込み資格情報の排斥：</strong>アプリやコード内へのハードコードが不要。</li>
+                            <li><strong>柔軟なアクセス付与：</strong>固定アイデンティティなしで外部ユーザーに一時権限を付与。</li>
+                            <li><strong>ライフサイクル管理の不要化：</strong>自動失効するため手動更新・リボークの手間がない。</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. セキュリティ考慮事項とベストプラクティス -->
+            <section class="section">
+                <h2>4. セキュリティ考慮事項とベストプラクティス</h2>
+                <div class="grid-2">
+                    <div class="card card-danger">
+                        <span class="badge badge-red">Root Protection</span>
+                        <h3>4.1 ルートユーザーの保護と運用制限</h3>
+                        <ul>
+                            <li><strong>日常利用の禁止：</strong>作成後は別ユーザー/ロールに管理権限を付与し、ルート利用を最小化。</li>
+                            <li><strong>権限制限の仕組み：</strong>通常のIAMポリシーでは拒否不可。制限にはAWS Organizationsの<strong>SCP（サービスコントロールポリシー）</strong>を使用。</li>
+                            <li><strong>復旧時の注意：</strong>パスワード紛失時は登録メールへのアクセスが必要。アクセスキー紛失時はコンソールへルートサインインして再作成。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">Access Control</span>
+                        <h3>4.2 MFA適用・緊急アクセス・ポリシー運用</h3>
+                        <ul>
+                            <li><strong>MFAの全面適用：</strong>ルートユーザーおよび全IAMユーザーで多要素認証を有効化。</li>
+                            <li><strong>緊急アクセス用ユーザーの保護：</strong>サインイン情報とアクセスキーを安全に保管（紛失時は再生成）。</li>
+                            <li><strong>ポリシーベースの制御：</strong>権限変更・撤回時はアイデンティティ自体を削除・変更せず、アタッチされたポリシーを修正・削除して安全に対応。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card card-safe" style="margin-top: 18px;">
+                    <span class="badge badge-green">Top Priority</span>
+                    <h3>4.5 一時的資格情報への移行（最推奨事項）</h3>
+                    <p style="font-size: 0.94rem;">IAMユーザーやアクセスキーによる長期資格情報の運用を極力排除し、<strong>IAMロールやフェデレーテッドプリンシパルが提供する一時的セキュリティ資格情報</strong>を利用することが、AWSにおける最も重要なセキュリティ推奨事項です。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS IAM アクセスキー管理およびセキュリティ運用サマリー</title>
+    <style>
+        :root {
+            --aws-dark: #232f3e;
+            --aws-orange: #ff9900;
+            --aws-blue: #0073bb;
+            --danger-red: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --safe-green: #15803d;
+            --safe-bg: #f0fdf4;
+            --safe-border: #bbf7d0;
+            --bg-light: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(35, 47, 62, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--aws-dark) 0%, #37475a 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+            border-bottom: 5px solid var(--aws-orange);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        main {
+            padding: 36px 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--aws-dark);
+            border-left: 5px solid var(--aws-orange);
+            padding-left: 12px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            color: var(--aws-blue);
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.96rem;
+        }
+
+        .summary-box ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
+            margin-bottom: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .card ul {
+            padding-left: 18px;
+            font-size: 0.92rem;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .card-danger {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            border-left: 5px solid var(--danger-red);
+        }
+
+        .card-danger h3 {
+            color: var(--danger-red);
+        }
+
+        .card-safe {
+            background: var(--safe-bg);
+            border: 1px solid var(--safe-border);
+            border-left: 5px solid var(--safe-green);
+        }
+
+        .card-safe h3 {
+            color: var(--safe-green);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--aws-dark);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f9fafb;
+        }
+
+        code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.85em;
+            word-break: break-all;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-dark { background: #e2e8f0; color: #1e293b; }
+
+        .ref-note {
+            background: #f9fafb;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px 22px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .ref-note ul {
+            margin-top: 12px;
+            padding-left: 18px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            header, main { padding: 24px 20px; }
+            header h1 { font-size: 1.45rem; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AWS IAM ユーザーのアクセスキー管理およびセキュリティ運用</h1>
+            <p>ブリーフィング・ドキュメント サマリー（基本仕様・禁止事項・監視運用・代替手段とIAM機能体系）</p>
+        </header>
+
+        <main>
+            <!-- エグゼクティブ・サマリー -->
+            <section class="section">
+                <h2>エグゼクティブ・サマリー</h2>
+                <div class="summary-box">
+                    <p>アクセスキーはAWS CLIやAPIリクエストの署名に使われる<strong>長期的なセキュリティ認証情報</strong>です。保持自体がアカウントリスクを高めるため、原則として<strong>IAMロール等の「一時的セキュリティ認証情報」</strong>の採用がベストプラクティスです。</p>
+                    <ul>
+                        <li>1ユーザーあたり<strong>最大2個まで</strong>作成可能。シークレットアクセスキーは<strong>作成時のみ表示・取得可能</strong>。</li>
+                        <li>ソースコードや共有ファイルへの平文保存禁止など、厳格な管理原則の遵守が必須。</li>
+                        <li><strong>CloudTrail</strong>（利用監視）と<strong>CloudWatchアラーム</strong>（拒否イベント検知）による能動的な監視体制を維持する。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 1. 基本概念と構成要素 -->
+            <section class="section">
+                <h2>1. アクセスキーの基本概念と構成要素</h2>
+                <p style="font-size: 0.94rem; margin-bottom: 12px;">IAMユーザーやルートユーザーがAWS CLI / API（直接・SDK経由）からリクエスト署名を行うための認証情報で、以下のペアで構成されます（1ユーザーにつき最大2個まで）。</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">要素名</th>
+                            <th style="width: 34%;">例</th>
+                            <th style="width: 42%;">取得および管理上の注意点</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>アクセスキーID</strong></td>
+                            <td><code>AKIAIOSFODNN7EXAMPLE</code></td>
+                            <td>アカウント識別等に使われる公開文字列。認証リクエスト時に識別子として使用。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>シークレットアクセスキー</strong></td>
+                            <td><code>wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY</code></td>
+                            <td>署名作成に使われる非公開文字列。<strong>作成時のみ取得・表示可能</strong>。紛失時は再取得不可（削除して新規再作成が必要）。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 2. リスク・禁止事項 vs 3. 監視・運用推奨 -->
+            <section class="section">
+                <h2>2. 禁止事項（Do NOT）と 3. 監視・運用推奨事項</h2>
+                <div class="grid-2">
+                    <div class="card card-danger">
+                        <span class="badge badge-red">Do NOT / 厳守</span>
+                        <h3>セキュリティリスクと禁止事項</h3>
+                        <ul>
+                            <li><strong>ルート認証情報での作成禁止：</strong>ルートユーザーでアクセスキーを作成しない。</li>
+                            <li><strong>ソースコードへの埋め込み禁止：</strong>アプリケーションファイル内に認証情報を直接記述しない。</li>
+                            <li><strong>プロジェクト領域への混入禁止：</strong>プロジェクトディレクトリ内に認証情報ファイルを含めない。</li>
+                            <li><strong>平文保存の注意：</strong>共有AWS認証情報ファイルには<strong>プレーンテキスト（平文）</strong>で格納されるため露出を防止。</li>
+                            <li><strong>第三者への開示禁止：</strong>無権限の第三者へ提供すると無制限かつ永久的なアクセスを許す危険性がある。</li>
+                        </ul>
+                    </div>
+                    <div class="card card-safe">
+                        <span class="badge badge-green">Recommended / 運用</span>
+                        <h3>監視およびライフサイクル管理</h3>
+                        <ul>
+                            <li><strong>AWS CloudTrail：</strong>アクセスキーの使用状況を追跡・記録し、不審・不正なアクセス試行を早期検知。</li>
+                            <li><strong>Amazon CloudWatchアラーム：</strong>拒否されたアクセス試行（denied access attempts）を監視し、管理者へ即時通知。</li>
+                            <li><strong>定期メンテナンス：</strong>使用状況を定期点検し、計画的なキー更新（ローテーション）および不要キーの削除を実行。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 代替手段とIAMの全体機能体系 -->
+            <section class="section">
+                <h2>4. 推奨される代替手段とIAMの主要機能領域</h2>
+                <div class="card" style="margin-bottom: 18px; border-left: 5px solid var(--aws-orange); background: #fffbeb;">
+                    <span class="badge badge-blue">Best Practice</span>
+                    <p style="font-size: 0.94rem;">新規の長期アクセスキー作成は避け、<strong>IAMロールなどの「一時的セキュリティ認証情報（temporary security credentials）」</strong>を優先的に検討・採用すること。</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>アイデンティティ管理</h3>
+                        <ul>
+                            <li>ルートユーザー、IAMユーザー</li>
+                            <li>ユーザーグループ、IAMロールの作成と管理</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>マルチファクタ認証（MFA）</h3>
+                        <ul>
+                            <li>パスキー / FIDOセキュリティキー</li>
+                            <li>仮想MFAデバイス、ハードウェアTOTPトークン</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>フェデレーション</h3>
+                        <ul>
+                            <li>OIDC（OpenID Connect） / SAML 2.0 連携</li>
+                            <li>Trusted Identity Propagation (TIP)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>アクセス管理・ポリシー</h3>
+                        <ul>
+                            <li>マネージド / インラインポリシー、ABAC</li>
+                            <li>パーミッションバウンダリ、データペリメーター</li>
+                            <li>IAM Access Analyzer（未利用分析・検証）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>エージェント・ワークロード</h3>
+                        <ul>
+                            <li>AIエージェント / ワークロード向けID管理（Preview含む）</li>
+                            <li>IAM Credential Broker</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. 参考：クッキー・プライバシー設定 -->
+            <section class="section">
+                <h2>5.（参考）AWS公式ドキュメントサイトのクッキー設定</h2>
+                <div class="ref-note">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 24%;">クッキー分類</th>
+                                <th style="width: 54%;">概要と目的</th>
+                                <th style="width: 22%;">無効化の可否</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Essential（必須）</strong></td>
+                                <td>サイト提供、サインイン、プライバシー設定保持に不可欠。</td>
+                                <td>不可（常時有効）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance</strong></td>
+                                <td>匿名統計データの収集、パフォーマンス改善。</td>
+                                <td>選択可能（拒否可）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Functional</strong></td>
+                                <td>便利なサイト機能の提供、設定記憶、関連コンテンツ表示。</td>
+                                <td>選択可能</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Advertising</strong></td>
+                                <td>関連性の高いマーケティング・ターゲット広告の配信。</td>
+                                <td>選択可能（オプトアウト可）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li><strong>クロスコンテキスト行動広告：</strong>「Opt out of cross-context behavioral ads」で停止可能（ブラウザ削除や別端末では再設定が必要）。</li>
+                        <li><strong>保存エラー時：</strong>設定が保存できない場合、一時的に必須クッキーのみを記憶する仕様。</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
