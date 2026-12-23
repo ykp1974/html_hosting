@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLF-C02 練習問題（応用編）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5;--surface:#fff;--surface2:#eef1ee;--line:#d9ded8;
+  --text:#18201c;--muted:#68736d;
+  --accent:#1f7a52;--accent-soft:#e3f3ea;
+  --warn:#9a6a0a;--warn-soft:#fbf3dc;
+  --info:#2c5e86;--info-soft:#e8f0f7;
+  --ng:#b3412e;--ng-soft:#fbe9e5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121614;--surface:#1b201d;--surface2:#242a26;--line:#363e39;
+    --text:#e8ece9;--muted:#98a39c;
+    --accent:#5fcf97;--accent-soft:#16301f;
+    --warn:#e0b455;--warn-soft:#33270c;
+    --info:#7fb2dd;--info-soft:#182a3a;
+    --ng:#f08a76;--ng-soft:#3a1d17;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans JP",sans-serif;font-size:15px;line-height:1.8;padding:24px 16px 60px}
+.page{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+header{background:var(--accent);color:#fff;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:8px}
+@media (prefers-color-scheme:dark){header{color:#0c1a12}}
+header h1{font-family:"Noto Serif JP",serif;font-size:1.5rem;line-height:1.35}
+header p{font-size:.86rem;opacity:.95}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:.86rem}
+.score{font-weight:700}
+.score b{color:var(--accent);font-size:1.1rem}
+.bar select,.bar button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer}
+.bar label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.spacer{flex:1}
+.how{background:var(--info-soft);border-radius:12px;padding:12px 16px;font-size:.84rem}
+#list{display:flex;flex-direction:column;gap:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.q.hidden{display:none}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.76rem}
+.num{font-weight:700;color:var(--accent);font-size:.95rem}
+.tag{background:var(--surface2);color:var(--muted);border-radius:20px;padding:1px 10px}
+.tag.multi{background:var(--warn-soft);color:var(--warn);font-weight:700}
+.res{margin-left:auto;font-weight:700;border-radius:20px;padding:1px 12px}
+.res.ok{background:var(--accent-soft);color:var(--accent)}
+.res.ng{background:var(--ng-soft);color:var(--ng)}
+.stem{font-weight:500}
+.opts{list-style:none;display:flex;flex-direction:column;gap:8px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{border-color:var(--accent)}
+.opt .row{display:flex;gap:10px;align-items:flex-start}
+.opt input{margin-top:6px;accent-color:var(--accent)}
+.opt .why{display:none;font-size:.84rem;color:var(--muted);padding-left:24px}
+.answered .opt{cursor:default}
+.answered .opt:hover{border-color:var(--line)}
+.answered .opt .why{display:block}
+.opt.correct{background:var(--accent-soft);border-color:var(--accent)}
+.opt.correct .why{color:var(--text)}
+.opt.wrong{background:var(--ng-soft);border-color:var(--ng)}
+.mark{font-weight:700;margin-right:4px}
+.correct .mark{color:var(--accent)}
+.wrong .mark{color:var(--ng)}
+.actions{display:flex;gap:10px}
+.actions button{font:inherit;font-size:.86rem;font-weight:700;border:none;border-radius:8px;padding:6px 18px;cursor:pointer;background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.actions button{color:#0c1a12}}
+.actions button:disabled{opacity:.4;cursor:default}
+.answered .actions{display:none}
+.point{display:none;background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.84rem}
+.answered .point{display:block}
+.point b{color:var(--warn)}
+footer{font-size:.78rem;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:4px}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>CLF-C02 練習問題（応用編）</h1>
+  <p>小テストで出たテーマを、別の場面設定や切り口で問い直した自作問題です。答えを選んで「答え合わせ」を押すと、すべての選択肢について正誤の理由が表示されます。</p>
+</header>
+
+<div class="bar">
+  <span class="score">正解 <b id="ok">0</b> / 回答 <span id="done">0</span>（全 <span id="total">0</span> 問）</span>
+  <span class="spacer"></span>
+  <select id="filter" aria-label="分野で絞り込む">
+    <option value="all">すべての分野</option>
+    <option value="1">分野1　クラウドのコンセプト</option>
+    <option value="2">分野2　セキュリティとコンプライアンス</option>
+    <option value="3">分野3　テクノロジーとサービス</option>
+    <option value="4">分野4　請求、料金、サポート</option>
+  </select>
+  <label><input type="checkbox" id="onlyWrong">間違えた問題だけ</label>
+  <button id="reset" type="button">最初からやり直す</button>
+</div>
+
+<div class="how">「2つ選択」と書かれた問題は、選択肢を2つ選んでから答え合わせをしてください。両方とも合っているときだけ正解になります。</div>
+
+<div id="list"></div>
+
+<footer>
+  <span>サービスの仕様や料金、サポートプランの内容は変わることがあります。受験前に AWS の公式ページで確認してください。</span>
+  <span>作成：2026年12月</span>
+</footer>
+</div>
+
+<script>
+// 問題データ：d = 分野（1〜4）、t = テーマ、m = 2つ選択か、o = [選択肢, 正解か, 理由]、p = 覚えるポイント
+const Q = [
+{d:3,t:"ネットワーク接続",q:"地方にある工場の社内ネットワークを、AWS 上の VPC と接続したい。今ある工場のインターネット回線を使い、数日以内に暗号化された接続を用意したい。最も適切なものはどれか。",o:[
+ ["AWS Direct Connect",false,"専用線を引くため、開通まで数週間以上かかることが多い。既存のインターネット回線も使わない。"],
+ ["AWS Site-to-Site VPN",true,"既存のインターネット回線の上に、拠点のネットワークと VPC の間の暗号化された通信路（IPsec）を作る。短期間で用意できる。"],
+ ["AWS Client VPN",false,"個々の PC などの端末から接続するための VPN。拠点のネットワーク全体をつなぐ用途ではない。"],
+ ["Amazon CloudFront",false,"コンテンツを世界中のエッジから配信するサービス。ネットワーク同士の接続は提供しない。"]],
+ p:"「インターネット経由」「暗号化」「拠点と VPC」なら Site-to-Site VPN。「専用線」「安定した帯域」なら Direct Connect。"},
+{d:3,t:"ネットワーク接続",q:"証券会社が、毎日大量の取引データをオンプレミスから AWS へ送っている。インターネットを経由せず、帯域が安定したプライベートな接続にしたい。最も適切なものはどれか。",o:[
+ ["AWS Site-to-Site VPN",false,"暗号化はされるが、共有のインターネットを通るため、帯域や遅延は安定しない。"],
+ ["AWS Global Accelerator",false,"世界中の利用者からアプリへの通信を、AWS のネットワーク経由で速くするサービス。社内とAWSの専用接続ではない。"],
+ ["AWS Direct Connect",true,"社内ネットワークと AWS を、共有されない専用の回線で結ぶ。インターネットを経由しないので、安定したプライベート接続になる。"],
+ ["Amazon Route 53",false,"DNS サービス。ネットワークの接続そのものは提供しない。"]],
+ p:"Direct Connect は「専用」「安定」「インターネットを通らない」。ただし通信は標準では暗号化されないため、暗号化が必要なら VPN を組み合わせる。"},
+{d:3,t:"ネットワーク接続",q:"在宅勤務の社員が、自宅のノートパソコンから VPC 内の社内システムへ安全に接続できるようにしたい。最も適切なものはどれか。",o:[
+ ["AWS Client VPN",true,"端末に VPN クライアントを入れ、どこからでも AWS やオンプレミスのリソースに安全に接続できるマネージドサービス。"],
+ ["AWS Site-to-Site VPN",false,"拠点のネットワーク同士をつなぐもの。社員一人ひとりの端末からの接続には向かない。"],
+ ["AWS Direct Connect",false,"データセンターや拠点と AWS を専用線で結ぶもの。自宅の端末には使えない。"],
+ ["Amazon Connect",false,"クラウド型のコンタクトセンター（電話やチャットの窓口）サービス。名前が似ているが VPN ではない。"]],
+ p:"Client VPN は「個々の端末」、Site-to-Site VPN は「拠点まるごと」。"},
+{d:3,t:"アプリケーション連携",q:"通販会社が、電話とチャットの問い合わせ窓口を、設備を持たずにクラウドで素早く立ち上げたい。オペレーターはブラウザから応対する。最も適切なサービスはどれか。",o:[
+ ["Amazon Simple Notification Service（SNS）",false,"メールや SMS などで通知を一斉に送るサービス。双方向の問い合わせ窓口ではない。"],
+ ["Amazon WorkSpaces",false,"クラウド上の仮想デスクトップ。コンタクトセンターの機能は持たない。"],
+ ["Amazon Simple Email Service（SES）",false,"メールの大量送受信のサービス。電話やチャットの窓口は作れない。"],
+ ["Amazon Connect",true,"電話とチャットに対応したクラウド型のコンタクトセンター。使った分だけの料金で、短期間に立ち上げられる。"]],
+ p:"「コンタクトセンター」「コールセンター」「オムニチャネル」なら Amazon Connect。"},
+{d:2,t:"セキュリティサービス",q:"社内の数百の S3 バケットに、顧客の個人情報やクレジットカード番号を含むファイルが紛れていないか、自動で見つけて分類したい。どのサービスを使うか。",o:[
+ ["Amazon Inspector",false,"EC2 などのソフトウェアの脆弱性を検査するサービス。S3 の中身の機密データは調べない。"],
+ ["Amazon Macie",true,"機械学習とパターンの照合で、S3 内の個人情報などの機密データを自動で検出し、分類する。"],
+ ["Amazon GuardDuty",false,"ログを分析して不審な動きや脅威を検知するサービス。データの中身を分類はしない。"],
+ ["AWS Secrets Manager",false,"パスワードなどの秘密情報を保管するサービス。既存データから機密情報を探す機能はない。"]],
+ p:"「S3」「個人情報」「機密データの検出」なら Macie。"},
+{d:2,t:"セキュリティサービス",q:"アプリのソースコードに、データベースのパスワードが直接書かれている。パスワードを安全な場所に保管し、定期的に自動で変更（ローテーション）したい。最も適切なものはどれか。",o:[
+ ["AWS Key Management Service（KMS）",false,"暗号化に使う「鍵」を作成・管理するサービス。データベースのパスワードを保管して自動ローテーションする用途ではない。"],
+ ["AWS Certificate Manager（ACM）",false,"SSL/TLS 証明書を発行・管理するサービス。パスワードは扱わない。"],
+ ["AWS Secrets Manager",true,"データベースの認証情報や API キーなどを安全に保管し、アプリは実行時に取り出す。自動ローテーションにも対応する。"],
+ ["Amazon Macie",false,"S3 内の機密データを見つけるサービス。秘密情報の保管場所ではない。"]],
+ p:"「パスワード」「認証情報」「自動ローテーション」なら Secrets Manager。「暗号化キー」なら KMS。"},
+{d:2,t:"セキュリティサービス",q:"EC2 インスタンス上のソフトウェアに既知の脆弱性がないか、また意図せずインターネットに公開されたポートがないかを、継続的に自動で評価したい。どのサービスを使うか。",o:[
+ ["Amazon Inspector",true,"EC2 やコンテナイメージなどの脆弱性と、意図しないネットワークの露出を自動で評価するサービス。"],
+ ["Amazon GuardDuty",false,"不審なアクセスや悪意のある通信を検知する。ソフトウェアの脆弱性の検査はしない。"],
+ ["AWS Shield",false,"DDoS 攻撃から守るサービス。脆弱性は調べない。"],
+ ["AWS Artifact",false,"AWS の監査報告書などを入手するポータル。自分の環境は評価しない。"]],
+ p:"「脆弱性」「スキャン」「評価」なら Inspector。「不審な動き」「脅威の検知」なら GuardDuty。"},
+{d:2,t:"セキュリティサービス",q:"ある EC2 インスタンスが、暗号資産のマイニングに使われる既知の不正なサーバーと通信していた。このような悪意のある動きを、ログから継続的に自動で検知したい。どのサービスを使うか。",o:[
+ ["Amazon Macie",false,"S3 の機密データを見つけるサービス。通信の異常は検知しない。"],
+ ["AWS Config",false,"リソースの設定の変更履歴を記録し、ルールに合っているか評価する。不正な通信は検知しない。"],
+ ["Amazon Inspector",false,"脆弱性の検査をするサービス。実際に起きている不審な通信の検知は担当しない。"],
+ ["Amazon GuardDuty",true,"VPC フローログ、CloudTrail、DNS のログなどを分析し、不正アクセスやマルウェア、マイニングなどの脅威を継続的に検知する。"]],
+ p:"GuardDuty は「ログから脅威を見つける」。有効にするだけで使え、エージェントの導入は不要。"},
+{d:3,t:"ストレージ",q:"複数の Linux の EC2 インスタンスから同時にマウントして、同じファイルを読み書きできる共有ファイルシステムが必要である。最も適切なサービスはどれか。",o:[
+ ["Amazon S3",false,"オブジェクトストレージ。OS からファイルシステムとしてマウントして使うものではない。"],
+ ["Amazon Elastic Block Store（EBS）",false,"1つのインスタンスに接続して使うブロックストレージ（ハードディスクのようなもの）。基本的に共有ファイルシステムには向かない。"],
+ ["Amazon Elastic File System（EFS）",true,"複数の EC2 から同時にマウントできる、フルマネージドの共有ファイルシステム（NFS）。容量は自動で増減する。"],
+ ["Amazon S3 Glacier",false,"アーカイブ用の低コストなストレージ。取り出しに時間がかかり、共有ファイルシステムではない。"]],
+ p:"オブジェクト＝S3、ブロック＝EBS、ファイル（共有）＝EFS。Windows のファイル共有なら Amazon FSx for Windows File Server。"},
+{d:3,t:"ストレージ",m:true,q:"Amazon S3 の特徴として正しいものはどれか。（2つ選択）",o:[
+ ["データをオブジェクトとして保存するオブジェクトストレージである",true,"ファイルをデータとメタデータの組（オブジェクト）として、バケットに保存する。"],
+ ["使い始める前に、保存する容量を確保しておく必要がある",false,"容量の事前確保は不要で、保存した分だけ料金がかかる。"],
+ ["HTML や画像だけの静的なウェブサイトを公開できる",true,"静的ウェブサイトホスティングの機能があり、サーバーを用意せずにサイトを公開できる。"],
+ ["EC2 に接続してブートボリュームとして使える",false,"OS の起動ディスクに使えるのはブロックストレージの EBS。"],
+ ["SQL で検索できるリレーショナルデータベースである",false,"S3 はデータベースではない。リレーショナルデータベースは RDS や Aurora。"]],
+ p:"S3 は「バケット」「オブジェクト」「容量無制限」「静的ウェブサイト」。耐久性は 99.999999999%（イレブンナイン）。"},
+{d:4,t:"EC2 の購入方法",q:"毎晩実行する画像変換のバッチ処理がある。途中で止められても、後から再実行すれば問題ない。最もコストを抑えられる EC2 の購入方法はどれか。",o:[
+ ["オンデマンドインスタンス",false,"いつでも使えて中断もされないが、割引はない。"],
+ ["リザーブドインスタンス",false,"1年または3年の利用を約束して割引を受ける。毎晩数時間だけの、中断してよい処理には最適ではない。"],
+ ["ハードウェア専有インスタンス",false,"専用のハードウェアで動かす方法。割引ではなく、むしろ高くなる。"],
+ ["スポットインスタンス",true,"AWS の空いている容量を大幅な割引価格で使う。AWS の都合で中断されることがあるため、中断してよい処理に向く。"]],
+ p:"「中断されてもよい」「最も安く」ならスポット。「中断できない」「短期」ならオンデマンド。"},
+{d:4,t:"EC2 の購入方法",q:"物理サーバーのソケット数やコア数に応じて課金される、既存のソフトウェアのライセンスを AWS に持ち込みたい。そのため、物理サーバーを丸ごと専有し、構成を把握できる必要がある。最も適切なものはどれか。",o:[
+ ["ハードウェア専有インスタンス（Dedicated Instances）",false,"他のお客様とハードウェアを共有しないが、物理サーバーのソケットやコアの情報は見えないため、この種のライセンスの持ち込みには向かない。"],
+ ["Dedicated Hosts",true,"物理サーバーを丸ごと専有し、ソケットやコアの構成を把握できる。サーバー単位のライセンスの持ち込み（BYOL）に使う。"],
+ ["スポットインスタンス",false,"空き容量を安く使う購入方法。サーバーの専有はできない。"],
+ ["Savings Plans",false,"利用額を約束して割引を受ける仕組み。物理サーバーの専有とは関係ない。"]],
+ p:"「ライセンスの持ち込み」「ソケット・コア単位」なら Dedicated Hosts。"},
+{d:4,t:"EC2 の購入方法",q:"社内の基幹システムは、今後3年間、24時間止まらずに同じ規模で動き続けることが決まっている。コストを最も抑えられる EC2 の購入方法はどれか。",o:[
+ ["リザーブドインスタンス（3年契約）",true,"長期間の利用を約束する代わりに、オンデマンドより大きく割引される。使い方が安定していて予測できる場合に向く。"],
+ ["オンデマンドインスタンス",false,"柔軟だが割引がないため、長期間の安定した利用では割高になる。"],
+ ["スポットインスタンス",false,"中断される可能性があるため、止められない基幹システムには向かない。"],
+ ["ハードウェア専有インスタンス",false,"規制などでハードウェアを専有したいときに使う。コスト削減の手段ではない。"]],
+ p:"「長期」「安定」「予測できる」ならリザーブドインスタンスか Savings Plans。"},
+{d:1,t:"Well-Architected",q:"「RDS をマルチ AZ 配置にし、バックアップを自動化して、障害が起きても自動で復旧できるようにする」。この取り組みが主に支えている AWS Well-Architected フレームワークの柱はどれか。",o:[
+ ["パフォーマンス効率",false,"必要な性能を効率よく出すための柱。マルチ AZ 配置で処理が速くなるわけではない。"],
+ ["信頼性",true,"ワークロードが、意図した機能を期待どおりに実行し続け、障害から復旧できることを扱う柱。単一障害点をなくす設計はこれにあたる。"],
+ ["コスト最適化",false,"マルチ AZ 配置は予備を持つため、むしろコストは増える。"],
+ ["セキュリティ",false,"複数の AZ に分けても、アクセス制御や暗号化が強くなるわけではない。"]],
+ p:"「障害からの復旧」「単一障害点をなくす」「マルチ AZ」は信頼性の柱。"},
+{d:1,t:"Well-Architected",q:"「運用手順をコードとして管理し、小さな変更を頻繁に行う。障害が起きたら振り返りを行い、手順を改善する」。この考え方が属する Well-Architected フレームワークの柱はどれか。",o:[
+ ["持続可能性",false,"環境への影響（エネルギー消費など）を減らすための柱。"],
+ ["信頼性",false,"障害からの復旧や、需要の変化への対応を扱う柱。運用手順の改善そのものではない。"],
+ ["オペレーショナルエクセレンス（運用上の優秀性）",true,"システムを運用・監視し、手順を継続的に改善するための柱。運用のコード化や小さな変更の繰り返しは、この柱の設計原則。"],
+ ["コスト最適化",false,"不要な支出をなくすための柱。"]],
+ p:"6本の柱：オペレーショナルエクセレンス、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性。"},
+{d:1,t:"Well-Architected",q:"AWS Well-Architected フレームワークの6本の柱に含まれないものはどれか。",o:[
+ ["持続可能性",false,"2021年に追加された柱で、6本の柱の1つ。"],
+ ["パフォーマンス効率",false,"6本の柱の1つ。"],
+ ["拡張性",true,"拡張性（スケーラビリティ）は重要な考え方だが、柱の名前ではない。主に信頼性やパフォーマンス効率の中で扱われる。"],
+ ["コスト最適化",false,"6本の柱の1つ。"]],
+ p:"柱の名前は正確に覚える。「可用性」「拡張性」「俊敏性」は柱ではない。"},
+{d:4,t:"料金（Lambda）",m:true,q:"AWS Lambda の料金に直接影響するものはどれか。（2つ選択）",o:[
+ ["関数が呼び出された回数（リクエスト数）",true,"Lambda はリクエスト数に応じて課金される。"],
+ ["関数を書いたプログラミング言語",false,"言語によって料金は変わらない。"],
+ ["関数の実行時間（割り当てたメモリ量に応じた単価）",true,"コードが動いた時間に応じて課金される。単価は割り当てたメモリ量で決まる。"],
+ ["アカウント内にある関数の数",false,"関数をいくつ作っても、それだけで料金はかからない。"],
+ ["関数のコードの行数",false,"コードの量は料金に関係しない。"]],
+ p:"Lambda は「リクエスト数」と「実行時間」の従量課金。サーバーの起動待ちの時間には料金がかからない。"},
+{d:1,t:"グローバルインフラ",q:"Web アプリを動かす EC2 インスタンスを、同じリージョン内の2つのアベイラビリティーゾーン（AZ）に分けて配置した。主な利点はどれか。",o:[
+ ["世界中の利用者に対して、応答の遅れが小さくなる",false,"同じリージョン内で AZ を分けても、遠くの利用者との距離は変わらない。遅延を減らすには、複数リージョンへの配置や CloudFront を使う。"],
+ ["単一障害点をなくし、アプリの可用性が高まる",true,"AZ は物理的に離れた独立したデータセンター群なので、1つの AZ が止まっても、もう一方で動き続けられる。"],
+ ["インスタンス間の通信が自動で暗号化される",false,"AZ を分けても、通信の暗号化の設定は変わらない。"],
+ ["運用のコストが下がる",false,"台数が増えるため、コストはむしろ増える。"]],
+ p:"マルチ AZ ＝可用性（信頼性）。マルチリージョン＝遠くの利用者の遅延の軽減や、大規模災害への備え。"},
+{d:1,t:"グローバルインフラ",q:"ヨーロッパと北米の利用者が多いアプリで、どちらの地域でも応答を速くしたい。最も適切な構成はどれか。",o:[
+ ["1つの Application Load Balancer に、両方のリージョンの EC2 を登録して振り分ける",false,"Elastic Load Balancing はリージョン単位のサービスで、複数のリージョンにまたがるターゲットは登録できない。"],
+ ["1つのリージョンで、インスタンスのサイズを大きくする",false,"サーバーの処理能力を上げても、利用者との物理的な距離による遅延は減らない。"],
+ ["両方の地域に近いリージョンにアプリを配置し、Route 53 のレイテンシーベースのルーティングで振り分ける",true,"利用者の近くのリージョンで処理し、DNS で応答が最も速いリージョンへ案内するため、どちらの地域でも遅延が小さくなる。"],
+ ["RDS をマルチ AZ 配置にする",false,"可用性は上がるが、遠くの利用者の遅延は減らない。"]],
+ p:"ロードバランサーはリージョンをまたげない。リージョン間の振り分けは Route 53 や Global Accelerator。"},
+{d:3,t:"ネットワーク",q:"世界中のプレイヤーが接続するオンラインゲームのサーバー（TCP と UDP を使う）がある。AWS のグローバルネットワークを経由させて通信を安定させ、固定の IP アドレスで接続させたい。最も適切なものはどれか。",o:[
+ ["Amazon CloudFront",false,"主に HTTP/HTTPS のコンテンツをエッジでキャッシュして配信するサービス。ゲームの TCP/UDP 通信を固定 IP で受ける用途には向かない。"],
+ ["AWS Global Accelerator",true,"固定のエニーキャスト IP アドレスを提供し、利用者の通信を最寄りのエッジから AWS のグローバルネットワーク経由でアプリへ届ける。TCP と UDP に対応する。"],
+ ["AWS Direct Connect",false,"自社の拠点と AWS を専用線で結ぶもの。世界中の利用者からの接続には使わない。"],
+ ["Amazon VPC",false,"AWS 内の自分専用のネットワーク。通信の経路を速くする機能ではない。"]],
+ p:"キャッシュして配信なら CloudFront、固定 IP と AWS ネットワーク経由の高速化（TCP/UDP）なら Global Accelerator。"},
+{d:4,t:"サポートプラン",q:"本番システムを AWS で運用している。障害が起きたときに、24時間いつでも電話やチャットで技術的な相談をしたい。条件を満たす最も安いサポートプランはどれか。",o:[
+ ["ベーシック",false,"請求やアカウントに関する問い合わせはできるが、技術的なサポートは含まれない。"],
+ ["デベロッパー",false,"技術的な問い合わせは営業時間内のメールのみ。電話やチャットは使えない。"],
+ ["ビジネス",true,"24時間365日、電話、チャット、メールで技術的なサポートを受けられる最も安いプラン。"],
+ ["エンタープライズ",false,"条件は満たすが、ビジネスより高額。最も安いプランではない。"]],
+ p:"技術的な電話サポートは「ビジネス」から。「最も安い」「最小の」という言葉に注意。"},
+{d:4,t:"サポートプラン",q:"大企業が、自社の担当として、AWS 環境の設計や運用を継続的に支援する専任のテクニカルアカウントマネージャー（TAM）を付けたい。どのサポートプランが必要か。",o:[
+ ["エンタープライズ",true,"専任の TAM が付き、重要なシステムの障害に最も短い時間で応答する最上位のプラン。"],
+ ["ビジネス",false,"24時間の技術サポートはあるが、専任の TAM は付かない。"],
+ ["デベロッパー",false,"開発やテスト向けのプランで、TAM は付かない。"],
+ ["ベーシック",false,"すべてのアカウントに無料で付くが、技術的なサポートはない。"]],
+ p:"「専任の TAM」はエンタープライズ。エンタープライズ On-Ramp では TAM の支援が共有（プール）になる。"},
+{d:3,t:"アプリケーション連携",q:"セールの時期に注文が殺到すると、注文を受け付ける処理の後ろにある在庫の処理が追いつかず、注文が失われることがある。2つの処理を切り離し、在庫の処理側が自分のペースで順に取り出せるようにしたい。どのサービスを使うか。",o:[
+ ["Amazon SNS",false,"メッセージを複数の宛先へ一斉に送る（プッシュする）サービス。処理を待たせておく「行列」の役割ではない。"],
+ ["Amazon SQS",true,"メッセージをキューにためておき、受け取る側が自分のペースで取り出して処理する。システム同士を切り離し（疎結合）、急な増加を吸収できる。"],
+ ["Amazon CloudWatch",false,"監視のサービス。処理の受け渡しはしない。"],
+ ["AWS Step Functions",false,"複数の処理の手順（ワークフロー）を組み立てるサービス。注文を一時的にためておく用途には SQS を使う。"]],
+ p:"「ためて渡す」「疎結合」「キュー」なら SQS。「一斉に知らせる」「トピック」なら SNS。"},
+{d:3,t:"アプリケーション連携",q:"サーバーの異常を検知したら、運用担当者のメールと SMS、さらに自動で復旧を試みる Lambda 関数へ、同じ通知を同時に届けたい。どのサービスを使うか。",o:[
+ ["Amazon SQS",false,"受け取る側が取りに行く方式のキュー。複数の種類の宛先へ同時に届ける用途には向かない。"],
+ ["Amazon SES",false,"メールの送受信のサービス。SMS や Lambda へは届けられない。"],
+ ["Amazon SNS",true,"トピックに送られた1つのメッセージを、メール、SMS、Lambda、SQS など、登録された複数の宛先へ同時に配信する（ファンアウト）。"],
+ ["Amazon Connect",false,"コンタクトセンターのサービス。システムの通知配信には使わない。"]],
+ p:"SNS は「パブリッシュ／サブスクライブ」。1つの通知を多くの宛先へ。"},
+{d:3,t:"アプリケーション連携",q:"社内のアプリや外部の SaaS で発生した「注文が確定した」「ファイルがアップロードされた」といった出来事を受け取り、決めたルールに従って、適切な処理へ自動で振り分けたい。サーバーは管理したくない。最も適切なサービスはどれか。",o:[
+ ["Amazon EventBridge",true,"さまざまなアプリや AWS サービス、SaaS からのイベントを受け取り、ルールに従って Lambda などの宛先へ振り分けるサーバーレスのイベントバス。イベント駆動のアプリを作れる。"],
+ ["Amazon SQS",false,"メッセージをためておくキュー。ルールでイベントを振り分ける機能は中心ではない。"],
+ ["AWS CloudTrail",false,"API の操作を記録する監査用のサービス。処理の振り分けはしない。"],
+ ["Amazon Route 53",false,"DNS のサービス。アプリのイベントは扱わない。"]],
+ p:"「イベント」「ルールで振り分け」「SaaS との連携」「イベント駆動」なら EventBridge。"},
+{d:3,t:"監視",q:"EC2 インスタンスの CPU 使用率が5分間続けて 80% を超えたら、アラームを出して担当者に知らせたい。どのサービスを使うか。",o:[
+ ["AWS CloudTrail",false,"「誰が、いつ、どの操作をしたか」を記録するサービス。性能の数値は監視しない。"],
+ ["Amazon CloudWatch",true,"CPU 使用率などのメトリクスを集めて監視し、しきい値を超えたらアラームを出せる。"],
+ ["AWS Config",false,"リソースの設定の変化を記録するサービス。性能の監視はしない。"],
+ ["AWS Trusted Advisor",false,"ベストプラクティスに沿っているかを点検して推奨を出すサービス。リアルタイムの性能監視はしない。"]],
+ p:"数値の監視とアラーム＝CloudWatch、操作の記録＝CloudTrail、設定の履歴＝Config。"},
+{d:2,t:"監視・点検",q:"すべての IP アドレス（0.0.0.0/0）からの SSH 接続を許可しているセキュリティグループがないかを点検し、あわせて使われていないリソースによる無駄な費用も指摘してほしい。どのサービスが最も適切か。",o:[
+ ["Amazon Inspector",false,"EC2 などの脆弱性を検査するサービス。コスト削減の推奨は出さない。"],
+ ["AWS Trusted Advisor",true,"セキュリティ、コスト最適化、パフォーマンス、耐障害性、サービスクォータなどの観点で環境を点検し、ベストプラクティスに沿った推奨を出す。"],
+ ["AWS CloudTrail",false,"操作の記録をとるサービス。設定の問題点を点検しない。"],
+ ["Amazon GuardDuty",false,"実際に起きている脅威を検知するサービス。設定の点検や費用の指摘はしない。"]],
+ p:"「ベストプラクティスに照らした点検と推奨」なら Trusted Advisor。すべての点検項目を使えるのはビジネス以上のサポートプラン。"},
+{d:2,t:"監視・点検",q:"昨日の夜、本番環境のセキュリティグループのルールが削除された。誰が、いつ、どこから操作したのかを調べたい。どのサービスを使うか。",o:[
+ ["Amazon CloudWatch",false,"性能の数値やログを監視するサービス。誰が操作したかの記録は CloudTrail が持つ。"],
+ ["AWS Trusted Advisor",false,"設定の点検と推奨を出すサービス。過去の操作の記録はない。"],
+ ["AWS CloudTrail",true,"AWS アカウントでの API の呼び出し（操作）を記録する。誰が、いつ、どこから、何をしたかを監査できる。"],
+ ["AWS Artifact",false,"AWS 自身の監査報告書を入手するポータル。自分のアカウントの操作記録ではない。"]],
+ p:"「誰が」「いつ」「操作の履歴」「監査」なら CloudTrail。"},
+{d:3,t:"デプロイ",q:"開発チームが、Python で作った Web アプリのコードをアップロードするだけで、サーバー、ロードバランサー、Auto Scaling、監視などを自動で用意して公開したい。インフラの細かい設定はしたくない。最も適切なサービスはどれか。",o:[
+ ["AWS Elastic Beanstalk",true,"コードをアップロードすると、容量の確保、負荷分散、自動スケーリング、監視などを自動で構成して、アプリを動かしてくれる。"],
+ ["AWS CloudFormation",false,"インフラの構成をテンプレート（コード）で定義して作るサービス。構成は自分でテンプレートに書く必要がある。"],
+ ["Amazon EC2",false,"仮想サーバーそのもの。ロードバランサーなどは自分で用意して設定する。"],
+ ["AWS Outposts",false,"AWS のインフラを自社の施設に設置するサービス。アプリの公開を自動化するものではない。"]],
+ p:"「コードをアップロードするだけ」なら Elastic Beanstalk。「インフラをコードで定義」なら CloudFormation。"},
+{d:3,t:"データベース",q:"DynamoDB を使うゲームのランキング機能で、読み取りの応答時間を、ミリ秒からマイクロ秒の単位まで短くしたい。アプリの変更は最小限にしたい。最も適切なものはどれか。",o:[
+ ["Amazon Aurora",false,"リレーショナルデータベース。DynamoDB の読み取りを速くするものではない。"],
+ ["Amazon DynamoDB Accelerator（DAX）",true,"DynamoDB 専用のインメモリキャッシュ。アプリの変更を最小限に、読み取りの応答をマイクロ秒単位まで短くできる。"],
+ ["Amazon RDS のリードレプリカ",false,"RDS の読み取り性能を上げる仕組み。DynamoDB には使えない。"],
+ ["AWS Global Accelerator",false,"ネットワークの経路を速くするサービス。データベースの応答時間は短くしない。"]],
+ p:"「DynamoDB」「マイクロ秒」「キャッシュ」なら DAX。"},
+{d:3,t:"データベース",q:"MySQL で動いている既存のアプリを、ほぼそのまま、より高性能で可用性の高いマネージドのリレーショナルデータベースへ移したい。最も適切なものはどれか。",o:[
+ ["Amazon DynamoDB",false,"NoSQL（キーと値など）のデータベース。MySQL のアプリをそのまま移すことはできない。"],
+ ["Amazon Elastic Block Store（EBS）",false,"ブロックストレージ。EC2 上で自分でデータベースを動かすときの保存先にはなるが、データベースのサービスではない。"],
+ ["Amazon Aurora",true,"MySQL や PostgreSQL と互換性のある、AWS が作った高性能なリレーショナルデータベース。データは自動で複数の AZ に複製される。"],
+ ["Amazon Redshift",false,"大量のデータを分析するためのデータウェアハウス。アプリの日常の処理（トランザクション）向けではない。"]],
+ p:"「MySQL/PostgreSQL 互換」「高性能」なら Aurora。「NoSQL」「サーバー管理不要で自動拡張」なら DynamoDB。"},
+{d:3,t:"AI・機械学習",m:true,q:"コールセンターの通話の録音から、お客様の不満が高まっている会話を自動で見つけたい。「音声を文字にする」処理と「文章から感情を読み取る」処理に、それぞれ使うサービスはどれか。（2つ選択）",o:[
+ ["Amazon Transcribe",true,"機械学習で音声をテキストに変換する（文字起こし）。"],
+ ["Amazon Polly",false,"逆に、テキストを自然な音声に変換するサービス。"],
+ ["Amazon Comprehend",true,"自然言語処理で、テキストから感情（肯定・否定など）、キーワード、話題などを読み取る。"],
+ ["Amazon Translate",false,"テキストを別の言語に翻訳するサービス。感情は分析しない。"],
+ ["Amazon Rekognition",false,"画像や動画から顔や物体などを認識するサービス。音声や文章は扱わない。"]],
+ p:"音声→文字は Transcribe、文字→音声は Polly、文章の意味・感情は Comprehend、翻訳は Translate。"},
+{d:3,t:"AI・機械学習",q:"紙で受け付けた申込書をスキャンした画像から、氏名や住所の欄、表の中の値を自動で取り出して、システムに登録したい。最も適切なサービスはどれか。",o:[
+ ["Amazon Comprehend",false,"すでにテキストになった文章を分析するサービス。画像から文字を取り出す処理はしない。"],
+ ["Amazon Textract",true,"スキャンした文書から、文字だけでなく、フォームの項目と値、表の構造まで取り出せる機械学習のサービス。"],
+ ["Amazon Polly",false,"テキストを音声に変換するサービス。"],
+ ["Amazon Transcribe",false,"音声を文字にするサービス。画像は扱わない。"]],
+ p:"「スキャンした文書」「フォーム」「表」から文字を取り出すなら Textract。"},
+{d:3,t:"AI・機械学習",q:"ニュースサイトの記事を、目の不自由な人や移動中の人のために、自然な音声で読み上げる機能を付けたい。どのサービスを使うか。",o:[
+ ["Amazon Translate",false,"文章を他の言語に翻訳するサービス。音声は作らない。"],
+ ["Amazon Transcribe",false,"音声を文字にするサービスで、向きが逆。"],
+ ["Amazon Lex",false,"音声やテキストで会話するチャットボットを作るサービス。記事の読み上げそのものには Polly を使う。"],
+ ["Amazon Polly",true,"テキストを、人の声に近い自然な音声に変換する。多くの言語と声の種類に対応する。"]],
+ p:"「読み上げ」「テキストを音声に」なら Polly。"},
+{d:3,t:"移行",m:true,q:"オンプレミスの Oracle データベースを、Amazon Aurora PostgreSQL へ移行したい。データベースの種類が変わるため、スキーマ（表の構造など）の変換と、データの移行の両方が必要である。使うサービスはどれか。（2つ選択）",o:[
+ ["AWS Schema Conversion Tool（AWS SCT）",true,"データベースのスキーマやコードを、ある種類のデータベースから別の種類の形式に変換する。"],
+ ["AWS Application Migration Service（AWS MGN）",false,"サーバーをそのまま EC2 へ移すサービス。データベースの種類を変える移行には使わない。"],
+ ["AWS Database Migration Service（AWS DMS）",true,"移行元のデータベースを動かしたまま、データを AWS のデータベースへ移行する。"],
+ ["AWS Outposts",false,"AWS のインフラを自社の施設に置くサービス。移行のツールではない。"],
+ ["AWS Direct Connect",false,"専用線の接続サービス。転送経路にはなりうるが、スキーマの変換やデータの移行そのものはしない。"]],
+ p:"種類の違うデータベースへの移行は「SCT でスキーマを変換、DMS でデータを移行」。"},
+{d:3,t:"移行",q:"データセンターにある数百台のサーバーを、できるだけ手を加えずに、そのまま AWS の EC2 へ移したい（リフトアンドシフト）。最も適切なサービスはどれか。",o:[
+ ["AWS Database Migration Service（AWS DMS）",false,"データベースのデータを移すサービス。サーバー全体（OS やアプリ）は移さない。"],
+ ["AWS Application Migration Service（AWS MGN）",true,"物理サーバーや仮想サーバーを、OS やアプリごと複製して EC2 で動かせるようにする、自動化されたリフトアンドシフトのサービス。"],
+ ["AWS Schema Conversion Tool（AWS SCT）",false,"データベースのスキーマを変換するツール。サーバーの移行はしない。"],
+ ["AWS Elastic Beanstalk",false,"アプリを動かす環境を自動で作るサービス。既存のサーバーをそのまま移すものではない。"]],
+ p:"「サーバーをそのまま」「リフトアンドシフト」なら MGN。"},
+{d:3,t:"ハイブリッド",q:"法律上、データを自社工場の外に出せない。ただし工場内でも、AWS と同じサービスや API、管理ツールを使ってアプリを動かしたい。最も適切なものはどれか。",o:[
+ ["AWS Direct Connect",false,"工場と AWS をつなぐ専用線。データは AWS 側に置かれることになる。"],
+ ["AWS Outposts",true,"AWS が管理するラックやサーバーを自社の施設に設置し、AWS と同じサービスや API をオンプレミスで使えるようにする。"],
+ ["AWS Site-to-Site VPN",false,"工場と AWS を暗号化してつなぐ接続。処理やデータは AWS 側になる。"],
+ ["Amazon WorkSpaces",false,"クラウド上の仮想デスクトップ。工場内でアプリを動かすものではない。"]],
+ p:"「AWS のインフラをオンプレミスに」「データを施設内に置いたまま」なら Outposts。"},
+{d:2,t:"責任共有モデル",m:true,q:"AWS の責任共有モデルで、お客様の責任になるものはどれか。（2つ選択）",o:[
+ ["EC2 インスタンスへの通信を制御するセキュリティグループの設定",true,"どの通信を許可するかは、お客様が設定して管理する。"],
+ ["Amazon RDS のデータベースエンジンへのパッチ適用",false,"RDS はマネージドサービスのため、データベースエンジンや OS へのパッチは AWS が担当する（適用の時間帯はお客様が選べる）。"],
+ ["IAM ユーザーの作成と、付与するアクセス権限（ポリシー）の定義",true,"誰に何を許可するかは、お客様が決めて管理する。"],
+ ["データセンターの建物への入退室の管理",false,"物理的なセキュリティは AWS の責任。お客様はデータセンターを訪問できない。"],
+ ["仮想化の基盤（ハイパーバイザー）の更新",false,"ホストのハードウェアや仮想化の基盤は AWS が管理する。"]],
+ p:"AWS は「クラウドそのもの」、お客様は「クラウドの中」。権限、通信の設定、データは常にお客様の責任。"},
+{d:2,t:"アクセス管理",q:"社外の CI/CD ツールから、AWS CLI や API を使って自動でデプロイを行うために、IAM ユーザーを用意した。このツールが「プログラムによるアクセス」で AWS を操作するために必要な認証情報はどれか。",o:[
+ ["ユーザー名とパスワード",false,"マネジメントコンソール（画面）にサインインするための認証情報。CLI や API では使わない。"],
+ ["EC2 のキーペア",false,"EC2 インスタンスに SSH でログインするためのもの。AWS の API の認証には使わない。"],
+ ["アクセスキー ID とシークレットアクセスキー",true,"CLI、SDK、API から AWS を操作するときの認証情報。漏れないよう厳重に管理し、定期的に入れ替える。"],
+ ["MFA デバイスだけ",false,"MFA は追加の認証要素で、それだけでは API を操作できない。"]],
+ p:"画面はパスワード、プログラムはアクセスキー。AWS 上で動くものなら、長期のアクセスキーより IAM ロール（一時的な認証情報）が推奨。"},
+{d:2,t:"データ保護",q:"Application Load Balancer で公開している Web サイトを HTTPS に対応させたい。SSL/TLS 証明書を発行し、期限が切れる前に自動で更新したい。どのサービスを使うか。",o:[
+ ["AWS Certificate Manager（ACM）",true,"SSL/TLS 証明書の発行、保管、更新を行う。ACM の公開証明書は、ロードバランサーなどと連携して使う分には無料で、自動更新される。"],
+ ["AWS Key Management Service（KMS）",false,"データの暗号化に使う鍵を管理するサービス。Web サイトの証明書は扱わない。"],
+ ["AWS Secrets Manager",false,"パスワードなどの秘密情報を保管するサービス。証明書の発行はしない。"],
+ ["AWS WAF",false,"Web アプリへの攻撃を遮断するファイアウォール。通信の暗号化はしない。"]],
+ p:"「SSL/TLS 証明書」「HTTPS」なら ACM。"},
+{d:2,t:"データ保護",q:"大規模な DDoS 攻撃への備えとして、攻撃中に AWS の専門チームの支援を受けたい。また、攻撃で急に増えた利用料金を補償してもらえるようにしたい。最も適切なものはどれか。",o:[
+ ["AWS Shield Standard",false,"追加料金なしで全員に自動で適用される基本的な DDoS 対策。専門チームの支援や料金の補償はない。"],
+ ["AWS WAF",false,"SQL インジェクションなどの Web 攻撃を遮断するサービス。DDoS 対応チームの支援や料金の補償は含まない。"],
+ ["Amazon GuardDuty",false,"脅威を検知するサービス。DDoS の緩和や補償は行わない。"],
+ ["AWS Shield Advanced",true,"有料の上位版。高度な DDoS 対策に加え、AWS の DDoS 対応チーム（SRT）の支援と、攻撃による料金の増加に対する保護が受けられる。"]],
+ p:"DDoS 対策は Shield。基本は Standard（無料・自動）、専門チームや補償が必要なら Advanced。"},
+{d:2,t:"複数アカウント",q:"社員が一度サインインするだけで、会社が持つ複数の AWS アカウントや、業務用の SaaS アプリにアクセスできるようにしたい。最も適切なものはどれか。",o:[
+ ["AWS IAM Identity Center",true,"複数の AWS アカウントや業務アプリへのアクセスを一元管理し、シングルサインオンを提供する。"],
+ ["各アカウントで、同じ名前の IAM ユーザーを作る",false,"アカウントごとに別々の認証情報が必要になり、管理の手間も漏えいの危険も増える。"],
+ ["Amazon Cognito",false,"自社で作った Web やモバイルアプリの「利用者」のサインインに使う。社員の AWS アカウントへのアクセス管理ではない。"],
+ ["AWS Resource Access Manager（RAM）",false,"リソースをアカウント間で共有するサービス。サインインの仕組みではない。"]],
+ p:"社員の複数アカウントへのアクセス＝IAM Identity Center、アプリの利用者のサインイン＝Cognito。"},
+{d:4,t:"複数アカウント",q:"部門ごとに分かれた20の AWS アカウントの請求を1つにまとめ、利用量に応じた割引も全体で受けたい。最も適切なものはどれか。",o:[
+ ["AWS Cost Explorer",false,"費用を分析・可視化するツール。請求をまとめる機能ではない。"],
+ ["AWS Organizations の一括請求（コンソリデーティッドビリング）",true,"組織内のすべてのアカウントの請求を管理アカウントにまとめる。利用量を合算するため、ボリューム割引やリザーブドインスタンスの割引も共有できる。"],
+ ["AWS Budgets",false,"予算を決めて、超えそうなときに通知するサービス。"],
+ ["AWS IAM Identity Center",false,"複数アカウントへのアクセスを管理するサービス。請求は扱わない。"]],
+ p:"「請求を1つに」「割引を共有」なら Organizations の一括請求。"},
+{d:3,t:"複数アカウント",q:"ネットワーク担当のアカウントで作った VPC のサブネットを、同じ組織内の他のアカウントからも使えるように共有したい。どのサービスを使うか。",o:[
+ ["AWS Organizations の SCP",false,"アカウントで使える操作の上限を決める仕組み。リソースの共有はしない。"],
+ ["AWS Resource Access Manager（RAM）",true,"サブネットや Transit Gateway などのリソースを、他のアカウントや組織全体と共有できる。"],
+ ["Amazon VPC ピアリング",false,"2つの VPC をつなぐ接続。サブネットそのものを他のアカウントに共有する機能ではない。"],
+ ["AWS IAM Identity Center",false,"アクセスの一元管理とシングルサインオンのサービス。"]],
+ p:"「アカウント間でリソースを共有」なら RAM。"},
+{d:2,t:"セキュリティサービス",q:"組織内の複数のアカウントで、GuardDuty、Inspector、Macie などが出した検出結果を1か所にまとめて優先順位を付けたい。あわせて、業界の基準やベストプラクティスに沿った設定になっているかも自動で確認したい。どのサービスを使うか。",o:[
+ ["AWS Security Hub",true,"複数のセキュリティサービスの検出結果を集約して一元的に表示し、セキュリティの基準（ベストプラクティス）への準拠状況を自動で確認する。"],
+ ["AWS Artifact",false,"AWS 自身のコンプライアンス報告書を入手するポータル。自分の環境は確認しない。"],
+ ["AWS Systems Manager OpsCenter",false,"運用上の作業項目（障害など）を一元的に表示して解決するための機能。セキュリティの検出結果の集約や基準の確認は Security Hub が担う。"],
+ ["Amazon Detective",false,"セキュリティの問題の根本原因を調べるための分析サービス。基準への準拠の確認はしない。"]],
+ p:"「検出結果を集約」「セキュリティの状態を一元表示」「基準への準拠」なら Security Hub。"},
+{d:4,t:"コスト管理",q:"経理部門が、どのサービスに、いつ、どれだけ使ったかを、時間単位の最も詳しいデータで分析したい。データは S3 に自動で出力され、自社の分析ツールで読み込む。最も適切なものはどれか。",o:[
+ ["AWS Pricing Calculator",false,"これから使う構成の料金を事前に見積もるツール。実際の利用データは出力しない。"],
+ ["AWS Budgets",false,"予算を決めて、超えそうなときに通知するサービス。"],
+ ["AWS Cost Explorer",false,"費用を画面のグラフで分析・予測するツール。最も詳しい明細をファイルで出力する用途には CUR を使う。"],
+ ["AWS Cost and Usage Report（CUR）",true,"コストと使用量の最も詳しいデータ（時間単位など）を S3 に出力する。他の分析ツールに取り込んで使える。"]],
+ p:"事前の見積もり＝Pricing Calculator、画面で分析＝Cost Explorer、通知＝Budgets、最も詳しい明細＝Cost and Usage Report。"}
+];
+
+const AREA = {1:"分野1 コンセプト",2:"分野2 セキュリティ",3:"分野3 サービス",4:"分野4 請求・料金"};
+const state = Q.map(() => null); // null = 未回答、true/false = 正誤
+const list = document.getElementById('list');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render() {
+  list.innerHTML = '';
+  Q.forEach((q, i) => {
+    const el = document.createElement('section');
+    el.className = 'q'; el.dataset.i = i; el.dataset.d = q.d;
+    const type = q.m ? 'checkbox' : 'radio';
+    el.innerHTML = `
+      <div class="qhead"><span class="num">問${i + 1}</span><span class="tag">${AREA[q.d]}</span><span class="tag">${esc(q.t)}</span>${q.m ? '<span class="tag multi">2つ選択</span>' : ''}<span class="res" hidden></span></div>
+      <p class="stem">${esc(q.q)}</p>
+      <ul class="opts">${q.o.map((o, j) => `
+        <li><label class="opt"><span class="row"><input type="${type}" name="q${i}" value="${j}"><span><span class="mark"></span>${'ABCDE'[j]}．${esc(o[0])}</span></span><span class="why">${esc(o[2])}</span></label></li>`).join('')}
+      </ul>
+      <div class="actions"><button type="button" disabled>答え合わせ</button></div>
+      <div class="point"><b>覚えるポイント</b>　${esc(q.p)}</div>`;
+    const btn = el.querySelector('button');
+    const need = q.m ? 2 : 1;
+    el.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
+      const checked = el.querySelectorAll('input:checked');
+      // 2つ選択の問題では、3つ目は選べないようにする
+      if (q.m && checked.length > need) inp.checked = false;
+      btn.disabled = el.querySelectorAll('input:checked').length !== need;
+    }));
+    btn.addEventListener('click', () => grade(el, q, i));
+    list.appendChild(el);
+  });
+  document.getElementById('total').textContent = Q.length;
+  update();
+}
+
+function grade(el, q, i) {
+  const picked = [...el.querySelectorAll('input:checked')].map(x => +x.value);
+  const ok = q.o.every((o, j) => o[1] === picked.includes(j));
+  state[i] = ok;
+  el.classList.add('answered');
+  el.querySelectorAll('.opt').forEach((lab, j) => {
+    const isAns = q.o[j][1], isPicked = picked.includes(j);
+    if (isAns) { lab.classList.add('correct'); lab.querySelector('.mark').textContent = '○'; }
+    else if (isPicked) { lab.classList.add('wrong'); lab.querySelector('.mark').textContent = '×'; }
+  });
+  el.querySelectorAll('input').forEach(x => x.disabled = true);
+  el.querySelector('button').disabled = true;
+  const res = el.querySelector('.res');
+  res.hidden = false; res.className = 'res ' + (ok ? 'ok' : 'ng'); res.textContent = ok ? '正解' : '不正解';
+  update();
+}
+
+function update() {
+  const done = state.filter(s => s !== null).length;
+  document.getElementById('done').textContent = done;
+  document.getElementById('ok').textContent = state.filter(s => s === true).length;
+  const area = document.getElementById('filter').value;
+  const onlyWrong = document.getElementById('onlyWrong').checked;
+  list.querySelectorAll('.q').forEach(el => {
+    const i = +el.dataset.i;
+    const show = (area === 'all' || el.dataset.d === area) && (!onlyWrong || state[i] === false);
+    el.classList.toggle('hidden', !show);
+  });
+}
+
+document.getElementById('filter').addEventListener('change', update);
+document.getElementById('onlyWrong').addEventListener('change', update);
+document.getElementById('reset').addEventListener('click', () => { state.fill(null); render(); window.scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>
