@@ -400,6 +400,22 @@ const state = Q.map(() => null); // null = 未回答、true/false = 正誤
 const list = document.getElementById('list');
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+// 回答内容と絞り込み条件を LocalStorage に保存し、ページを開き直しても復元する
+const STORE_KEY = 'clf-c02-practice-advanced-v1';
+function loadSaved() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && typeof s === 'object') return { answers: s.answers || {}, onlyWrong: !!s.onlyWrong, filter: s.filter || 'all' };
+  } catch (e) { /* 読めないときは初期状態で始める */ }
+  return { answers: {}, onlyWrong: false, filter: 'all' };
+}
+const saved = loadSaved(); // answers = { 問題番号: [選んだ選択肢の番号, ...] }
+function save() {
+  saved.onlyWrong = document.getElementById('onlyWrong').checked;
+  saved.filter = document.getElementById('filter').value;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) { /* 保存できない環境では何もしない */ }
+}
+
 function render() {
   list.innerHTML = '';
   Q.forEach((q, i) => {
@@ -424,15 +440,24 @@ function render() {
     }));
     btn.addEventListener('click', () => grade(el, q, i));
     list.appendChild(el);
+    // 保存済みの回答があれば、選択を復元して採点済みの状態に戻す
+    const prev = saved.answers[i];
+    if (Array.isArray(prev) && prev.length === need && prev.every(j => j >= 0 && j < q.o.length)) {
+      el.querySelectorAll('input').forEach(inp => { inp.checked = prev.includes(+inp.value); });
+      grade(el, q, i, true);
+    } else {
+      delete saved.answers[i];
+    }
   });
   document.getElementById('total').textContent = Q.length;
   update();
 }
 
-function grade(el, q, i) {
+function grade(el, q, i, restoring = false) {
   const picked = [...el.querySelectorAll('input:checked')].map(x => +x.value);
   const ok = q.o.every((o, j) => o[1] === picked.includes(j));
   state[i] = ok;
+  saved.answers[i] = picked;
   el.classList.add('answered');
   el.querySelectorAll('.opt').forEach((lab, j) => {
     const isAns = q.o[j][1], isPicked = picked.includes(j);
@@ -443,7 +468,7 @@ function grade(el, q, i) {
   el.querySelector('button').disabled = true;
   const res = el.querySelector('.res');
   res.hidden = false; res.className = 'res ' + (ok ? 'ok' : 'ng'); res.textContent = ok ? '正解' : '不正解';
-  update();
+  if (!restoring) update(); // 復元中は render() の最後でまとめて更新する
 }
 
 function update() {
@@ -457,11 +482,20 @@ function update() {
     const show = (area === 'all' || el.dataset.d === area) && (!onlyWrong || state[i] === false);
     el.classList.toggle('hidden', !show);
   });
+  save();
 }
 
-document.getElementById('filter').addEventListener('change', update);
+// 保存されていた絞り込み条件を画面に反映する
+const filterSel = document.getElementById('filter');
+if ([...filterSel.options].some(o => o.value === saved.filter)) filterSel.value = saved.filter;
+document.getElementById('onlyWrong').checked = saved.onlyWrong;
+
+filterSel.addEventListener('change', update);
 document.getElementById('onlyWrong').addEventListener('change', update);
-document.getElementById('reset').addEventListener('click', () => { state.fill(null); render(); window.scrollTo(0, 0); });
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('回答の記録をすべて消して、最初からやり直しますか？')) return;
+  state.fill(null); saved.answers = {}; render(); window.scrollTo(0, 0);
+});
 render();
 </script>
 </body>
