@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クリスマス停戦直前のウクライナ情勢 分析報告書</title>
+    <style>
+        :root {
+            --ukraine-blue: #0057b7;
+            --ukraine-yellow: #ffd700;
+            --win-dark: #101827;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--win-dark), var(--ukraine-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--ukraine-yellow);
+            color: var(--win-dark);
+            border-color: var(--ukraine-yellow);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--ukraine-blue);
+        }
+
+        .summary-box strong {
+            color: var(--ukraine-blue);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--win-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--ukraine-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--win-dark);
+            font-weight: bold;
+        }
+
+        /* 3カラムグリッド */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        /* リレーションボックス */
+        .relation-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .relation-flex {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .relation-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid #fed7aa;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--win-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .relation-flex { flexDirection: column; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire</h1>
+        <p>〜 クリスマス停戦合意を目前に控えたウクライナ主要都市への攻撃に関する概要分析 〜</p>
+        <a href="https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire" class="source-link" target="_blank">
+            Al Jazeera 記事元リンク
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        クリスマスおよび新年を前にした停戦合意の開始を数時間後に控え、ロシア軍は首都キーウやザポリージャを含むウクライナの主要都市に対して弾道ミサイルや巡航ミサイルなどによる大規模な攻撃を実施しました。この一連の夜間・朝方の攻撃により、少なくとも14人が死亡し、多数負傷者が出ています。ウクライナ側はこれを非難する一方、米国主導の和平努力の一環として捕虜交換や休日の停戦に向けた動きも進められています。
+    </div>
+
+    <div class="section-title">1. 主要都市における被害状況の内訳</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>地域名</th>
+                    <th>被害・攻撃の状況</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>キーウ（首都）</strong></td>
+                    <td>弾道ミサイル等による夜間攻撃。アパート中庭で遺体発見、学校が被災。電力や水道供給が途絶し、少なくとも2人死亡・20人以上負傷。</td>
+                </tr>
+                <tr>
+                    <td><strong>ザポリージャ</strong></td>
+                    <td>フロントラインに近い南東部の都市。夜間から朝方にかけての攻撃により9人が死亡。</td>
+                </tr>
+                <tr>
+                    <td><strong>ドニプロペトロフスク地域</strong></td>
+                    <td>ロシア軍の砲撃とドローン攻撃により、シネルニコヴェ近郊の車内で2人、ニコポル近郊で1人の計3人が死亡。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. ロシア軍の標的とウクライナの反応</div>
+    <div class="grid-3">
+        <div class="card c-red">
+            <h3>エネルギー・物流施設の標的化</h3>
+            <p>ウォロディミル・ゼレンスキー大統領によると、ロシア軍は約30発の弾道ミサイルを発射したほか、水曜日には巡航ミサイルの追加の斉射を行い、エネルギー施設や物流施設、市民生活をターゲットにしている。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>ロシア国防省の発表</h3>
+            <p>ロシア国防省はTelegramの声明において、キーウ、ザポリージャに加え、オデッサ、ヘルソン、キーウ地域の軍事・エネルギー・港湾インフラを多数攻撃したと発表している。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>民間人標的の否定と非難</h3>
+            <p>ウクライナおよびロシアの両国は、軍事行動において民間人を標的にしていることを否定している。ゼレンスキー氏はX（旧Twitter）上で、合意されたクリスマス停戦の直前に無意味な悪意を示していると非難した。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. クリスマス停戦および今後の見通し</div>
+    <div class="relation-box">
+        <strong>🕊️ 予定されている停戦スケジュールと和平努力</strong>
+        <div class="relation-flex">
+            <div class="relation-item">
+                <span style="color: var(--ukraine-blue); font-weight: bold;">クリスマス・新年・正教会の停戦</span><br>
+                <small>第1回目の3日間の停戦は木曜日のモスクワ時間午前12時1分（水曜日21:00 GMT）に開始。新年および1月6日〜8日の正教会のクリスマスにも停戦が遵守される予定。</small>
+            </div>
+            <div class="relation-item">
+                <span style="color: var(--accent-green); font-weight: bold;">米国の仲介と捕虜の帰還</span><br>
+                <small>米国のドナルド・トランプ大統領がゼレンスキー氏およびウラジーミル・プーチン大統領と個別に電話会談を行った後に合意された。また、キーウは近い将来にロシアの捕虜からさらに700人のウクライナ人が帰還することを期待している。</small>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            クリスマス停戦の開始直前まで激しいミサイル攻撃とインフラ被害が続いており、緊張状態が継続しています。<br>
+            米国主導の和平努力による停戦の実際の遵守状況や、今後の捕虜交換といった限定的な合意がどのように進展するかが今後の注目点となります。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年金月25万円・68歳夫婦の天引きと振込額の仕組み</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --primary-dark: #1a365d;
+            --bg-light: #f7fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --border-color: #e2e8f0;
+            --accent-green: #38a169;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #edf2f7;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #ebf8ff;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .summary-box strong {
+            color: var(--primary-color);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--primary-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--primary-color);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        .note-box {
+            background: #f7fafc;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin: 0 30px 30px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>「年金月25万円の68歳夫婦」2カ月で約5万円が天引きされて振込44万9393円に</h1>
+        <p>〜 介護保険料から住民税まで、年金振込通知書に並ぶ順番と見方 〜</p>
+        <a href="https://news.yahoo.co.jp/articles/3107697fbd26d30f82c480a1554f669995b5843a" class="source-link" target="_blank">
+            Yahoo!ニュースで元記事を読む（外部サイト）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        年金振込通知書における天引きの順番や仕組みを、東京都練馬区の68歳夫婦（夫：年215万2700円、妻：年84万7300円、夫婦合計月25万円）の令和8年度・2027年2月支払い分（2カ月分）の試算をもとに解説しています。試算では、夫婦の年金から5万612円が天引きされ、振込額が44万9393円になることが示されています。
+    </div>
+
+    <div class="section-title">1. 年金振込通知書の記載の順番と仕組み</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>通知書の記載順</th>
+                    <th>項目名</th>
+                    <th>内容・概要</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><strong>年金支払額</strong></td>
+                    <td>基準となる年金の総額。</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><strong>介護保険料</strong></td>
+                    <td>最初の天引き項目。</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><strong>医療の保険料</strong></td>
+                    <td>後期高齢者医療保険料または国民健康保険料（税）。令和8年度からは子ども・子育て支援金もあわせて徴収。</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><strong>所得税などの税</strong></td>
+                    <td>公的年金等に係る所得税。</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td><strong>住民税などの税</strong></td>
+                    <td>前年の所得等に基づいて決定される住民税。</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><strong>控除後振込額</strong></td>
+                    <td>上記を差し引いた実際に振り込まれる金額。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 68歳夫婦の2027年2月支払い分（2カ月分）の試算</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>対象者</th>
+                    <th>年金額（年額）</th>
+                    <th>天引き額（2カ月分）</th>
+                    <th>振込額（2カ月分）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>夫（68歳）</strong></td>
+                    <td>215万2,700円</td>
+                    <td rowspan="2">5万612円（合計）</td>
+                    <td rowspan="2">44万9,393円（合計）</td>
+                </tr>
+                <tr>
+                    <td><strong>妻（68歳）</strong></td>
+                    <td>84万7,300円（満額）</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note-box">
+        <strong>※試算に関する留意事項：</strong>
+        <ul>
+            <li>東京都練馬区の令和8年度の保険料率等を使用しています。</li>
+            <li>保険料・住民税は年額の6分の1（1円未満切り捨て）、年金は2月の支払金額を1回分として計算しています。</li>
+            <li>保険料と住民税は前年の所得で決まりますが、試算では前年も今と同じ年金額・保険料・住民税として計算しています。</li>
+            <li>実際の天引き額は市区町村が決定し、住む地域、前年の所得、控除の申告によって異なります。</li>
+        </ul>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            年金振込通知書では、支払額から介護保険料、医療の保険料、所得税、住民税の順に天引きが行われます。<br>
+            令和8年度からは子ども・子育て支援金も医療の保険料とあわせて徴収されるなど、実際の天引き額や通知書の構成要素を把握しておくことが重要です。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
