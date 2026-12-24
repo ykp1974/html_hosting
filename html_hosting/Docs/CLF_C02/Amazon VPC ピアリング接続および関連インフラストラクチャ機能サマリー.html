@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon VPC ピアリング接続および関連インフラストラクチャ機能サマリー</title>
+    <style>
+        :root {
+            --aws-dark: #232f3e;
+            --aws-orange: #ff9900;
+            --aws-blue: #0073bb;
+            --safe-green: #15803d;
+            --safe-bg: #f0fdf4;
+            --safe-border: #bbf7d0;
+            --bg-light: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(35, 47, 62, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--aws-dark) 0%, #37475a 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+            border-bottom: 5px solid var(--aws-orange);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        main {
+            padding: 36px 40px;
+        }
+
+        .source-link {
+            display: block;
+            margin-bottom: 30px;
+            padding: 14px 18px;
+            background: #f0f9ff;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 6px;
+            text-decoration: none;
+            color: #0369a1;
+            font-weight: 600;
+            font-size: 0.94rem;
+            word-break: break-all;
+        }
+
+        .source-link:hover {
+            background: #e0f2fe;
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--aws-dark);
+            border-left: 5px solid var(--aws-orange);
+            padding-left: 12px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            color: var(--aws-blue);
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.96rem;
+        }
+
+        .summary-box ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
+            margin-bottom: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .card ul {
+            padding-left: 18px;
+            font-size: 0.92rem;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .card-safe {
+            background: var(--safe-bg);
+            border: 1px solid var(--safe-border);
+            border-left: 5px solid var(--safe-green);
+        }
+
+        .card-safe h3 {
+            color: var(--safe-green);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--aws-dark);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f9fafb;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-orange { background: #ffedd5; color: #c2410c; }
+        .badge-dark { background: #e2e8f0; color: #1e293b; }
+
+        .ref-note {
+            background: #f9fafb;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px 22px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .ref-note ul {
+            margin-top: 10px;
+            padding-left: 18px;
+        }
+
+        .ref-note li {
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            header, main { padding: 24px 20px; }
+            header h1 { font-size: 1.45rem; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Amazon VPC ピアリング接続および関連インフラストラクチャ機能</h1>
+            <p>ブリーフィング・ドキュメント サマリー（アーキテクチャ・ユースケース・VPCエコシステム・プライバシー管理）</p>
+        </header>
+
+        <main>
+            <a href="https://docs.aws.amazon.com/ja_jp/vpc/latest/userguide/vpc-peering.html" class="source-link" target="_blank" rel="noopener noreferrer">
+                元情報（AWS公式ドキュメント）：VPC ピアリング接続 - Amazon Virtual Private Cloud
+            </a>
+
+            <!-- エグゼクティブ・サマリー -->
+            <section class="section">
+                <h2>エグゼクティブ・サマリー</h2>
+                <div class="summary-box">
+                    <p><strong>VPC ピアリング接続</strong>は、AWSインフラストラクチャ内の2つのVPC間で安全かつ直接的なプライベート通信を可能にするネットワーク機能です。追加の物理ハードウェアやVPNゲートウェイを必要とせず、単一障害点や帯域幅のボトルネックを排除した高パフォーマンスな通信を実現します。</p>
+                    <ul>
+                        <li><strong>プライベート通信の保証：</strong>すべてのトラフィックはAWSネットワーク内に留まり、パブリックインターネットを経由しない。</li>
+                        <li><strong>アーキテクチャの簡素化：</strong>ゲートウェイ、Site-to-Site VPN、追加の物理ハードウェアが不要。</li>
+                        <li><strong>柔軟な接続範囲：</strong>同一アカウント内、異なるAWSアカウント間、異なるAWSリージョン間の接続に対応。</li>
+                        <li><strong>広範なユースケース：</strong>多層アプリ通信、チーム間リソース共有、ハイブリッドクラウド構成に対応。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 1. 技術的詳細とアーキテクチャ -->
+            <section class="section">
+                <h2>1. VPC ピアリング接続の技術的詳細とアーキテクチャ</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="badge badge-blue">Concept</span>
+                        <h3>基本概念</h3>
+                        <p style="font-size: 0.92rem;">2つのVPC間でプライベートなトラフィックのルーティングを可能にする接続。接続されたVPC内のリソースは、相互に同一ネットワーク内にあるかのように直接通信可能。</p>
+                    </div>
+                    <div class="card card-safe">
+                        <span class="badge badge-green">Strengths</span>
+                        <h3>設計上の特長</h3>
+                        <ul>
+                            <li><strong>追加コンポーネント不要：</strong>ゲートウェイ、VPN、物理ハードウェアが不要。</li>
+                            <li><strong>障害点・ボトルネック排除：</strong>既存AWSインフラ上で直接通信するため高帯域・高可用性。</li>
+                            <li><strong>完全プライベート：</strong>常にAWS内部ネットワークを通過し高いセキュリティを保持。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-orange">Scalability</span>
+                        <h3>接続可能なトポロジー</h3>
+                        <ul>
+                            <li>同一AWSアカウント内のVPC間接続</li>
+                            <li>別AWSアカウント所有のVPCとの接続</li>
+                            <li>異なるAWSリージョン間のVPC接続</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 主なユースケース -->
+            <section class="section">
+                <h2>2. 主なユースケース</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="badge badge-dark">Multi-Tier</span>
+                        <h3>多層アプリケーション通信</h3>
+                        <p style="font-size: 0.92rem;">ウェブサーバー層とデータベースサーバー層など、異なるVPCに分散されたコンポーネント間で安全な直接通信を確立。</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-dark">Sharing</span>
+                        <h3>組織・チーム間のリソース共有</h3>
+                        <p style="font-size: 0.92rem;">複数のチームやビジネスユニットが所有する個別のVPCやアカウントを相互接続し、シームレスなリソース共有を促進。</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-dark">Hybrid Cloud</span>
+                        <h3>ハイブリッドクラウド構成</h3>
+                        <p style="font-size: 0.92rem;">オンプレミスネットワークをAWS VPCに接続する環境において、VPCピアリングを組み合わせて包括的な構成を実現。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Amazon VPC エコシステム -->
+            <section class="section">
+                <h2>3. Amazon VPC エコシステムおよび関連機能の全容</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">カテゴリ</th>
+                            <th style="width: 30%;">主要機能・コンポーネント</th>
+                            <th style="width: 46%;">概要・役割</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IP アドレス指定</strong></td>
+                            <td>CIDRブロック、マネージドプレフィックスリスト</td>
+                            <td>IPv4/IPv6アドレス割り当て、AWS IPアドレス範囲管理、顧客・AWS管理プレフィックスリストの共有。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>サブネット＆ルーティング</strong></td>
+                            <td>ルートテーブル、Route Server、ミドルボックスルーティング</td>
+                            <td>サブネット/ゲートウェイルートテーブル、BGP動的ルーティング（Route Server）、セキュリティアプライアンスへのリダイレクト。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>外部・接続コンポーネント</strong></td>
+                            <td>インターネットゲートウェイ、NATゲートウェイ/インスタンス、Transit Gateway</td>
+                            <td>パブリック接続、プライベートサブネットからのアウトバウンド通信（NAT）、複数VPC・オンプレミス接続の集約。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>セキュリティ・保護</strong></td>
+                            <td>セキュリティグループ、ネットワークACL、VPC BPA</td>
+                            <td>ステートフル/ステートレスなトラフィックフィルタリング、AWS Organizations経由のSG共有、パブリックアクセスブロック。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>モニタリング・分析</strong></td>
+                            <td>VPCフローログ、CloudWatch</td>
+                            <td>IPトラフィック収集（S3、CloudWatch Logs、Firehose発行、Athenaクエリ）、ネットワークコスト配分・使用状況レポート。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 4. Cookie設定とプライバシー管理 -->
+            <section class="section">
+                <h2>4. WebサイトにおけるCookie設定とプライバシー管理</h2>
+                <div class="ref-note">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 24%;">Cookie分類</th>
+                                <th style="width: 54%;">概要と目的</th>
+                                <th style="width: 22%;">制御・無効化</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Essential（必須）</strong></td>
+                                <td>サイト・サービス提供（サインイン、プライバシー設定、フォーム入力等）に不可欠。</td>
+                                <td>不可</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance（パフォーマンス）</strong></td>
+                                <td>サイト利用に関する匿名統計情報を収集し、パフォーマンス改善に利用（サードパーティによる独自目的利用は禁止）。</td>
+                                <td>拒否・カスタマイズ可</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Functional（機能性）</strong></td>
+                                <td>有用な機能の提供、ユーザー嗜好の記憶、関連コンテンツの表示。</td>
+                                <td>選択可（一部機能制限の可能性）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Advertising（広告）</strong></td>
+                                <td>広告パートナーによる、関連性の高いマーケティングコンテンツ配信。</td>
+                                <td>無効化可</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li><strong>クロスコンテキスト行動広告の無効化：</strong>1つのサイト/アプリのデータを用いて別会社のプロパティで広告を行う手法。Web画面上の設定（「許可しない」の選択）またはEメールフォーム申請で無効化可能。</li>
+                        <li><strong>設定エラー時の動作：</strong>システムエラー等でCookie設定が保存できない場合、保護のため自動的に「不可欠なCookie（Essential）」のみを有効化して処理を確定。</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

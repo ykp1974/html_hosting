@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS 7R クラウド移行戦略サマリ</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background-color: #f9fafb;
+    }
+    header {
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.25rem;
+      color: #111827;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+    .tips {
+      background: #ffffff;
+      border-left: 4px solid #2563eb;
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      margin-bottom: 1.5rem;
+    }
+    .tips h2 {
+      font-size: 1.05rem;
+      margin: 0 0 0.5rem;
+    }
+    .tips ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    footer {
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AWS 7R（クラウド移行戦略）サマリ</h1>
+    <p class="subtitle">オンプレミス等のワークロードをAWSへ移行する際の7つの基本アプローチ</p>
+  </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>戦略（7R）</th>
+          <th>概要（ひとことで）</th>
+          <th>主な手段・AWSサービス例</th>
+          <th>適しているケース</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>リタイア</strong><br><span class="badge">Retire</span></td>
+          <td>不要なシステムを廃止・停止する</td>
+          <td>サーバー停止、必要データのみ Amazon S3 / Glacier へ退避</td>
+          <td>重複システム、稼働率の低い老朽システム</td>
+        </tr>
+        <tr>
+          <td><strong>リテイン</strong><br><span class="badge">Retain</span></td>
+          <td>今は移行せず現状維持・保留する</td>
+          <td>オンプレ継続（必要に応じて VPN / Direct Connect で連携）</td>
+          <td>法規制対応、ハード更改直後、依存関係が複雑なレガシー</td>
+        </tr>
+        <tr>
+          <td><strong>リホスト</strong><br><span class="badge">Rehost</span></td>
+          <td>構成を変えずそのまま移す（リフト＆シフト）</td>
+          <td>Amazon EC2、AWS Transform / AWS MGN によるサーバー移行</td>
+          <td>短期間・低リスクでまずクラウド化を進めたい場合</td>
+        </tr>
+        <tr>
+          <td><strong>リロケート</strong><br><span class="badge">Relocate</span></td>
+          <td>仮想化基盤やコンテナ基盤ごと移す</td>
+          <td>VMware環境やKubernetesのクラウド基盤への一括移管（Amazon EKS 等）</td>
+          <td>アプリや運用手順を変えず、インフラ基盤単位で移したい場合</td>
+        </tr>
+        <tr>
+          <td><strong>リパーチェス</strong><br><span class="badge">Repurchase</span></td>
+          <td>SaaSなど別製品へ乗り換える</td>
+          <td>メール・CRM・ERP等の SaaS 化（AWS Marketplace 製品の活用など）</td>
+          <td>自社保守をやめ、標準機能へ業務を合わせられる場合</td>
+        </tr>
+        <tr>
+          <td><strong>リプラットフォーム</strong><br><span class="badge">Replatform</span></td>
+          <td>基盤の一部のみクラウド最適化する</td>
+          <td>DBの Amazon RDS 化、コード変更なしのコンテナ化、OS刷新</td>
+          <td>移行工数を抑えつつ、運用負荷やライセンス費を下げたい場合</td>
+        </tr>
+        <tr>
+          <td><strong>リファクタリング</strong><br><span class="badge">Refactor</span></td>
+          <td>クラウド向けに再設計・作り直す</td>
+          <td>マイクロサービス化、サーバーレス化（AWS Lambda / ECS 等）</td>
+          <td>現行設計が開発速度の足かせで、投資に見合う事業価値がある場合</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="tips">
+      <h2>選定の基本ポイント</h2>
+      <ul>
+        <li><strong>先に「やめる・残す」を仕分ける：</strong>リタイア／リテインを最初に切り分けると移行対象が明確になります。</li>
+        <li><strong>大規模移行は段階的に進める：</strong>最初からリファクタリングを多用するとリスクが高いため、まずはリホスト・リロケート・リプラットフォームで移行し、移行後にモダナイズする進め方が推奨されます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <strong>情報元・参考リンク：</strong>
+    <ul>
+      <li><a href="https://docs.aws.amazon.com/ja_jp/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html" target="_blank" rel="noopener noreferrer">移行戦略について - AWS 規範ガイダンス（公式）</a></li>
+      <li><a href="https://aws.amazon.com/jp/what-is/cloud-migration-strategy/" target="_blank" rel="noopener noreferrer">クラウド移行戦略とは? - AWS 公式解説</a></li>
+      <li><a href="https://pages.awscloud.com/rs/112-TZM-766/images/AWS-Black-Belt_2023_Migration-7R_1208_v1.pdf" target="_blank" rel="noopener noreferrer">移行戦略 (7R) の概要 - AWS Black Belt 資料</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
