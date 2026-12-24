@@ -96,6 +96,9 @@ footer{font-size:.78rem;color:var(--muted);text-align:center;display:flex;flex-d
     <option value="4">分野4　請求、料金、サポート</option>
   </select>
   <label><input type="checkbox" id="onlyWrong">間違えた問題だけ</label>
+  <button id="export" type="button" title="回答の記録をファイルに保存します">記録をエクスポート</button>
+  <button id="import" type="button" title="保存した記録ファイルを読み込みます">記録をインポート</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
   <button id="reset" type="button">最初からやり直す</button>
 </div>
 
@@ -495,6 +498,52 @@ document.getElementById('onlyWrong').addEventListener('change', update);
 document.getElementById('reset').addEventListener('click', () => {
   if (!confirm('回答の記録をすべて消して、最初からやり直しますか？')) return;
   state.fill(null); saved.answers = {}; render(); window.scrollTo(0, 0);
+});
+
+// 記録のエクスポート：保存内容を JSON ファイルとしてダウンロードする
+document.getElementById('export').addEventListener('click', () => {
+  save();
+  const data = { key: STORE_KEY, exportedAt: new Date().toISOString(), total: Q.length,
+                 answers: saved.answers, onlyWrong: saved.onlyWrong, filter: saved.filter };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const d = new Date(), pad = n => String(n).padStart(2, '0');
+  a.href = URL.createObjectURL(blob);
+  a.download = `CLF-C02_応用編_記録_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// 記録のインポート：JSON ファイルを読み込み、今の記録を置き換える
+const importFile = document.getElementById('importFile');
+document.getElementById('import').addEventListener('click', () => importFile.click());
+importFile.addEventListener('change', () => {
+  const file = importFile.files[0];
+  importFile.value = ''; // 同じファイルをもう一度選べるようにする
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(reader.result); } catch (e) { alert('ファイルを読み込めませんでした。JSON 形式ではありません。'); return; }
+    if (!data || typeof data !== 'object' || typeof data.answers !== 'object' || data.answers === null) {
+      alert('この練習問題の記録ファイルではないようです。'); return;
+    }
+    if (data.key && data.key !== STORE_KEY) {
+      if (!confirm('別の問題集（または古い版）の記録のようです。それでも読み込みますか？')) return;
+    }
+    const count = Object.keys(data.answers).length;
+    if (!confirm(`${count} 問分の回答記録を読み込みます。今の記録は置き換えられます。よろしいですか？`)) return;
+    saved.answers = data.answers;
+    saved.onlyWrong = !!data.onlyWrong;
+    saved.filter = data.filter || 'all';
+    filterSel.value = [...filterSel.options].some(o => o.value === saved.filter) ? saved.filter : 'all';
+    document.getElementById('onlyWrong').checked = saved.onlyWrong;
+    state.fill(null);
+    render(); // 不正な回答は render() 内で取り除かれ、そのあと保存される
+    window.scrollTo(0, 0);
+  };
+  reader.onerror = () => alert('ファイルを読み込めませんでした。');
+  reader.readAsText(file);
 });
 render();
 </script>
