@@ -1,0 +1,24 @@
+
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }

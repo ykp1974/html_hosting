@@ -1,0 +1,99 @@
+<body>
+    <div class="container">
+        <header>
+            <h1>{{元のタイトル（h1）をそのまま}}</h1>
+            <p>CLF-C02 向けに再構成（試験で押さえる内容 → 範囲外の参考情報の順）</p>
+        </header>
+
+        <main>
+            <!-- 元ページに情報源のリンク（.source-link）があれば、そのまま残す -->
+            <a href="{{元のURL}}" class="source-link" target="_blank" rel="noopener noreferrer">
+                情報源（{{名前}}）：{{元のURL}}
+            </a>
+
+            <div class="scope">
+                <strong>このページの読み方</strong>
+                <ul>
+                    <li>対応する試験範囲：主に<strong>タスク{{x.x}}（{{タスク名}}）</strong>。{{関係する他の分野・タスク}}にも関係します。</li>
+                    <li><span class="tag-in">CLF-C02 範囲</span> の節を先に読み、最後の <span class="tag-out">CLF-C02 の範囲外</span> の枠は参考程度で構いません。</li>
+                    <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+                </ul>
+            </div>
+
+            <section class="section">
+                <h2>1. まず押さえること <span class="tag-in">CLF-C02 範囲</span></h2>
+                <div class="summary-box">
+                    <p>{{サービスや概念をひとことで。問題文の手がかりになる言葉を太字に}}</p>
+                    <ul style="margin-top: 10px; padding-left: 18px;">
+                        <li>{{要点1}}</li>
+                        <li>{{要点2}}</li>
+                    </ul>
+                </div>
+                <!-- 試験での注意を足すときは .point を使う
+                <div class="point">
+                    <strong>試験での注意 <span class="add">補足</span></strong>
+                    <ul><li>...</li></ul>
+                </div>
+                -->
+            </section>
+
+            <section class="section">
+                <h2>2. {{試験範囲の節}} <span class="tag-in">CLF-C02 範囲</span></h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>{{見出し}}</h3>
+                        <ul>
+                            <li>{{内容}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>3. 似たサービスとの見分け方 <span class="tag-in">CLF-C02 範囲</span> <span class="add">補足</span></h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 26%;">サービス</th>
+                            <th style="width: 44%;">何をするか</th>
+                            <th style="width: 30%;">問題文の手がかり</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>{{サービス}}</strong></td>
+                            <td>{{役割}}</td>
+                            <td>{{キーワード}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="section out-scope">
+                <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+                <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。{{何を覚えなくてよいかの一言}}</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>数値と導入事例</h3>
+                        <ul>
+                            <li>{{元ページの内容を省略せずに}}</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>細かい機能と仕様</h3>
+                        <ul>
+                            <li>{{...}}</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>AWS の Web サイトの Cookie 設定（AWS のサービスとは無関係）</h3>
+                        <ul>
+                            <li>{{元ページにあれば}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
