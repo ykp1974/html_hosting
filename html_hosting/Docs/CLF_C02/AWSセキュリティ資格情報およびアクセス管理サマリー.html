@@ -211,163 +211,188 @@
             header h1 { font-size: 1.45rem; }
             table { display: block; overflow-x: auto; }
         }
+    
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>AWSセキュリティ資格情報およびアクセス管理</h1>
-            <p>ブリーフィング・ドキュメント サマリー（認証・認可・ユーザー分類・長期 vs 一時的資格情報・ベストプラクティス）</p>
+            <p>CLF-C02 向けに再構成（試験で押さえる内容 → 範囲外の参考情報の順）</p>
         </header>
 
         <main>
-            <!-- エグゼクティブ・サマリー -->
+            <div class="scope">
+                <strong>このページの読み方</strong>
+                <ul>
+                    <li>対応する試験範囲：主に<strong>タスク2.3（アクセス管理の機能）</strong>。ルートユーザーの保護と AWS Organizations の SCP は<strong>タスク2.2</strong>にも関係します。</li>
+                    <li><span class="tag-in">CLF-C02 範囲</span> の節を先に読み、最後の <span class="tag-out">CLF-C02 の範囲外</span> の枠は参考程度で構いません。</li>
+                    <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+                </ul>
+            </div>
+
             <section class="section">
-                <h2>エグゼクティブ・サマリー</h2>
+                <h2>1. まず押さえること <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="summary-box">
-                    <p>AWSセキュリティ資格情報は、リソース要求時の<strong>認証（身元確認）</strong>と<strong>認可（権限確認）</strong>を担うコアメカニズムです。AWSはリスク最小化のため、長期資格情報の運用を避け、<strong>IAMロールやフェデレーションによる「一時的セキュリティ資格情報」</strong>の優先利用を強く推奨しています。</p>
-                    <ul>
-                        <li><strong>資格情報の役割：</strong>保護されたS3バケット等のリソースアクセスに必須（パブリック共有ファイルは不要）。</li>
-                        <li><strong>長期資格情報の厳重管理：</strong>失効しないため、パスワード変更・アクセスキー管理・全ユーザーへのMFA適用が不可欠。</li>
-                        <li><strong>ルートユーザーの保護：</strong>日常利用を避け、権限制限はIAMポリシーではなく<strong>AWS OrganizationsのSCP</strong>を使用。</li>
-                        <li><strong>一時的資格情報の優位性：</strong>動的生成・短期失効により、資格情報の埋め込み防止や安全な外部連携を実現。</li>
+                    <p>AWS のセキュリティの資格情報（認証情報）は、リソースを使おうとする相手が<strong>誰なのかの確認（認証）</strong>と、<strong>その操作をしてよいかの確認（認可）</strong>に使われます。AWS は、期限のない<strong>長期の資格情報</strong>をなるべく使わず、<strong>IAM ロールやフェデレーションによる一時的な資格情報</strong>を使うことを強く勧めています。</p>
+                    <ul style="margin-top: 10px; padding-left: 18px;">
+                        <li><strong>長期の資格情報</strong>（パスワード、アクセスキー）は失効しないので、厳重な管理と MFA が欠かせない。</li>
+                        <li><strong>ルートユーザー</strong>は日常では使わない。</li>
+                        <li><strong>一時的な資格情報</strong>は自動で期限が切れるので、コードへの埋め込みや、手作業での入れ替えが不要になる。</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 1. 基本概念 -->
             <section class="section">
-                <h2>1. AWSセキュリティ資格情報の基本概念</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <span class="badge badge-blue">Core</span>
-                        <h3>認証と認可</h3>
-                        <p style="font-size: 0.92rem;">要求主体が「誰であるか（認証）」および「アクション実行権限があるか（認可）」を検証。権限が確認できない場合はリクエストを拒否。</p>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-green">Exception</span>
-                        <h3>例外事項</h3>
-                        <p style="font-size: 0.92rem;">パブリックに共有されているAmazon S3バケット内のファイル等をダウンロードする場合は、AWSセキュリティ資格情報は不要。</p>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-dark">Isolation</span>
-                        <h3>アカウント固有性</h3>
-                        <p style="font-size: 0.92rem;">資格情報はアカウントごとに独立。複数のAWSアカウントへアクセスするユーザーは、アカウント別に個別の資格情報を管理。</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. ユーザータイプと資格情報の分類 -->
-            <section class="section">
-                <h2>2. ユーザータイプとアクセス方式による使い分け</h2>
+                <h2>2. 認証と認可 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-2">
                     <div class="card">
-                        <h3>2.1 4つのユーザータイプ</h3>
+                        <span class="badge badge-blue">Authentication</span>
+                        <h3>認証（あなたは誰か）</h3>
+                        <p style="font-size: 0.92rem;">リクエストを送ってきた相手が、本当にその本人かを確認する。パスワード、MFA、アクセスキーなどを使う。</p>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">Authorization</span>
+                        <h3>認可（それをしてよいか）</h3>
+                        <p style="font-size: 0.92rem;">確認できた相手が、その操作をする権限を持っているかを確認する。権限は IAM のポリシーで決める。権限がなければリクエストは拒否される。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>3. ユーザーの種類とアクセスの方法 <span class="tag-in">CLF-C02 範囲</span></h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>ユーザーの種類</h3>
                         <ul>
-                            <li><strong>ルートユーザー（アカウント所有者）：</strong>アカウント作成時に自動生成。全リソースへのフルアクセス権限を持ち、<strong>長期資格情報</strong>を保持。</li>
-                            <li><strong>IAM Identity Center ユーザー：</strong>Identity Center内で中央管理されるユーザー。<strong>一時的資格情報</strong>を使用。</li>
-                            <li><strong>フェデレーテッドプリンシパル：</strong>外部IdPからフェデレーション経由で一時アクセスを許可されたユーザー。<strong>一時的資格情報</strong>を使用。</li>
-                            <li><strong>IAM ユーザー：</strong>IAM内で直接作成される個別ユーザー。<strong>長期または一時的資格情報</strong>のいずれかを使用可能。</li>
+                            <li><strong>ルートユーザー：</strong>アカウントを作ったときに自動でできる。すべてのリソースにフルアクセスでき、長期の資格情報を持つ。</li>
+                            <li><strong>IAM ユーザー：</strong>IAM で直接作る個別のユーザー。長期の資格情報も、一時的な資格情報も使える。</li>
+                            <li><strong>IAM Identity Center のユーザー：</strong>Identity Center でまとめて管理されるユーザー。一時的な資格情報を使う。</li>
+                            <li><strong>フェデレーションのユーザー：</strong>外部の ID の仕組み（IdP）を通して、一時的にアクセスを許されたユーザー。一時的な資格情報を使う。</li>
                         </ul>
                     </div>
                     <div class="card">
-                        <h3>2.2 アクセス方式による使い分け</h3>
+                        <h3>アクセスの方法による違い</h3>
                         <ul>
-                            <li><strong>AWS Management Console：</strong><br>サインイン資格情報（ユーザー名、パスワード等）を使用してアクセス。</li>
-                            <li style="margin-top: 12px;"><strong>プログラムによるアクセス（CLI / API / SDK）：</strong><br>アクセスキー（アクセスキーIDとシークレットアクセスキー）を使用してリクエストに署名。</li>
+                            <li><strong>マネジメントコンソール（画面）：</strong>ユーザー名とパスワードなどのサインインの資格情報を使う。</li>
+                            <li style="margin-top: 12px;"><strong>プログラムによるアクセス（CLI、API、SDK）：</strong>アクセスキー（アクセスキー ID とシークレットアクセスキー）でリクエストに署名する。</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. 長期 vs 一時的資格情報 -->
             <section class="section">
-                <h2>3. 長期セキュリティ資格情報 vs 一時的セキュリティ資格情報</h2>
+                <h2>4. 長期の資格情報と一時的な資格情報 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <table>
                     <thead>
                         <tr>
-                            <th style="width: 18%;">比較項目</th>
-                            <th style="width: 41%;">長期セキュリティ資格情報（Long-term）</th>
-                            <th style="width: 41%;">一時的セキュリティ資格情報（Temporary）</th>
+                            <th style="width: 18%;">比べること</th>
+                            <th style="width: 41%;">長期の資格情報</th>
+                            <th style="width: 41%;">一時的な資格情報</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td><strong>対象</strong></td>
-                            <td>ルートユーザー、IAMユーザー、アクセスキー</td>
-                            <td>IAMロール、IAM Identity Centerユーザー、AWS STSフェデレーテッドユーザー</td>
+                            <td>ルートユーザー、IAM ユーザーのパスワードとアクセスキー</td>
+                            <td>IAM ロール、IAM Identity Center のユーザー、フェデレーションのユーザー</td>
                         </tr>
                         <tr>
                             <td><strong>有効期限</strong></td>
-                            <td>自動失効しない（無期限）</td>
-                            <td>短期（数分〜数時間で設定可能）</td>
+                            <td>自動では失効しない</td>
+                            <td>短い（数分〜数時間）</td>
                         </tr>
                         <tr>
-                            <td><strong>保管・生成</strong></td>
-                            <td>ユーザー / アカウントに永続保存</td>
-                            <td>動的に生成されリクエスト時に提供（非永続）</td>
+                            <td><strong>保管と生成</strong></td>
+                            <td>ユーザーやアカウントにずっと保存される</td>
+                            <td>必要なときに自動で作られて渡される</td>
                         </tr>
                         <tr>
-                            <td><strong>管理要件</strong></td>
-                            <td>パスワード変更、アクセスキー管理、MFA有効化が必要</td>
-                            <td>有効期限切れによる自動無効化（手動撤回不要）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>主な用途</strong></td>
-                            <td>緊急アクセス用ユーザー、初期設定</td>
-                            <td>日常運用、アプリケーション通信、フェデレーション</td>
+                            <td><strong>管理</strong></td>
+                            <td>パスワードの変更、アクセスキーの管理、MFA が必要</td>
+                            <td>期限が切れると自動で無効になる</td>
                         </tr>
                     </tbody>
                 </table>
-
-                <div class="grid-2" style="margin-top: 18px;">
-                    <div class="card card-warn">
-                        <span class="badge badge-orange">Long-term Management</span>
-                        <h3>長期資格情報の管理と集約</h3>
-                        <ul>
-                            <li>パスワード定期変更、アクセスキー管理、MFA強制適用が必須。</li>
-                            <li><strong>AWS Organizations集約管理：</strong>「ルートアクセスの集約管理（Centrally manage root access）」を有効化すると、長期的なルート資格情報の削除・復旧防止を中央で制御可能。</li>
-                        </ul>
-                    </div>
-                    <div class="card card-safe">
-                        <span class="badge badge-green">Temporary Benefits</span>
-                        <h3>一時的資格情報の3大メリット</h3>
-                        <ol>
-                            <li><strong>埋め込み資格情報の排斥：</strong>アプリやコード内へのハードコードが不要。</li>
-                            <li><strong>柔軟なアクセス付与：</strong>固定アイデンティティなしで外部ユーザーに一時権限を付与。</li>
-                            <li><strong>ライフサイクル管理の不要化：</strong>自動失効するため手動更新・リボークの手間がない。</li>
-                        </ol>
-                    </div>
+                <div class="card card-safe" style="margin-top: 18px;">
+                    <span class="badge badge-green">Temporary Benefits</span>
+                    <h3>一時的な資格情報の3つの利点</h3>
+                    <ol style="padding-left: 18px; font-size: 0.92rem;">
+                        <li><strong>埋め込みが不要：</strong>アプリやコードに資格情報を書き込まなくてよい。</li>
+                        <li><strong>柔軟に与えられる：</strong>専用の ID を作らなくても、外部のユーザーに一時的な権限を与えられる。</li>
+                        <li><strong>管理の手間がない：</strong>自動で失効するので、手作業での入れ替えや取り消しがいらない。</li>
+                    </ol>
                 </div>
             </section>
 
-            <!-- 4. セキュリティ考慮事項とベストプラクティス -->
             <section class="section">
-                <h2>4. セキュリティ考慮事項とベストプラクティス</h2>
+                <h2>5. ベストプラクティス <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-2">
-                    <div class="card card-danger">
-                        <span class="badge badge-red">Root Protection</span>
-                        <h3>4.1 ルートユーザーの保護と運用制限</h3>
+                    <div class="card">
+                        <span class="badge badge-orange">Root Protection</span>
+                        <h3>ルートユーザーの保護</h3>
                         <ul>
-                            <li><strong>日常利用の禁止：</strong>作成後は別ユーザー/ロールに管理権限を付与し、ルート利用を最小化。</li>
-                            <li><strong>権限制限の仕組み：</strong>通常のIAMポリシーでは拒否不可。制限にはAWS Organizationsの<strong>SCP（サービスコントロールポリシー）</strong>を使用。</li>
-                            <li><strong>復旧時の注意：</strong>パスワード紛失時は登録メールへのアクセスが必要。アクセスキー紛失時はコンソールへルートサインインして再作成。</li>
+                            <li><strong>日常では使わない：</strong>アカウントを作ったら、管理の権限を別のユーザーやロールに与え、ルートユーザーはできるだけ使わない。</li>
+                            <li><strong>MFA を設定する。</strong></li>
+                            <li><strong>権限を制限するなら SCP：</strong>ルートユーザーは通常の IAM のポリシーでは拒否できない。AWS Organizations の<strong>サービスコントロールポリシー（SCP）</strong>で制限する（組織のメンバーアカウントの場合）。</li>
                         </ul>
                     </div>
                     <div class="card">
                         <span class="badge badge-blue">Access Control</span>
-                        <h3>4.2 MFA適用・緊急アクセス・ポリシー運用</h3>
+                        <h3>アクセスの管理</h3>
                         <ul>
-                            <li><strong>MFAの全面適用：</strong>ルートユーザーおよび全IAMユーザーで多要素認証を有効化。</li>
-                            <li><strong>緊急アクセス用ユーザーの保護：</strong>サインイン情報とアクセスキーを安全に保管（紛失時は再生成）。</li>
-                            <li><strong>ポリシーベースの制御：</strong>権限変更・撤回時はアイデンティティ自体を削除・変更せず、アタッチされたポリシーを修正・削除して安全に対応。</li>
+                            <li><strong>MFA を全員に：</strong>ルートユーザーとすべての IAM ユーザーで多要素認証を有効にする。</li>
+                            <li><strong>一時的な資格情報を優先：</strong>IAM ユーザーやアクセスキーによる長期の資格情報をできるだけなくし、IAM ロールやフェデレーションを使う。これが最も重要な推奨事項。</li>
                         </ul>
                     </div>
                 </div>
-                <div class="card card-safe" style="margin-top: 18px;">
-                    <span class="badge badge-green">Top Priority</span>
-                    <h3>4.5 一時的資格情報への移行（最推奨事項）</h3>
-                    <p style="font-size: 0.94rem;">IAMユーザーやアクセスキーによる長期資格情報の運用を極力排除し、<strong>IAMロールやフェデレーテッドプリンシパルが提供する一時的セキュリティ資格情報</strong>を利用することが、AWSにおける最も重要なセキュリティ推奨事項です。</p>
+            </section>
+
+            <section class="section out-scope">
+                <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+                <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>細かいルールと例外</h3>
+                        <ul>
+                            <li>一般公開されている S3 バケットのファイルなどをダウンロードするときは、資格情報はいらない。</li>
+                            <li>資格情報はアカウントごとに別々。複数のアカウントを使う人は、アカウントごとに資格情報を管理する。</li>
+                            <li>一時的な資格情報の対象の名称の細部（AWS STS のフェデレーテッドユーザーなど）。</li>
+                            <li>長期の資格情報の主な用途は、緊急用のユーザーや初期設定。一時的な資格情報は、日常の運用、アプリの通信、フェデレーションに使う。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>運用の手順の細部</h3>
+                        <ul>
+                            <li>AWS Organizations の「ルートアクセスの一元管理（Centrally manage root access）」：有効にすると、メンバーアカウントのルートユーザーの長期の資格情報の削除や、復旧の防止を中央で管理できる。</li>
+                            <li>ルートユーザーのパスワードをなくしたときは、登録したメールアドレスへのアクセスが必要。アクセスキーをなくしたときは、ルートユーザーでコンソールにサインインして作り直す。</li>
+                            <li>緊急用のユーザーのサインイン情報とアクセスキーは、安全な場所に保管する（なくしたら作り直す）。</li>
+                            <li>権限を変えたり取り消したりするときは、ID そのものを消したり変えたりせず、付いているポリシーを直したり外したりして対応する。</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
         </main>

@@ -224,169 +224,182 @@
             header h1 { font-size: 1.45rem; }
             table { display: block; overflow-x: auto; }
         }
+    
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>AWS IAM ユーザーのアクセスキー管理およびセキュリティ運用</h1>
-            <p>ブリーフィング・ドキュメント サマリー（基本仕様・禁止事項・監視運用・代替手段とIAM機能体系）</p>
+            <p>CLF-C02 向けに再構成（試験で押さえる内容 → 範囲外の参考情報の順）</p>
         </header>
 
         <main>
-            <!-- エグゼクティブ・サマリー -->
+            <div class="scope">
+                <strong>このページの読み方</strong>
+                <ul>
+                    <li>対応する試験範囲：主に<strong>タスク2.3（アクセス管理の機能）</strong>。CloudTrail による記録は<strong>タスク2.2</strong>にも関係します。</li>
+                    <li><span class="tag-in">CLF-C02 範囲</span> の節を先に読み、最後の <span class="tag-out">CLF-C02 の範囲外</span> の枠は参考程度で構いません。</li>
+                    <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+                </ul>
+            </div>
+
             <section class="section">
-                <h2>エグゼクティブ・サマリー</h2>
+                <h2>1. まず押さえること <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="summary-box">
-                    <p>アクセスキーはAWS CLIやAPIリクエストの署名に使われる<strong>長期的なセキュリティ認証情報</strong>です。保持自体がアカウントリスクを高めるため、原則として<strong>IAMロール等の「一時的セキュリティ認証情報」</strong>の採用がベストプラクティスです。</p>
-                    <ul>
-                        <li>1ユーザーあたり<strong>最大2個まで</strong>作成可能。シークレットアクセスキーは<strong>作成時のみ表示・取得可能</strong>。</li>
-                        <li>ソースコードや共有ファイルへの平文保存禁止など、厳格な管理原則の遵守が必須。</li>
-                        <li><strong>CloudTrail</strong>（利用監視）と<strong>CloudWatchアラーム</strong>（拒否イベント検知）による能動的な監視体制を維持する。</li>
+                    <p><strong>アクセスキー</strong>は、AWS CLI、SDK、API から AWS を操作する（<strong>プログラムによるアクセス</strong>）ときに使う認証情報です。自動では期限が切れない<strong>長期の認証情報</strong>なので、漏れると危険です。できるだけ <strong>IAM ロール</strong>などの<strong>一時的な認証情報</strong>を使うのがベストプラクティスです。</p>
+                    <ul style="margin-top: 10px; padding-left: 18px;">
+                        <li>マネジメントコンソール（画面）はユーザー名とパスワード、プログラムはアクセスキー。</li>
+                        <li>ソースコードに書き込まない、ルートユーザーでは作らない。</li>
+                        <li>使われ方は <strong>CloudTrail</strong> で記録して監視する。</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 1. 基本概念と構成要素 -->
             <section class="section">
-                <h2>1. アクセスキーの基本概念と構成要素</h2>
-                <p style="font-size: 0.94rem; margin-bottom: 12px;">IAMユーザーやルートユーザーがAWS CLI / API（直接・SDK経由）からリクエスト署名を行うための認証情報で、以下のペアで構成されます（1ユーザーにつき最大2個まで）。</p>
+                <h2>2. アクセスキーの構成 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <table>
                     <thead>
                         <tr>
-                            <th style="width: 24%;">要素名</th>
-                            <th style="width: 34%;">例</th>
-                            <th style="width: 42%;">取得および管理上の注意点</th>
+                            <th style="width: 26%;">要素</th>
+                            <th style="width: 36%;">例</th>
+                            <th style="width: 38%;">役割</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>アクセスキーID</strong></td>
+                            <td><strong>アクセスキー ID</strong></td>
                             <td><code>AKIAIOSFODNN7EXAMPLE</code></td>
-                            <td>アカウント識別等に使われる公開文字列。認証リクエスト時に識別子として使用。</td>
+                            <td>誰のキーかを示す識別子。</td>
                         </tr>
                         <tr>
                             <td><strong>シークレットアクセスキー</strong></td>
                             <td><code>wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY</code></td>
-                            <td>署名作成に使われる非公開文字列。<strong>作成時のみ取得・表示可能</strong>。紛失時は再取得不可（削除して新規再作成が必要）。</td>
+                            <td>リクエストの署名に使う秘密の文字列。他人に知られてはいけない。</td>
                         </tr>
                     </tbody>
                 </table>
             </section>
 
-            <!-- 2. リスク・禁止事項 vs 3. 監視・運用推奨 -->
             <section class="section">
-                <h2>2. 禁止事項（Do NOT）と 3. 監視・運用推奨事項</h2>
+                <h2>3. やってはいけないことと、推奨される運用 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-2">
-                    <div class="card card-danger">
-                        <span class="badge badge-red">Do NOT / 厳守</span>
-                        <h3>セキュリティリスクと禁止事項</h3>
+                    <div class="card">
+                        <span class="badge badge-orange">Do NOT</span>
+                        <h3>やってはいけないこと</h3>
                         <ul>
-                            <li><strong>ルート認証情報での作成禁止：</strong>ルートユーザーでアクセスキーを作成しない。</li>
-                            <li><strong>ソースコードへの埋め込み禁止：</strong>アプリケーションファイル内に認証情報を直接記述しない。</li>
-                            <li><strong>プロジェクト領域への混入禁止：</strong>プロジェクトディレクトリ内に認証情報ファイルを含めない。</li>
-                            <li><strong>平文保存の注意：</strong>共有AWS認証情報ファイルには<strong>プレーンテキスト（平文）</strong>で格納されるため露出を防止。</li>
-                            <li><strong>第三者への開示禁止：</strong>無権限の第三者へ提供すると無制限かつ永久的なアクセスを許す危険性がある。</li>
+                            <li><strong>ルートユーザーのアクセスキーを作らない。</strong></li>
+                            <li><strong>ソースコードに書き込まない。</strong>アプリのファイルに認証情報を直接書かない。</li>
+                            <li><strong>プロジェクトのフォルダに認証情報のファイルを入れない。</strong></li>
+                            <li><strong>第三者に渡さない。</strong>渡すと、その人に自分と同じアクセスを許してしまう。</li>
                         </ul>
                     </div>
                     <div class="card card-safe">
-                        <span class="badge badge-green">Recommended / 運用</span>
-                        <h3>監視およびライフサイクル管理</h3>
+                        <span class="badge badge-green">Recommended</span>
+                        <h3>推奨される運用</h3>
                         <ul>
-                            <li><strong>AWS CloudTrail：</strong>アクセスキーの使用状況を追跡・記録し、不審・不正なアクセス試行を早期検知。</li>
-                            <li><strong>Amazon CloudWatchアラーム：</strong>拒否されたアクセス試行（denied access attempts）を監視し、管理者へ即時通知。</li>
-                            <li><strong>定期メンテナンス：</strong>使用状況を定期点検し、計画的なキー更新（ローテーション）および不要キーの削除を実行。</li>
+                            <li><strong>AWS CloudTrail：</strong>アクセスキーの使われ方を記録し、不審な使われ方を早く見つける。</li>
+                            <li><strong>定期的な見直し：</strong>使われ方を点検し、キーを定期的に入れ替え（ローテーション）、使っていないキーは削除する。</li>
+                            <li><strong>長期のキーを作らない：</strong>新しくアクセスキーを作る前に、IAM ロールなどの一時的な認証情報を使えないか検討する。</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 4. 代替手段とIAMの全体機能体系 -->
             <section class="section">
-                <h2>4. 推奨される代替手段とIAMの主要機能領域</h2>
-                <div class="card" style="margin-bottom: 18px; border-left: 5px solid var(--aws-orange); background: #fffbeb;">
-                    <span class="badge badge-blue">Best Practice</span>
-                    <p style="font-size: 0.94rem;">新規の長期アクセスキー作成は避け、<strong>IAMロールなどの「一時的セキュリティ認証情報（temporary security credentials）」</strong>を優先的に検討・採用すること。</p>
-                </div>
+                <h2>4. IAM の主な機能 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-3">
                     <div class="card">
-                        <h3>アイデンティティ管理</h3>
+                        <h3>ID（アイデンティティ）</h3>
                         <ul>
-                            <li>ルートユーザー、IAMユーザー</li>
-                            <li>ユーザーグループ、IAMロールの作成と管理</li>
+                            <li><strong>ルートユーザー：</strong>アカウントを作ったときの、何でもできるユーザー。日常では使わない。</li>
+                            <li><strong>IAM ユーザー：</strong>1人1つの ID。</li>
+                            <li><strong>IAM グループ：</strong>同じ役割の人にまとめて権限を与える。</li>
+                            <li><strong>IAM ロール：</strong>一時的な認証情報で権限を与える。EC2 や Lambda などにも使う。</li>
                         </ul>
                     </div>
                     <div class="card">
-                        <h3>マルチファクタ認証（MFA）</h3>
+                        <h3>多要素認証（MFA）</h3>
                         <ul>
-                            <li>パスキー / FIDOセキュリティキー</li>
-                            <li>仮想MFAデバイス、ハードウェアTOTPトークン</li>
+                            <li>パスワードに加えて別の要素を求め、不正なサインインを防ぐ。</li>
+                            <li>使える例：仮想 MFA デバイス（スマホのアプリ）、ハードウェアのトークン、パスキーやセキュリティキー。</li>
+                            <li>ルートユーザーと、権限の強いユーザーには必ず設定する。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>アクセスの管理</h3>
+                        <ul>
+                            <li><strong>ポリシー：</strong>何を許可するかを書いたもの。ユーザー、グループ、ロールに付ける。</li>
+                            <li><strong>最小権限の原則：</strong>仕事に必要な権限だけを与える。<span class="add">補足</span></li>
+                            <li><strong>IAM Access Analyzer：</strong>外部からアクセスできる状態のリソースや、使われていない権限を見つける。</li>
                         </ul>
                     </div>
                     <div class="card">
                         <h3>フェデレーション</h3>
                         <ul>
-                            <li>OIDC（OpenID Connect） / SAML 2.0 連携</li>
-                            <li>Trusted Identity Propagation (TIP)</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>アクセス管理・ポリシー</h3>
-                        <ul>
-                            <li>マネージド / インラインポリシー、ABAC</li>
-                            <li>パーミッションバウンダリ、データペリメーター</li>
-                            <li>IAM Access Analyzer（未利用分析・検証）</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>エージェント・ワークロード</h3>
-                        <ul>
-                            <li>AIエージェント / ワークロード向けID管理（Preview含む）</li>
-                            <li>IAM Credential Broker</li>
+                            <li>社内の ID 管理の仕組みなど、外部の ID を使って AWS に一時的にアクセスさせる。</li>
+                            <li><span class="add">補足</span> 社員が複数の AWS アカウントにシングルサインオンするなら <strong>IAM Identity Center</strong>。</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 5. 参考：クッキー・プライバシー設定 -->
-            <section class="section">
-                <h2>5.（参考）AWS公式ドキュメントサイトのクッキー設定</h2>
-                <div class="ref-note">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th style="width: 24%;">クッキー分類</th>
-                                <th style="width: 54%;">概要と目的</th>
-                                <th style="width: 22%;">無効化の可否</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Essential（必須）</strong></td>
-                                <td>サイト提供、サインイン、プライバシー設定保持に不可欠。</td>
-                                <td>不可（常時有効）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Performance</strong></td>
-                                <td>匿名統計データの収集、パフォーマンス改善。</td>
-                                <td>選択可能（拒否可）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Functional</strong></td>
-                                <td>便利なサイト機能の提供、設定記憶、関連コンテンツ表示。</td>
-                                <td>選択可能</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Advertising</strong></td>
-                                <td>関連性の高いマーケティング・ターゲット広告の配信。</td>
-                                <td>選択可能（オプトアウト可）</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <ul>
-                        <li><strong>クロスコンテキスト行動広告：</strong>「Opt out of cross-context behavioral ads」で停止可能（ブラウザ削除や別端末では再設定が必要）。</li>
-                        <li><strong>保存エラー時：</strong>設定が保存できない場合、一時的に必須クッキーのみを記憶する仕様。</li>
-                    </ul>
+            <section class="section out-scope">
+                <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+                <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。実際に AWS を使うときには役に立つものもあります。</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>アクセスキーの細かい仕様</h3>
+                        <ul>
+                            <li>1人の IAM ユーザーが持てるアクセスキーは最大2つ。</li>
+                            <li>シークレットアクセスキーは作成したときにだけ表示される。なくしたら取り出せないので、削除して作り直す。</li>
+                            <li>共有の AWS 認証情報ファイルには、キーが平文（プレーンテキスト）で保存されるので、見られないように注意する。</li>
+                            <li>CloudWatch のアラームで、拒否されたアクセスの試み（denied access attempts）を監視して管理者に知らせる。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>IAM の上級の機能</h3>
+                        <ul>
+                            <li>フェデレーションの方式：OIDC（OpenID Connect）、SAML 2.0</li>
+                            <li>Trusted Identity Propagation（TIP）</li>
+                            <li>マネージドポリシーとインラインポリシーの違い、ABAC（属性ベースのアクセス制御）</li>
+                            <li>アクセス許可の境界（パーミッションバウンダリー）、データペリメーター</li>
+                            <li>IAM Access Analyzer のポリシーの検証の詳細</li>
+                            <li>AI エージェントやワークロード向けの ID の管理（プレビューを含む）、IAM Credential Broker</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>AWS ドキュメントのサイトの Cookie 設定（AWS のサービスとは無関係）</h3>
+                        <ul>
+                            <li>必須（Essential）：サイトの提供、サインイン、プライバシー設定の保持に必要。無効にできない。</li>
+                            <li>パフォーマンス、機能性、広告の Cookie：選んで拒否できる。</li>
+                            <li>クロスコンテキスト行動広告は「Opt out of cross-context behavioral ads」で止められる（ブラウザのデータの削除や別の端末では再設定が必要）。</li>
+                            <li>設定が保存できないときは、一時的に必須の Cookie だけを記憶する。</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
         </main>

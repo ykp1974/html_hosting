@@ -203,208 +203,245 @@
             header h1 { font-size: 1.45rem; }
             table { display: block; overflow-x: auto; }
         }
+    
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>Amazon EC2 リージョン・ゾーン構造およびインフラストラクチャ設計</h1>
-            <p>ブリーフィング・ドキュメント サマリー（グローバル配置・エッジ環境・Outpostsストレージ・運用エコシステム）</p>
+            <p>CLF-C02 向けに再構成（試験で押さえる内容 → 範囲外の参考情報の順）</p>
         </header>
 
         <main>
-            <!-- エグゼクティブ・サマリー -->
+            <div class="scope">
+                <strong>このページの読み方</strong>
+                <ul>
+                    <li>対応する試験範囲：主に<strong>タスク3.2（AWS のグローバルインフラ）</strong>。EC2 の購入方法は<strong>タスク4.1</strong>、セキュリティと監視は<strong>分野2</strong>と<strong>タスク3.3</strong>にも関係します。</li>
+                    <li><span class="tag-in">CLF-C02 範囲</span> の節を先に読み、最後の <span class="tag-out">CLF-C02 の範囲外</span> の枠は参考程度で構いません。元ページの内容の大半（Outposts のストレージの仕様や EC2 の細かい機能）はこちらに入っています。</li>
+                    <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+                </ul>
+            </div>
+
             <section class="section">
-                <h2>エグゼクティブ・サマリー</h2>
+                <h2>1. まず押さえること <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="summary-box">
-                    <p>Amazon EC2は、<strong>AWSリージョン・アベイラビリティゾーン（AZ）・Local Zones・Wavelength Zones・AWS Outposts</strong>の5つの要素でグローバルに展開されています。耐久性・障害耐性・低遅延・法規制準拠を満たすには、要件に応じた適切なロケーション選択が不可欠です。</p>
-                    <ul>
-                        <li>リージョン間は<strong>完全隔離</strong>され、リソースの自動複製は行われない。</li>
-                        <li>AZ分散に加え、エッジゾーンやOutpostsの活用で高可用性と低遅延を両立。</li>
-                        <li>AWS Outpostsは<strong>ラック（EBS対応）</strong>と<strong>サーバー（EBS非対応・インスタンスストアのみ）</strong>でストレージ制約が大きく異なる。</li>
+                    <p>AWS のインフラは、<strong>リージョン</strong>、<strong>アベイラビリティーゾーン（AZ）</strong>、<strong>Local Zones</strong>、<strong>Wavelength Zones</strong>、<strong>AWS Outposts</strong> などで構成されます。遅延、障害への強さ、法規制などの要件に合わせて、置く場所を選びます。</p>
+                    <ul style="margin-top: 10px; padding-left: 18px;">
+                        <li>リージョンは互いに<strong>完全に分離</strong>されていて、リソースが自動で別のリージョンに複製されることはない。</li>
+                        <li>1つのリージョンの中で<strong>複数の AZ に分けて置く</strong>と、1つの AZ が止まってもシステムが動き続けられる（高可用性）。</li>
+                        <li>利用者の近くで低遅延にしたいときは Local Zones や Wavelength、自社の施設の中で動かしたいときは Outposts。</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 1. グローバルインフラストラクチャの構成要素 -->
             <section class="section">
-                <h2>1. グローバルインフラストラクチャの構成要素</h2>
+                <h2>2. グローバルインフラの構成要素 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <table>
                     <thead>
                         <tr>
                             <th style="width: 22%;">要素</th>
-                            <th style="width: 50%;">概要と主な目的</th>
-                            <th style="width: 28%;">識別子 / コード例</th>
+                            <th style="width: 48%;">概要と主な目的</th>
+                            <th style="width: 30%;">問題文の手がかり</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>AWS Region</strong></td>
-                            <td>地理的に離れた独立領域。障害耐性・安定性最大化のため他リージョンから完全隔離。</td>
-                            <td><code>us-east-1</code>, <code>us-west-2</code>, <code>us-east-2</code></td>
+                            <td><strong>リージョン</strong></td>
+                            <td>地理的に離れた、独立した地域。障害が他のリージョンに広がらないよう、互いに完全に分離されている。</td>
+                            <td>国や地域、データの保存場所、大規模災害への備え</td>
                         </tr>
                         <tr>
-                            <td><strong>Availability Zone (AZ)</strong></td>
-                            <td>各リージョン内の複数の隔離されたロケーション。単一拠点障害から保護。</td>
-                            <td><code>us-east-1a</code></td>
+                            <td><strong>アベイラビリティーゾーン（AZ）</strong></td>
+                            <td>各リージョンの中にある、互いに分離された複数の拠点。1か所の障害から守るために使う。</td>
+                            <td>高可用性、マルチ AZ、単一障害点をなくす</td>
                         </tr>
                         <tr>
-                            <td><strong>Local Zone</strong></td>
-                            <td>エンドユーザー近傍に計算・ストレージ資源を配置し、低遅延アクセスを提供する拡張機能。</td>
-                            <td><code>us-west-2-lax-1</code></td>
+                            <td><strong>Local Zones</strong></td>
+                            <td>大都市などの利用者の近くにコンピューティングやストレージを置き、低遅延にする。</td>
+                            <td>特定の都市の利用者に1桁ミリ秒の遅延</td>
                         </tr>
                         <tr>
-                            <td><strong>Wavelength Zone</strong></td>
-                            <td>5GキャリアのエッジにAWSリソースを配置し、モバイル向け超低遅延アプリを実現。</td>
-                            <td><code>us-east-1-wl1-bos-wlz-1</code></td>
+                            <td><strong>Wavelength Zones</strong></td>
+                            <td>通信事業者の 5G ネットワークの中に AWS のリソースを置き、モバイル向けの超低遅延のアプリを実現する。</td>
+                            <td>5G、モバイル端末、超低遅延</td>
                         </tr>
                         <tr>
                             <td><strong>AWS Outposts</strong></td>
-                            <td>顧客のオンプレミス環境にAWSのインフラ・API・運用モデルを直接拡張。</td>
-                            <td><code>arn:aws:outposts:...</code></td>
+                            <td>AWS のインフラ、API、運用の仕組みを、お客様の施設（オンプレミス）の中に持ち込む。</td>
+                            <td>データを自社の施設に置いたまま AWS と同じ仕組みを使う</td>
+                        </tr>
+                        <tr>
+                            <td><strong>エッジロケーション</strong> <span class="add">補足</span></td>
+                            <td>CloudFront や Route 53 などが使う、世界中の配信の拠点。リージョンや AZ よりはるかに数が多い。</td>
+                            <td>CDN、キャッシュ、世界中の利用者への配信</td>
                         </tr>
                     </tbody>
                 </table>
             </section>
 
-            <!-- 2. リージョンおよびAZの設計方針 -->
             <section class="section">
-                <h2>2. リージョンおよびアベイラビリティゾーンの設計方針</h2>
+                <h2>3. リージョンと AZ の考え方 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-2">
                     <div class="card">
                         <span class="badge badge-blue">Region</span>
-                        <h3>AWSリージョン</h3>
+                        <h3>リージョン</h3>
                         <ul>
-                            <li><strong>分離設計：</strong>他リージョンから完全隔離され、最大の障害耐性を確保。</li>
-                            <li><strong>リソースの独立性：</strong>自動複製はなし。指定リージョン内のリソースのみ可視。</li>
-                            <li><strong>選択基準：</strong>顧客への地理的近接性、国・地域の法的・規制要件。</li>
-                            <li><strong>操作：</strong>API/CLI利用時は該当するRegional endpointを指定。</li>
+                            <li><strong>分離：</strong>他のリージョンから完全に分離され、障害への強さを最大にしている。</li>
+                            <li><strong>独立：</strong>リソースは自動で複製されない。見えるのは指定したリージョンのリソースだけ。</li>
+                            <li><strong>選ぶ基準：</strong>利用者との距離（遅延）、国や地域の法規制（データをどこに置くか）。</li>
+                            <li><span class="add">補足</span> 試験ガイドでは、このほかに「使いたいサービスがそのリージョンにあるか」「料金」も選ぶ基準に挙げられている。料金はリージョンによって違う。</li>
                         </ul>
                     </div>
                     <div class="card">
                         <span class="badge badge-blue">Availability Zone</span>
-                        <h3>アベイラビリティゾーン（AZ）</h3>
+                        <h3>アベイラビリティーゾーン（AZ）</h3>
                         <ul>
-                            <li><strong>構成：</strong>リージョンコード末尾に英字を付与（例：<code>us-east-1a</code>）。</li>
-                            <li><strong>障害対策：</strong>複数AZへ分散配置し、単一ロケーション障害の影響を遮断。</li>
-                            <li><strong>初期起動時：</strong>健全性とキャパシティに基づきAWS側へ自動選択させるのを推奨。</li>
-                            <li><strong>追加起動時：</strong>既存インスタンスとの近接／意図的分離が必要な場合のみ明示指定。</li>
+                            <li><strong>障害への備え：</strong>複数の AZ に分けて置くと、1か所の障害の影響を受けにくくなる。</li>
+                            <li><span class="add">補足</span> AZ は1つ以上のデータセンターでできていて、AZ 同士は物理的に離れているが、低遅延のネットワークでつながっている。</li>
+                            <li><span class="add">補足</span> マルチ AZ は「可用性」、マルチリージョンは「遠くの利用者の遅延の軽減」や「大規模災害への備え」と覚える。</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. エッジコンピューティング環境 -->
             <section class="section">
-                <h2>3. エッジコンピューティング環境の技術要件</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <span class="badge badge-dark">Edge</span>
-                        <h3>Local Zones</h3>
-                        <ul>
-                            <li>自前のインターネット接続・AWS Direct Connect対応。</li>
-                            <li><strong>手順：</strong>Opt-in（有効化）→ サブネット作成 → 起動時指定。</li>
-                            <li><strong>IP：</strong>Network Border GroupからElastic IPv4や一部ゾーンでIPv6 VPCアドレスを割当。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-dark">5G Edge</span>
-                        <h3>Wavelength Zones</h3>
-                        <ul>
-                            <li>5Gキャリア拠点内に展開され、親リージョンのコントロールプレーンが管理。</li>
-                            <li><strong>手順：</strong>Opt-in → Wavelengthサブネット作成・配置 → <strong>Carrier IP</strong>割当。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-orange">On-Premises</span>
-                        <h3>AWS Outposts</h3>
-                        <ul>
-                            <li>顧客施設内のAWS計算・ストレージ資源をAWSが遠隔で運用・監視・管理。</li>
-                            <li>同一VPC内でプライベートIPによるリージョンとの通信が可能。</li>
-                            <li>セキュリティグループ・SSHキーペア制御をAZ同様に適用。</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. AWS Outposts ストレージ仕様 -->
-            <section class="section">
-                <h2>4. AWS Outposts ストレージ仕様比較（ラック vs サーバー）</h2>
+                <h2>4. EC2 について試験で問われること <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-2">
                     <div class="card">
-                        <span class="badge badge-blue">EBS対応</span>
-                        <h3>Outposts racks（ラック）</h3>
+                        <h3>購入方法（タスク4.1）</h3>
                         <ul>
-                            <li>Outpostサブネット内にAmazon EBSボリュームを作成・運用可能。</li>
-                            <li><code>gp2</code>ボリュームはデタッチ不要でサイズを動的変更可能。</li>
-                            <li><strong>推奨設計：</strong>
-                                <ul>
-                                    <li>ルートボリュームは <strong>30 GiB以下</strong> に抑え、追加容量はデータボリュームで対応。</li>
-                                    <li>スパースEBSボリュームの構築を推奨。</li>
-                                    <li>ルートボリュームのNVMeタイムアウト値を増加設定。</li>
-                                </ul>
-                            </li>
+                            <li><strong>オンデマンド：</strong>使った分だけ。割引はないが、いつでも始めてやめられる。</li>
+                            <li><strong>リザーブドインスタンス（RI）：</strong>1年か3年の利用を約束して割引を受ける。</li>
+                            <li><span class="add">補足</span> <strong>Savings Plans：</strong>1時間あたりの利用額を1年か3年約束して割引を受ける。</li>
+                            <li><strong>スポット：</strong>空いている容量を大幅な割引で使う。中断されることがある。</li>
+                            <li><strong>Dedicated Hosts / ハードウェア専有インスタンス：</strong>ハードウェアを他のお客様と共有しない。ライセンスの持ち込みや規制への対応に使う。</li>
                         </ul>
-                        <div class="code-block">aws ec2 create-volume --availability-zone us-east-2a --outpost-arn arn:aws:outposts:us-east-2:123456789012:outpost/op-03e6fecad652a6138 --size 50</div>
                     </div>
-                    <div class="card highlight-warn">
-                        <span class="badge badge-orange">EBS非対応</span>
-                        <h3>Outposts servers（サーバー）</h3>
+                    <div class="card">
+                        <h3>起動と保存</h3>
                         <ul>
-                            <li><strong>EBS非対応：</strong>インスタンスストア（Instance Store）ボリュームのみ提供。</li>
-                            <li><strong>AMI選択ルール：</strong>単一のEBSスナップショットのみを持つEBSバックAMIを選択する必要がある。</li>
-                            <li><strong>サイズ選定：</strong>必要ストレージ容量を満たすインスタンスストア付きインスタンスサイズを選択。</li>
+                            <li><strong>AMI：</strong>インスタンスを起動するときの元になるイメージ（OS や設定）。</li>
+                            <li><strong>EBS：</strong>インスタンスに接続して使う、長く残るブロックストレージ。</li>
+                            <li><strong>インスタンスストア：</strong>インスタンスに付いた一時的なストレージ。停止すると中のデータは消える。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>セキュリティ</h3>
+                        <ul>
+                            <li><strong>IAM ロール：</strong>インスタンス上のアプリに、安全に権限を与える。</li>
+                            <li><strong>キーペア：</strong>インスタンスにログインするための鍵。</li>
+                            <li><span class="add">補足</span> <strong>セキュリティグループ：</strong>インスタンスへの通信を許可するルール。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>監視と記録</h3>
+                        <ul>
+                            <li><strong>CloudWatch：</strong>CPU 使用率などの数値の監視とアラーム。</li>
+                            <li><strong>CloudTrail：</strong>誰がいつどの操作をしたかの記録。</li>
+                            <li><strong>EventBridge：</strong>出来事（イベント）をきっかけに処理を動かす。</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 5. EC2 運用・機能エコシステム -->
-            <section class="section">
-                <h2>5. Amazon EC2 運用および機能エコシステムの全容</h2>
-                <div class="grid-3">
+            <section class="section out-scope">
+                <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+                <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。設定の手順、識別子、細かい機能名は覚えなくて構いません。</p>
+                <div class="grid-2">
                     <div class="card">
-                        <h3>5.1 AMI 管理</h3>
+                        <h3>識別子とコードの例</h3>
                         <ul>
-                            <li>EBS/S3バックAMI作成、Windows Sysprep（EC2Launch v2等）、リージョン間コピー</li>
-                            <li>暗号化、Organizations/OU共有、パブリックアクセスブロック</li>
-                            <li>脆弱性スキャン、非推奨化・無効化・登録解除保護</li>
-                            <li>UEFI、UEFI Secure Boot、NitroTPM対応</li>
+                            <li>リージョン：<code>us-east-1</code>、<code>us-west-2</code>、<code>us-east-2</code></li>
+                            <li>AZ：<code>us-east-1a</code>（リージョンのコードの末尾に英字を付ける）</li>
+                            <li>Local Zone：<code>us-west-2-lax-1</code></li>
+                            <li>Wavelength Zone：<code>us-east-1-wl1-bos-wlz-1</code></li>
+                            <li>Outposts：<code>arn:aws:outposts:...</code></li>
                         </ul>
                     </div>
                     <div class="card">
-                        <h3>5.2 購買・キャパシティ管理</h3>
+                        <h3>リージョンと AZ の操作の細部</h3>
                         <ul>
-                            <li>オンデマンド、RI、スポット、Dedicated Hosts/Instances</li>
-                            <li>スポット中断管理、再バランス勧告、Spot Placement Score</li>
-                            <li>On-Demand Capacity Reservations、Capacity Blocks for ML</li>
-                            <li>EC2 Capacity Manager（メトリクス集計・S3出力）</li>
+                            <li>API や CLI を使うときは、そのリージョンのエンドポイントを指定する。</li>
+                            <li>最初の起動では、AZ は健全性と空き容量にもとづいて AWS に自動で選ばせるのが推奨。</li>
+                            <li>追加の起動では、既存のインスタンスの近くに置く、またはわざと離す必要があるときだけ AZ を指定する。</li>
                         </ul>
                     </div>
                     <div class="card">
-                        <h3>5.3 ネットワーク・接続性</h3>
+                        <h3>Local Zones と Wavelength の使い方</h3>
                         <ul>
-                            <li>IPv4/IPv6、セカンダリIP、EIP移転・逆引きDNS、BYOIP</li>
-                            <li>ENI、Prefix Delegation</li>
-                            <li>ENA / ENA Express、Intel 82599 VF、EFA（HPC向け）</li>
-                            <li>Placement Groups（クラスタ / パーティション / スプレッド）</li>
+                            <li>Local Zones：独自のインターネット接続と Direct Connect に対応。オプトイン（有効化）→ サブネットの作成 → 起動時に指定、の手順。</li>
+                            <li>Local Zones の IP：Network Border Group から Elastic IPv4 を割り当てる。一部のゾーンでは IPv6 の VPC アドレスも使える。</li>
+                            <li>Wavelength：5G の通信事業者の拠点の中にあり、親リージョンのコントロールプレーンが管理する。オプトイン → Wavelength のサブネットの作成 → <strong>キャリア IP</strong> の割り当て、の手順。</li>
                         </ul>
                     </div>
                     <div class="card">
-                        <h3>5.4 ストレージ技術</h3>
+                        <h3>AWS Outposts の運用とストレージの仕様</h3>
                         <ul>
-                            <li>Amazon EBS制限・動的変更・Windows VSS整合性スナップショット</li>
-                            <li>インスタンスストア（NVMe統計・SSD初期化・永続性制約）</li>
-                            <li>Torn Write Prevention（書き込み分断防止）、ルートボリューム保持・置換</li>
+                            <li>お客様の施設にある AWS の機器を、AWS が遠隔で運用、監視、管理する。</li>
+                            <li>同じ VPC の中で、プライベート IP を使ってリージョンと通信できる。セキュリティグループやキーペアも AZ と同じように使える。</li>
+                            <li><strong>Outposts ラック：</strong>EBS を使える。<code>gp2</code> はデタッチせずにサイズを変えられる。ルートボリュームは 30 GiB 以下にしてデータ用のボリュームを足す、スパースな EBS ボリュームにする、ルートボリュームの NVMe のタイムアウト値を増やす、が推奨。</li>
+                            <li><strong>Outposts サーバー：</strong>EBS を使えず、インスタンスストアだけ。AMI は EBS スナップショットを1つだけ持つ EBS-backed AMI を選ぶ。必要な容量のインスタンスストアがあるサイズを選ぶ。</li>
+                            <li>CLI の例：<code>aws ec2 create-volume --availability-zone us-east-2a --outpost-arn arn:aws:outposts:us-east-2:123456789012:outpost/op-03e6fecad652a6138 --size 50</code></li>
                         </ul>
                     </div>
                     <div class="card">
-                        <h3>5.5 セキュリティ・診断</h3>
+                        <h3>AMI の管理</h3>
                         <ul>
-                            <li>IAMポリシー/ロール、キーペア、STIG準拠</li>
-                            <li>IMDSv2移行・アクセス制限、インスタンスIDドキュメント検証</li>
-                            <li>CloudWatch、EventBridge、CloudTrail、Time Sync Service</li>
-                            <li>Serial Console、EC2Rescue、診断割り込み</li>
+                            <li>EBS-backed と S3-backed の AMI の作成、Windows の Sysprep（EC2Launch v2 など）、リージョン間のコピー</li>
+                            <li>暗号化、Organizations や OU への共有、パブリックアクセスのブロック</li>
+                            <li>脆弱性のスキャン、非推奨化、無効化、登録解除の保護</li>
+                            <li>UEFI、UEFI セキュアブート、NitroTPM</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>購入と容量の管理の細部</h3>
+                        <ul>
+                            <li>スポットの中断の管理、リバランスの推奨、Spot Placement Score</li>
+                            <li>オンデマンドキャパシティ予約、ML 向けのキャパシティブロック</li>
+                            <li>EC2 Capacity Manager（メトリクスの集計と S3 への出力）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>ネットワークの細部</h3>
+                        <ul>
+                            <li>IPv4 / IPv6、セカンダリ IP、Elastic IP の移転と逆引き DNS、BYOIP</li>
+                            <li>ENI、プレフィックスの委任</li>
+                            <li>ENA / ENA Express、Intel 82599 VF、EFA（HPC 向け）</li>
+                            <li>プレイスメントグループ（クラスター、パーティション、スプレッド）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>ストレージ、セキュリティ、診断の細部</h3>
+                        <ul>
+                            <li>EBS の制限、動的な変更、Windows の VSS と整合したスナップショット</li>
+                            <li>インスタンスストアの NVMe の統計、SSD の初期化、永続性の制約</li>
+                            <li>書き込みの分断の防止（Torn Write Prevention）、ルートボリュームの保持と置き換え</li>
+                            <li>STIG への準拠、IMDSv2 への移行とアクセスの制限、インスタンス ID ドキュメントの検証</li>
+                            <li>Time Sync Service、シリアルコンソール、EC2Rescue、診断用の割り込み</li>
                         </ul>
                     </div>
                 </div>

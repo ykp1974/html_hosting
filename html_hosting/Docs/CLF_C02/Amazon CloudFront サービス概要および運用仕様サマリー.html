@@ -241,13 +241,37 @@
             header h1 { font-size: 1.45rem; }
             table { display: block; overflow-x: auto; }
         }
+    
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>Amazon CloudFront サービス概要および運用仕様</h1>
-            <p>ブリーフィング・ドキュメント サマリー（メリット・ユースケース・導入実績・学習リソース・プライバシー管理）</p>
+            <p>CLF-C02 向けに再構成（試験で押さえる内容 → 範囲外の参考情報の順）</p>
         </header>
 
         <main>
@@ -255,175 +279,175 @@
                 情報源（AWS CloudFront 公式ページ）：https://aws.amazon.com/jp/cloudfront/
             </a>
 
-            <!-- エグゼクティブ・サマリー -->
+            <div class="scope">
+                <strong>このページの読み方</strong>
+                <ul>
+                    <li>対応する試験範囲：主に<strong>タスク3.5（ネットワークサービス）</strong>と<strong>タスク3.2（グローバルインフラ：エッジロケーション）</strong>。DDoS 対策（Shield）は分野2にも関係します。</li>
+                    <li><span class="tag-in">CLF-C02 範囲</span> の節を先に読み、最後の <span class="tag-out">CLF-C02 の範囲外</span> の枠は参考程度で構いません。</li>
+                    <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+                </ul>
+            </div>
+
             <section class="section">
-                <h2>エグゼクティブ・サマリー</h2>
+                <h2>1. まず押さえること <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="summary-box">
-                    <p><strong>Amazon CloudFront</strong> は、低レイテンシーかつ高速な転送速度でコンテンツを安全に配信するコンテンツ配信ネットワーク（CDN）サービスです。自動化されたネットワークマッピングとインテリジェントルーティングにより、世界中のユーザーへミリ秒単位のアクセスを提供します。</p>
-                    <div class="kpi-grid">
-                        <div class="kpi-card">
-                            <div class="kpi-value">750以上</div>
-                            <div class="kpi-label">グローバル Point of Presence (PoP)</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-value">無料</div>
-                            <div class="kpi-label">AWS オリジン → CloudFront データ転送</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-value">標準提供</div>
-                            <div class="kpi-label">AWS Shield Standard（追加料金なし）</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-value">秒間10万件</div>
-                            <div class="kpi-label">Zalando でのトランザクション処理実績</div>
-                        </div>
-                    </div>
+                    <p><strong>Amazon CloudFront</strong> は、<strong>コンテンツ配信ネットワーク（CDN）</strong>のサービスです。世界中の<strong>エッジロケーション</strong>（PoP）でコンテンツを<strong>キャッシュ</strong>し、利用者に近い場所から配信することで、遅延を小さくして速く届けます。</p>
+                    <ul style="margin-top: 10px; padding-left: 18px;">
+                        <li>「世界中の利用者に速く配信」「エッジロケーション」「キャッシュ」「CDN」が問題文の手がかり。</li>
+                        <li>DDoS 対策の <strong>AWS Shield Standard</strong> が追加料金なしで標準で適用される。</li>
+                        <li>AWS のオリジン（S3、EC2 など）から CloudFront へのデータ転送は<strong>無料</strong>。</li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- 1. 主要なメリット（4つの柱） -->
             <section class="section">
-                <h2>1. Amazon CloudFront の主要なメリット</h2>
-                <div class="grid-4">
+                <h2>2. 主なメリット <span class="tag-in">CLF-C02 範囲</span></h2>
+                <div class="grid-2">
                     <div class="card">
                         <span class="badge badge-blue">Performance</span>
-                        <h3>レイテンシーの低減</h3>
+                        <h3>遅延（レイテンシー）を減らす</h3>
                         <ul>
-                            <li>世界750以上の PoP を経由して配信。</li>
-                            <li>自動化されたネットワークマッピングとインテリジェントルーティングを採用。</li>
+                            <li>世界中の多数のエッジロケーションから配信する。</li>
+                            <li>よく見られるコンテンツはエッジにキャッシュされるため、元のサーバー（オリジン）まで取りに行かずに済む。</li>
+                            <li><span class="add">補足</span> オリジンへのリクエストが減るので、オリジンの負荷も下がる。</li>
                         </ul>
                     </div>
                     <div class="card card-safe">
                         <span class="badge badge-green">Security</span>
-                        <h3>セキュリティの向上</h3>
+                        <h3>セキュリティを高める</h3>
                         <ul>
-                            <li>トラフィック暗号化とアクセス制御。</li>
-                            <li>VPC オリジン対応でセキュリティを強化。</li>
-                            <li>AWS Shield Standard による DDoS 防御を標準提供。</li>
+                            <li>通信の暗号化（HTTPS）と、アクセスの制御ができる。</li>
+                            <li><strong>AWS Shield Standard</strong> による DDoS 対策が標準で付く（追加料金なし）。</li>
+                            <li><span class="add">補足</span> <strong>AWS WAF</strong> と組み合わせると、SQL インジェクションなどの Web への攻撃も遮断できる。</li>
                         </ul>
                     </div>
                     <div class="card">
                         <span class="badge badge-orange">Cost</span>
-                        <h3>コストの削減</h3>
+                        <h3>コストを下げる</h3>
                         <ul>
-                            <li>リクエスト統合とカスタマイズ可能な料金オプション。</li>
-                            <li>AWS オリジンから CloudFront へのデータ転送費用がゼロ（無料）。</li>
+                            <li>AWS のオリジンから CloudFront へのデータ転送は無料。</li>
+                            <li>使った分だけ支払う従量課金。</li>
                         </ul>
                     </div>
                     <div class="card">
                         <span class="badge badge-dark">Edge Compute</span>
-                        <h3>コードのカスタマイズ</h3>
+                        <h3>エッジでコードを動かす</h3>
                         <ul>
-                            <li>CDN エッジでサーバーレスコードを実行可能。</li>
-                            <li>コスト・パフォーマンス・セキュリティのバランスを最適化。</li>
+                            <li>エッジロケーションで、サーバーレスのコードを実行できる。</li>
+                            <li><span class="add">補足</span> 名前だけ知っておけばよい：Lambda@Edge、CloudFront Functions。</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. 主なユースケース -->
             <section class="section">
-                <h2>2. 主なユースケース</h2>
+                <h2>3. 主なユースケース <span class="tag-in">CLF-C02 範囲</span></h2>
                 <table>
                     <thead>
                         <tr>
-                            <th style="width: 30%;">ユースケース</th>
-                            <th style="width: 70%;">概要および関連技術・機能</th>
+                            <th style="width: 32%;">ユースケース</th>
+                            <th style="width: 68%;">概要</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>高速で安全なウェブサイト提供</strong></td>
-                            <td>内蔵データ圧縮、エッジコンピューティング、フィールドレベル暗号化により、世界中の視聴者にミリ秒単位で配信。</td>
+                            <td><strong>Web サイトの高速で安全な配信</strong></td>
+                            <td>画像や HTML などを世界中の利用者に、近いエッジから速く届ける。</td>
                         </tr>
                         <tr>
-                            <td><strong>動的コンテンツ配信と API の高速化</strong></td>
-                            <td>専用 AWS グローバルネットワークを活用。エッジターミネーション、gRPC、WebSockets をサポートし最適化。</td>
+                            <td><strong>動的なコンテンツと API の高速化</strong></td>
+                            <td>キャッシュできない内容も、AWS のグローバルネットワークを通すことで速く届ける。</td>
                         </tr>
                         <tr>
-                            <td><strong>ライブ／オンデマンド動画ストリーミング</strong></td>
-                            <td>AWS Media Services および AWS Elemental との統合により、迅速な開始・一貫した再生・高品質配信を実現。</td>
+                            <td><strong>ライブやオンデマンドの動画配信</strong></td>
+                            <td>アクセスが集中する動画を、安定して高品質に配信する。</td>
                         </tr>
                         <tr>
-                            <td><strong>パッチやアップデートの配信</strong></td>
-                            <td>自動スケーリング機能により、ソフトウェア・ゲームのパッチや IoT の無線（OTA）アップデートを大規模かつ高速に配信。</td>
+                            <td><strong>ソフトウェアのパッチや更新の配信</strong></td>
+                            <td>ゲームやソフトウェアの更新ファイルを、大規模に速く配る。</td>
                         </tr>
                     </tbody>
                 </table>
             </section>
 
-            <!-- 3. 導入実績 & 4. 学習・開発リソース -->
             <section class="section">
-                <h2>3. 導入実績（主要顧客事例）および 4. リソース・学習コンテンツ</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <span class="badge badge-blue">Case Studies</span>
-                        <h3>主要顧客事例</h3>
-                        <ul>
-                            <li><strong>Zalando：</strong>CloudFront を使用し、1秒あたり10万件のトランザクションを処理。</li>
-                            <li><strong>SuperCell：</strong>AWS エッジサービスで、2億5,000万人の月間ユーザーへ低レイテンシーなゲーム環境を提供。</li>
-                            <li><strong>NBCUniversal：</strong>大規模アクセスが集中したスーパーボウルのライブストリーミング配信を促進。</li>
-                            <li><strong>Atlassian：</strong>一連の AWS サービスを活用し、セキュリティとパフォーマンスを向上。</li>
-                            <li><strong>Fetch Rewards：</strong>意欲的な無料ライブイベントを実施。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-orange">Resources &amp; SDKs</span>
-                        <h3>学習・トレーニングと開発ツール</h3>
-                        <ul>
-                            <li><strong>学習・トレーニング：</strong>
-                                <ul>
-                                    <li>「Amazon CloudFront の仕組みを知る」ガイド</li>
-                                    <li>ハンズオンチュートリアル</li>
-                                    <li>Immersion Days（トレーニングシリーズ）</li>
-                                </ul>
-                            </li>
-                            <li><strong>対応 SDK 言語 / 環境：</strong>.NET、Python、Java、PHP、JavaScript</li>
-                            <li><strong>情報メディア：</strong>Builders Center、builders.flash（AWS 公式ウェブマガジン）</li>
-                        </ul>
-                    </div>
-                </div>
+                <h2>4. 似たサービスとの見分け方 <span class="tag-in">CLF-C02 範囲</span> <span class="add">補足</span></h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 26%;">サービス</th>
+                            <th style="width: 44%;">何をするか</th>
+                            <th style="width: 30%;">問題文の手がかり</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Amazon CloudFront</strong></td>
+                            <td>エッジでキャッシュして、コンテンツを配信する</td>
+                            <td>CDN、キャッシュ、動画や画像の配信</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AWS Global Accelerator</strong></td>
+                            <td>固定の IP アドレスで受けて、AWS のネットワーク経由でアプリへ届ける（キャッシュはしない）</td>
+                            <td>固定 IP、TCP/UDP、ゲーム</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Amazon Route 53</strong></td>
+                            <td>DNS。ドメイン名を IP アドレスに変換し、ルーティングの方式で振り分ける</td>
+                            <td>DNS、ドメイン登録、フェイルオーバー</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S3 Transfer Acceleration</strong></td>
+                            <td>遠くから S3 へのアップロードを、エッジロケーション経由で速くする</td>
+                            <td>遠隔地から S3 へのアップロード</td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
 
-            <!-- 5. Cookie区分とプライバシー管理 -->
-            <section class="section">
-                <h2>5. プラットフォームにおける Cookie 区分とプライバシー管理</h2>
-                <div class="ref-note">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th style="width: 26%;">Cookie 分類</th>
-                                <th style="width: 54%;">概要と目的</th>
-                                <th style="width: 20%;">制御・無効化</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Essential Cookie（必須）</strong></td>
-                                <td>サイト・サービス提供に不可欠（プライバシー設定選択、サインイン、フォーム入力など）。</td>
-                                <td>不可（常時許可）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Performance Cookie（パフォーマンス）</strong></td>
-                                <td>匿名統計情報を収集し、サイト操作分析で体験と性能を改善（第三者の独自利用は不可）。</td>
-                                <td>選択可</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Functional Cookie（機能性）</strong></td>
-                                <td>有用な機能の提供、ユーザー嗜好の記憶、関連コンテンツ表示（拒否時は一部機能制限の可能性）。</td>
-                                <td>選択可</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Advertising Cookie（広告）</strong></td>
-                                <td>広告パートナーによる関連性の高いマーケティングコンテンツ配信（拒否時は関連性低下）。</td>
-                                <td>選択可</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <ul>
-                        <li><strong>クロスコンテキスト行動広告：</strong>別会社のサイト・アプリ上での関連広告表示について許可／非許可を選択可能。すべての無効化には Web フォームでの申請手段も用意。</li>
-                        <li><strong>変更・制限事項：</strong>Cookie 削除時や別ブラウザ・別デバイスからのアクセス時は再設定が必要。設定保存エラー時は緊急措置として Essential Cookie のみ保存される。</li>
-                    </ul>
+            <section class="section out-scope">
+                <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+                <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。数値や細かい機能名は覚えなくて構いません。</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>数値と導入事例</h3>
+                        <ul>
+                            <li>PoP の数「750以上」（「世界中に多数」とわかれば十分）</li>
+                            <li>Zalando：1秒あたり10万件のトランザクションを処理</li>
+                            <li>SuperCell：2億5,000万人の月間ユーザーへ低遅延のゲーム環境</li>
+                            <li>NBCUniversal：スーパーボウルのライブ配信</li>
+                            <li>Atlassian：セキュリティとパフォーマンスの向上</li>
+                            <li>Fetch Rewards：無料のライブイベントの実施</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>細かい機能と技術</h3>
+                        <ul>
+                            <li>自動化されたネットワークマッピング、インテリジェントルーティング</li>
+                            <li>リクエストの統合、カスタマイズできる料金オプション</li>
+                            <li>VPC オリジン、フィールドレベル暗号化、内蔵のデータ圧縮</li>
+                            <li>エッジターミネーション、gRPC、WebSockets</li>
+                            <li>AWS Media Services、AWS Elemental との統合</li>
+                            <li>IoT の無線（OTA）アップデートの配信</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>学習リソースと開発ツール</h3>
+                        <ul>
+                            <li>「Amazon CloudFront の仕組みを知る」ガイド、ハンズオンチュートリアル、Immersion Days</li>
+                            <li>対応 SDK：.NET、Python、Java、PHP、JavaScript</li>
+                            <li>Builders Center、builders.flash（AWS 公式の Web マガジン）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>AWS の Web サイトの Cookie 設定（AWS のサービスとは無関係）</h3>
+                        <ul>
+                            <li>必須（Essential）：サインインやプライバシー設定などに必要。無効にできない。</li>
+                            <li>パフォーマンス、機能性、広告の Cookie：利用者が選んで無効にできる。</li>
+                            <li>クロスコンテキスト行動広告：許可しないことを選べる。Web フォームでの申請もできる。</li>
+                            <li>Cookie の削除や別のブラウザ・端末では再設定が必要。保存に失敗したときは必須の Cookie だけが保存される。</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
         </main>

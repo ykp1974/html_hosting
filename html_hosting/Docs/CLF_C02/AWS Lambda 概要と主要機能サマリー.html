@@ -233,13 +233,37 @@
             header h1 { font-size: 1.45rem; }
             table { display: block; overflow-x: auto; }
         }
+    
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>AWS Lambda 概要と主要機能</h1>
-            <p>ブリーフィング・ドキュメント サマリー（基本指標・3つの実行フォームファクター・ユースケース・拡張機能・導入事例）</p>
+            <p>CLF-C02 向けに再構成（試験で押さえる内容 → 範囲外の参考情報の順）</p>
         </header>
 
         <main>
@@ -247,207 +271,166 @@
                 情報源（AWS Lambda 公式ページ）：https://aws.amazon.com/jp/lambda/
             </a>
 
-            <!-- エグゼクティブ・サマリー -->
-            <section class="section">
-                <h2>エグゼクティブ・サマリー</h2>
-                <div class="summary-box">
-                    <p><strong>AWS Lambda</strong> は、インフラストラクチャ管理ゼロであらゆる規模のコードを実行できるサーバーレスコンピューティングサービスです。3つの実行フォームファクター、I/O待機時間に課金しない「アクティブ CPU 課金」、長時間実行・高負荷向け拡張機能により、コスト効率と高速開発を両立します。</p>
-                    <div class="kpi-grid">
-                        <div class="kpi-card">
-                            <div class="kpi-value">200万以上</div>
-                            <div class="kpi-label">アクティブカスタマー数</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-value">18兆回以上</div>
-                            <div class="kpi-label">月間呼び出し回数（18T+）</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-value">220以上</div>
-                            <div class="kpi-label">ネイティブ統合 AWS サービス</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-value">32GB / 16vCPU</div>
-                            <div class="kpi-label">Lambda マネージドインスタンス上限</div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-value">最大90分（6倍）</div>
-                            <div class="kpi-label">非同期・ESM タイムアウト拡張</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <div class="scope">
+                <strong>このページの読み方</strong>
+                <ul>
+                    <li>対応する試験範囲：主に<strong>タスク3.3（コンピューティングサービス：サーバーレス）</strong>。料金の考え方は<strong>タスク4.1</strong>、責任共有モデルは<strong>タスク2.1</strong>にも関係します。</li>
+                    <li>元ページの多くは新しい機能（実行のフォームファクター、マネージドインスタンスなど）や導入事例で、試験の範囲外です。それらは最後の <span class="tag-out">CLF-C02 の範囲外</span> の枠にまとめました。</li>
+                    <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+                </ul>
+            </div>
 
-            <!-- 1. 3つの実行フォームファクター -->
             <section class="section">
-                <h2>1. 3つの実行フォームファクター比較と選択指針</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width: 18%;">フォームファクター</th>
-                            <th style="width: 34%;">特徴と主なメリット</th>
-                            <th style="width: 26%;">最適なワークロード・適用場面</th>
-                            <th style="width: 22%;">課金・プログラミングモデル</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Lambda イベント関数</strong></td>
-                            <td>インフラ管理ゼロでコードを実行。220以上のAWSサービスとネイティブ統合。</td>
-                            <td>SQS、Kafka、DynamoDB Streams などのイベント処理、個別リクエスト処理。</td>
-                            <td>実行された分だけ支払う従量課金。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Lambda Web 関数</strong></td>
-                            <td>Express、Hono、Fastify 等の標準 HTTP サーバーをコード変更なしでデプロイ可能。マルチ同時実行とグローバル配信に対応。</td>
-                            <td>フルスタック Web アプリ、SSR、REST / GraphQL API バックエンド。</td>
-                            <td><strong>アクティブ CPU 課金</strong>（I/O 待機時間には課金されない）。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Lambda MicroVM</strong></td>
-                            <td>ユーザー/AI生成コードを VM レベルで分離したサンドボックスで実行。起動・一時停止・再開やセッション間状態保持が可能。</td>
-                            <td>テナント/セッションごとの完全分離、データ分析、ノートブック、信頼できないコード実行。</td>
-                            <td>アイドル時は自動一時停止しアクティブ使用のみ課金。ライフサイクルを自身で制御。</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="card card-safe" style="margin-top: 16px;">
-                    <span class="badge badge-green">Selection Guide</span>
-                    <h3>フォームファクター選択の指針</h3>
+                <h2>1. まず押さえること <span class="tag-in">CLF-C02 範囲</span></h2>
+                <div class="summary-box">
+                    <p><strong>AWS Lambda</strong> は、サーバーを用意したり管理したりせずにコードを動かせる、<strong>サーバーレス</strong>のコンピューティングサービスです。何かの<strong>イベント</strong>をきっかけに自動で動き、量に合わせて<strong>自動でスケール</strong>します。</p>
+                    <ul style="margin-top: 10px; padding-left: 18px;">
+                        <li><strong>サーバーの管理がいらない：</strong>OS のパッチや台数の調整は AWS が行う。</li>
+                        <li><strong>使った分だけ払う：</strong>実行した分だけの従量課金。<span class="add">補足</span> 料金は「リクエストの数」と「実行時間（割り当てたメモリの量で単価が決まる）」で決まる。</li>
+                        <li><strong>多くの AWS サービスとつながる：</strong>S3 へのファイルの保存、DynamoDB の更新、API の呼び出しなどで起動できる。</li>
+                    </ul>
+                </div>
+                <div class="point">
+                    <strong>試験での注意 <span class="add">補足</span></strong>
                     <ul>
-                        <li>サンドボックス管理を Lambda に任せコードのみを管理する場合は <strong>イベント関数</strong> または <strong>Web 関数</strong> を選択。</li>
-                        <li>ライフサイクル制御、セッション間状態保持、未検証コードへの VM レベル分離が必要な場合は <strong>MicroVM</strong> を選択。</li>
+                        <li>通常の Lambda 関数の1回の実行の時間は<strong>最大15分</strong>。もっと長く動かし続ける処理には、EC2、ECS / Fargate、AWS Batch などを使う。</li>
+                        <li>責任共有モデルでは、サーバーや OS、実行の基盤は AWS の責任、<strong>関数のコード、扱うデータ、与える IAM の権限はお客様の責任</strong>。</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 2. 主要ユースケース -->
             <section class="section">
-                <h2>2. 主要なユースケースとアーキテクチャパターン</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <span class="badge badge-blue">3.1 Web / SSR</span>
-                        <h3>Webアプリとサーバーサイドレンダリング</h3>
-                        <ul>
-                            <li>Node.js HTTP サーバー（Express、Hono 等）を単一コマンドでデプロイ。</li>
-                            <li>マルチリージョンエンドポイントによる最寄りリージョン自動ルーティングとアクティブ CPU 課金。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-blue">3.2 Event-Driven</span>
-                        <h3>イベント駆動型アプリケーション</h3>
-                        <ul>
-                            <li>S3 配置、DynamoDB 更新、API 呼び出し等をトリガーに自動起動。</li>
-                            <li>220以上の AWS サービス連携とトラフィックに応じた自動スケーリング。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-blue">3.3 API / Microservices</span>
-                        <h3>API バックエンドとマイクロサービス</h3>
-                        <ul>
-                            <li>REST / GraphQL API 向け。マルチ同時実行でバースト処理しコールドスタートを低減。</li>
-                            <li>下流 API や DB の応答待ち時間を課金対象から除外。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-orange">3.4 Isolation</span>
-                        <h3>分離されたコード実行</h3>
-                        <ul>
-                            <li>テナント・ユーザー・セッションごとの専用分離環境でカーネル/メモリ/状態の共有を遮断。</li>
-                            <li>3つのレベルの分離境界を選択可能。</li>
-                        </ul>
-                    </div>
-                    <div class="card card-safe">
-                        <span class="badge badge-green">3.5 Durable / AI Agents</span>
-                        <h3>AIエージェントのオーケストレーション・永続処理</h3>
-                        <ul>
-                            <li><strong>Lambda durable functions</strong> で分岐・並列・タイムアウトや数時間の長時間実行に対応。</li>
-                            <li>外部オーケストレーター不要でエージェント型 AI ループ、承認チェーン、Saga パターンに適用。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-dark">3.6 &amp; 3.7 Data / Analytics</span>
-                        <h3>リアルタイム処理・分析・ノートブック</h3>
-                        <ul>
-                            <li>Kinesis / Kafka / SQS / DynamoDB Streams 連携による1秒未満の処理。</li>
-                            <li>MicroVM によるセッション跨ぎのパッケージ・結果保持と非アクティブ時自動停止。</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. 高度なコンピュート機能と開発支援 -->
-            <section class="section">
-                <h2>3. 高度なコンピュート機能と開発支援</h2>
+                <h2>2. 主なユースケース <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-2">
                     <div class="card">
-                        <span class="badge badge-orange">Managed Instances</span>
-                        <h3>4.1 Lambda マネージドインスタンス</h3>
+                        <span class="badge badge-blue">Event-Driven</span>
+                        <h3>イベント駆動の処理</h3>
                         <ul>
-                            <li>大規模データ処理、メディアトランスコーディング、科学シミュレーション、AI 推論、バッチ向け。</li>
-                            <li>組み込みルーティング・ロードバランシング・マルチ同時実行を備えた専用 EC2 ベースキャパシティ。</li>
-                            <li>最大 <strong>32 GB メモリ / 16 vCPUs</strong>、非同期・ESM 呼び出しのタイムアウトが <strong>15分 → 90分（6倍）</strong> に拡大。</li>
+                            <li>S3 にファイルが置かれた、DynamoDB が更新された、API が呼ばれた、などをきっかけに自動で起動する。</li>
+                            <li>トラフィックに合わせて自動でスケールする。</li>
                         </ul>
                     </div>
                     <div class="card">
-                        <span class="badge badge-blue">AI Agent Setup</span>
-                        <h3>4.2 AI コーディングエージェントのセットアップ</h3>
+                        <span class="badge badge-blue">API / Microservices</span>
+                        <h3>API のバックエンドとマイクロサービス</h3>
                         <ul>
-                            <li>AI コーディングエージェントへ Lambda 構築のナレッジとガードレールを付与する手順を提供。</li>
-                            <li>設定リファレンス：<code>https://docs.aws.amazon.com/lambda/latest/dg/samples/aws-lambda-agent-setup.md</code></li>
+                            <li>REST や GraphQL の API の処理を担当する。</li>
+                            <li><span class="add">補足</span> <strong>Amazon API Gateway</strong> と組み合わせて、API として公開するのが定番。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">Web</span>
+                        <h3>Web アプリのバックエンド</h3>
+                        <ul>
+                            <li>Web アプリの処理を、サーバーを管理せずに動かす。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">Real-time Data</span>
+                        <h3>リアルタイムのデータ処理</h3>
+                        <ul>
+                            <li>Kinesis、SQS、DynamoDB Streams などから届くデータを、すぐに処理する。</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- 4. 企業における導入事例と実証成果 -->
             <section class="section">
-                <h2>4. 企業における導入事例と実証成果</h2>
+                <h2>3. 似たサービスとの見分け方 <span class="tag-in">CLF-C02 範囲</span> <span class="add">補足</span></h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 26%;">サービス</th>
+                            <th style="width: 44%;">特徴</th>
+                            <th style="width: 30%;">問題文の手がかり</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>AWS Lambda</strong></td>
+                            <td>サーバーレスで、イベントをきっかけにコードを短時間動かす</td>
+                            <td>サーバーレス、イベント駆動、実行時間で課金</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Amazon EC2</strong></td>
+                            <td>仮想サーバー。OS から自分で管理し、長時間動かし続けられる</td>
+                            <td>OS を自由に設定、長時間の処理</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AWS Fargate</strong></td>
+                            <td>サーバーを管理せずに<strong>コンテナ</strong>を動かす（ECS、EKS で使う）</td>
+                            <td>コンテナ、サーバーレス</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AWS Batch</strong></td>
+                            <td>大量のバッチのジョブを、順番待ちを管理しながら実行する</td>
+                            <td>大量のバッチジョブ、ジョブのキュー</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AWS Step Functions</strong></td>
+                            <td>複数の処理（Lambda など）の手順を、ワークフローとして組み立てる</td>
+                            <td>ワークフロー、処理の順番の制御</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="section out-scope">
+                <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+                <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。新しい機能の名前や数値は覚えなくて構いません。</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>数値</h3>
+                        <ul>
+                            <li>アクティブなお客様の数：200万以上</li>
+                            <li>月間の呼び出しの回数：18兆回以上</li>
+                            <li>ネイティブに統合された AWS のサービス：220以上</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>3つの実行のフォームファクター</h3>
+                        <ul>
+                            <li><strong>Lambda イベント関数：</strong>インフラの管理なしでコードを実行。SQS、Kafka、DynamoDB Streams などのイベントの処理向け。実行した分だけの従量課金。</li>
+                            <li><strong>Lambda Web 関数：</strong>Express、Hono、Fastify などの標準の HTTP サーバーを、コードを変えずにデプロイ。マルチ同時実行とグローバルな配信に対応。フルスタックの Web アプリ、SSR、API 向け。</li>
+                            <li><strong>Lambda MicroVM：</strong>利用者や AI が作ったコードを、VM のレベルで分離したサンドボックスで実行。起動、一時停止、再開や、セッションをまたいだ状態の保持ができる。テナントごとの分離、ノートブック、信頼できないコードの実行向け。</li>
+                            <li><strong>選び方：</strong>サンドボックスの管理を Lambda に任せるならイベント関数か Web 関数。ライフサイクルの制御、状態の保持、VM レベルの分離が必要なら MicroVM。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>新しい課金と実行の仕組み</h3>
+                        <ul>
+                            <li><strong>アクティブ CPU 課金：</strong>I/O の待ち時間（下流の API やデータベースの応答待ち）には課金されない。</li>
+                            <li>マルチ同時実行によるバースト処理とコールドスタートの低減、マルチリージョンのエンドポイントによる最寄りのリージョンへの自動ルーティング。</li>
+                            <li>分離されたコードの実行：テナント、ユーザー、セッションごとの専用の環境で、カーネル、メモリ、状態の共有を遮断。3つのレベルの分離の境界を選べる。</li>
+                            <li><strong>Lambda durable functions：</strong>分岐、並列、タイムアウト、数時間の長時間の実行に対応。外部のオーケストレーターなしで、AI エージェントのループ、承認の流れ、Saga パターンに使える。</li>
+                            <li>MicroVM を使ったノートブック：セッションをまたいでパッケージや結果を保持し、使っていないときは自動で停止。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>高度なコンピュートの機能と開発支援</h3>
+                        <ul>
+                            <li><strong>Lambda マネージドインスタンス：</strong>専用の EC2 ベースの容量で、大規模なデータ処理、メディアの変換、科学のシミュレーション、AI の推論、バッチ向け。最大 32 GB のメモリと 16 vCPU。非同期と ESM の呼び出しのタイムアウトが15分から90分（6倍）に拡大。</li>
+                            <li><strong>AI コーディングエージェントのセットアップ：</strong>AI のコーディングエージェントに、Lambda を作るための知識とガードレールを与える手順。設定のリファレンス：<code>https://docs.aws.amazon.com/lambda/latest/dg/samples/aws-lambda-agent-setup.md</code></li>
+                        </ul>
+                    </div>
+                </div>
+                <h3 style="margin-top: 20px;">導入事例</h3>
                 <table>
                     <thead>
                         <tr>
                             <th style="width: 16%;">企業名</th>
                             <th style="width: 18%;">業界</th>
-                            <th style="width: 34%;">導入背景・アーキテクチャ</th>
-                            <th style="width: 32%;">主要成果・効果</th>
+                            <th style="width: 34%;">導入の背景</th>
+                            <th style="width: 32%;">成果</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td><strong>Scania</strong></td>
-                            <td>自動車</td>
-                            <td>ハイブリッドネットワーク全体でのトラックテレメトリ処理とコネクテッドビークル拡張。</td>
-                            <td>処理レイテンシーを <strong>80% 削減</strong>。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Capital One</strong></td>
-                            <td>金融サービス</td>
-                            <td>エンタープライズプラットフォーム全体に AWS Lambda と Amazon ECS を採用。</td>
-                            <td>コスト効率、市場投入スピード、開発者体験を向上。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>ZigZa</strong></td>
-                            <td>ゲーム</td>
-                            <td>主力モバイルゲームのバックエンドに採用。</td>
-                            <td>前年比 44% 成長に対応し最大 <strong>400万同時プレイヤー</strong> へスケール、インフラコスト <strong>70% 削減</strong>。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>KTO.com</strong></td>
-                            <td>メディア &amp; エンターテインメント</td>
-                            <td>サッカーワールドカップ期間中のトラフィック急増・決済対応で Lambda と EC2 へ移行。</td>
-                            <td>顧客体験を低下させることなく大量トラフィックを無停止処理。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>LangGenius</strong></td>
-                            <td>ソフトウェア &amp; インターネット</td>
-                            <td>オープンソース LLM アプリ基盤（Dify）で自動スケーリング型プラグインサンドボックスを Lambda 実行。</td>
-                            <td>安全なマルチテナント環境下でエージェント・RAG ワークフローを分離実行。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>CyberGRX</strong></td>
-                            <td>ソフトウェア &amp; インターネット</td>
-                            <td>AWS Step Functions と Lambda を組み合わせて ML ベースのサイバーリスクモデリングを実行。</td>
-                            <td>実行時間を <strong>8日から1時間</strong> へ短縮、コンピュートコスト <strong>90% 削減</strong>。</td>
-                        </tr>
+                        <tr><td><strong>Scania</strong></td><td>自動車</td><td>ハイブリッドのネットワーク全体での、トラックのテレメトリの処理とコネクテッドカーの拡大</td><td>処理の遅延を 80% 削減</td></tr>
+                        <tr><td><strong>Capital One</strong></td><td>金融サービス</td><td>企業のプラットフォーム全体に Lambda と Amazon ECS を採用</td><td>コスト効率、市場投入のスピード、開発者の体験を向上</td></tr>
+                        <tr><td><strong>ZigZa</strong></td><td>ゲーム</td><td>主力のモバイルゲームのバックエンドに採用</td><td>前年比 44% の成長に対応し、最大 400万人の同時プレイヤーへスケール。インフラのコストを 70% 削減</td></tr>
+                        <tr><td><strong>KTO.com</strong></td><td>メディアとエンターテインメント</td><td>サッカーのワールドカップの期間中のトラフィックの急増と決済に対応するため、Lambda と EC2 へ移行</td><td>顧客の体験を落とさずに、大量のトラフィックを止まらずに処理</td></tr>
+                        <tr><td><strong>LangGenius</strong></td><td>ソフトウェアとインターネット</td><td>オープンソースの LLM アプリの基盤（Dify）で、自動でスケールするプラグインのサンドボックスを Lambda で実行</td><td>安全なマルチテナントの環境で、エージェントや RAG のワークフローを分離して実行</td></tr>
+                        <tr><td><strong>CyberGRX</strong></td><td>ソフトウェアとインターネット</td><td>AWS Step Functions と Lambda で、ML によるサイバーリスクのモデリングを実行</td><td>実行時間を 8日から1時間に短縮し、コンピュートのコストを 90% 削減</td></tr>
                     </tbody>
                 </table>
             </section>

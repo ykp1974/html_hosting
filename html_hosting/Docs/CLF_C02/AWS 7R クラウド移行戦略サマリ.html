@@ -93,15 +93,54 @@
     footer a:hover {
       text-decoration: underline;
     }
-  </style>
+  
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }
+        h2.h-in { font-size: 1.1rem; margin: 0 0 0.6rem; }
+        .out-scope { margin-bottom: 1.5rem; }
+        .out-scope > h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+        .out-scope > ul { padding-left: 1.25rem; margin: 0; }
+        .out-scope li { margin-bottom: 0.4rem; }
+    </style>
 </head>
 <body>
   <header>
     <h1>AWS 7R（クラウド移行戦略）サマリ</h1>
-    <p class="subtitle">オンプレミス等のワークロードをAWSへ移行する際の7つの基本アプローチ</p>
+    <p class="subtitle">オンプレミス等のワークロードをAWSへ移行する際の7つの基本アプローチ（CLF-C02 向けに再構成）</p>
   </header>
 
   <main>
+    <div class="scope">
+      <strong>このページの読み方</strong>
+      <ul>
+        <li>対応する試験範囲：<strong>タスク1.3（クラウドへの移行の利点と戦略）</strong>。7つの戦略の名前と意味は、<strong>ほぼすべてが試験範囲</strong>です。</li>
+        <li>試験では「ある場面がどの戦略にあたるか」を選ぶ形で問われます。下の表の「適しているケース」と「試験での手がかり」を対応づけて覚えてください。</li>
+        <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+      </ul>
+    </div>
+
+    <h2 class="h-in">1. 7つの移行戦略 <span class="tag-in">CLF-C02 範囲</span></h2>
     <table>
       <thead>
         <tr>
@@ -127,13 +166,13 @@
         <tr>
           <td><strong>リホスト</strong><br><span class="badge">Rehost</span></td>
           <td>構成を変えずそのまま移す（リフト＆シフト）</td>
-          <td>Amazon EC2、AWS Transform / AWS MGN によるサーバー移行</td>
+          <td>Amazon EC2、AWS Application Migration Service（AWS MGN）によるサーバー移行</td>
           <td>短期間・低リスクでまずクラウド化を進めたい場合</td>
         </tr>
         <tr>
           <td><strong>リロケート</strong><br><span class="badge">Relocate</span></td>
           <td>仮想化基盤やコンテナ基盤ごと移す</td>
-          <td>VMware環境やKubernetesのクラウド基盤への一括移管（Amazon EKS 等）</td>
+          <td>VMware環境やKubernetesのクラウド基盤への一括移管（Amazon EKS 等）。<span class="add">補足</span> 代表例は VMware Cloud on AWS</td>
           <td>アプリや運用手順を変えず、インフラ基盤単位で移したい場合</td>
         </tr>
         <tr>
@@ -158,10 +197,33 @@
     </table>
 
     <section class="tips">
-      <h2>選定の基本ポイント</h2>
+      <h2>選定の基本ポイント <span class="tag-in">CLF-C02 範囲</span></h2>
       <ul>
         <li><strong>先に「やめる・残す」を仕分ける：</strong>リタイア／リテインを最初に切り分けると移行対象が明確になります。</li>
         <li><strong>大規模移行は段階的に進める：</strong>最初からリファクタリングを多用するとリスクが高いため、まずはリホスト・リロケート・リプラットフォームで移行し、移行後にモダナイズする進め方が推奨されます。</li>
+      </ul>
+    </section>
+
+    <section class="tips">
+      <h2>試験での手がかり <span class="tag-in">CLF-C02 範囲</span> <span class="add">補足</span></h2>
+      <ul>
+        <li>「そのまま」「リフトアンドシフト」「手を加えない」→ <strong>リホスト</strong></li>
+        <li>「コードは変えずに、DB をマネージドサービスへ」「一部だけ最適化」→ <strong>リプラットフォーム</strong></li>
+        <li>「SaaS に乗り換え」「別製品に買い替え」→ <strong>リパーチェス</strong></li>
+        <li>「マイクロサービス化」「サーバーレス化」「作り直す」→ <strong>リファクタリング</strong></li>
+        <li>「誰も使っていない」「廃止」→ <strong>リタイア</strong>　／　「今は動かせない」「当面残す」→ <strong>リテイン</strong></li>
+        <li>「VMware の環境ごと」「仮想化の基盤ごと」→ <strong>リロケート</strong></li>
+        <li>移行で使う代表的なサービス：サーバーをそのまま移す <strong>AWS MGN</strong>、データベースを移す <strong>AWS DMS</strong>、データベースの種類を変えるときのスキーマの変換 <strong>AWS SCT</strong>。</li>
+      </ul>
+    </section>
+
+    <section class="out-scope">
+      <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+      <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。</p>
+      <ul>
+        <li><strong>AWS Transform：</strong>元の表ではリホストの手段として AWS MGN と並べて載っていました。エージェント型の AI で移行とモダナイズを自動化する新しいサービスで、CLF-C02 の対象サービスには含まれていないと考えられます（受験前に公式の試験ガイドで確認してください）。</li>
+        <li>各戦略の具体的な進め方の細部（Kubernetes の基盤の移し方、OS の刷新の手順など）。試験では、戦略の名前と意味の対応がわかれば十分です。</li>
+        <li>移行のプロジェクトの計画の立て方（ウェーブの計画など）。これは AWS 規範ガイダンスや Black Belt の資料で扱われる実務の内容です。</li>
       </ul>
     </section>
   </main>

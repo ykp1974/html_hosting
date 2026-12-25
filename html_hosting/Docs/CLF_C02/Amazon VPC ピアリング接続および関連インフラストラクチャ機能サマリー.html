@@ -224,13 +224,37 @@
             header h1 { font-size: 1.45rem; }
             table { display: block; overflow-x: auto; }
         }
+    
+        /* ===== CLF-C02 仕分け用（追加） ===== */
+        .scope { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 8px; padding: 14px 18px; font-size: 0.9rem; margin-bottom: 28px; }
+        .scope ul { padding-left: 18px; margin-top: 6px; }
+        .scope li { margin-bottom: 4px; }
+        .tag-in, .tag-out { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+        .tag-in { background: #dcfce7; color: #15803d; }
+        .tag-out { background: #e5e7eb; color: #4b5563; }
+        .add { font-size: 0.7rem; font-weight: 700; background: #e0f2fe; color: #0369a1; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .card-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #15803d; }
+        .card-safe h3 { color: #15803d; }
+        .point { background: #f0fdf4; border-left: 5px solid #15803d; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.92rem; margin-top: 14px; }
+        .point ul { padding-left: 18px; }
+        .point li { margin-bottom: 4px; }
+        .out-scope { border: 2px dashed #9ca3af; background: #f9fafb; border-radius: 12px; padding: 24px 26px; }
+        .out-scope > h2 { border-left-color: #9ca3af; color: #4b5563; }
+        .out-scope .lead { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+        .out-scope h3 { color: #4b5563; }
+        .out-scope .card { background: #ffffff; }
+        .out-scope ul { font-size: 0.9rem; }
+        .out-scope table { font-size: 0.86rem; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>Amazon VPC ピアリング接続および関連インフラストラクチャ機能</h1>
-            <p>ブリーフィング・ドキュメント サマリー（アーキテクチャ・ユースケース・VPCエコシステム・プライバシー管理）</p>
+            <p>CLF-C02 向けに再構成（試験で押さえる内容 → 範囲外の参考情報の順）</p>
         </header>
 
         <main>
@@ -238,152 +262,167 @@
                 元情報（AWS公式ドキュメント）：VPC ピアリング接続 - Amazon Virtual Private Cloud
             </a>
 
-            <!-- エグゼクティブ・サマリー -->
+            <div class="scope">
+                <strong>このページの読み方</strong>
+                <ul>
+                    <li>対応する試験範囲：主に<strong>タスク3.5（ネットワークサービス）</strong>。セキュリティグループとネットワーク ACL は<strong>タスク2.2</strong>にも関係します。</li>
+                    <li><span class="tag-in">CLF-C02 範囲</span> の節を先に読み、最後の <span class="tag-out">CLF-C02 の範囲外</span> の枠は参考程度で構いません。</li>
+                    <li><span class="add">補足</span> は元ページにない内容です。試験で問われる見分け方を理解するために足しました。</li>
+                </ul>
+            </div>
+
             <section class="section">
-                <h2>エグゼクティブ・サマリー</h2>
+                <h2>1. VPC ピアリングの要点 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="summary-box">
-                    <p><strong>VPC ピアリング接続</strong>は、AWSインフラストラクチャ内の2つのVPC間で安全かつ直接的なプライベート通信を可能にするネットワーク機能です。追加の物理ハードウェアやVPNゲートウェイを必要とせず、単一障害点や帯域幅のボトルネックを排除した高パフォーマンスな通信を実現します。</p>
-                    <ul>
-                        <li><strong>プライベート通信の保証：</strong>すべてのトラフィックはAWSネットワーク内に留まり、パブリックインターネットを経由しない。</li>
-                        <li><strong>アーキテクチャの簡素化：</strong>ゲートウェイ、Site-to-Site VPN、追加の物理ハードウェアが不要。</li>
-                        <li><strong>柔軟な接続範囲：</strong>同一アカウント内、異なるAWSアカウント間、異なるAWSリージョン間の接続に対応。</li>
-                        <li><strong>広範なユースケース：</strong>多層アプリ通信、チーム間リソース共有、ハイブリッドクラウド構成に対応。</li>
+                    <p><strong>VPC ピアリング接続</strong>は、<strong>2つの VPC</strong> を直接つないで、プライベートな IP アドレスで通信できるようにする機能です。つないだ VPC のリソース同士は、同じネットワークの中にあるかのように通信できます。</p>
+                    <ul style="margin-top: 10px; padding-left: 18px;">
+                        <li><strong>インターネットを通らない：</strong>通信はすべて AWS のネットワークの中にとどまる。</li>
+                        <li><strong>追加の機器がいらない：</strong>ゲートウェイ、Site-to-Site VPN、物理的なハードウェアは不要。単一障害点や帯域のボトルネックもない。</li>
+                        <li><strong>つなげる範囲：</strong>同じアカウントの VPC 同士、別の AWS アカウントの VPC、別のリージョンの VPC。</li>
+                        <li><span class="add">補足</span> <strong>推移的ではない：</strong>A と B、B と C をつないでも、A と C は通信できない。多くの VPC をまとめてつなぐなら <strong>Transit Gateway</strong> を使う。</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 1. 技術的詳細とアーキテクチャ -->
             <section class="section">
-                <h2>1. VPC ピアリング接続の技術的詳細とアーキテクチャ</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <span class="badge badge-blue">Concept</span>
-                        <h3>基本概念</h3>
-                        <p style="font-size: 0.92rem;">2つのVPC間でプライベートなトラフィックのルーティングを可能にする接続。接続されたVPC内のリソースは、相互に同一ネットワーク内にあるかのように直接通信可能。</p>
-                    </div>
-                    <div class="card card-safe">
-                        <span class="badge badge-green">Strengths</span>
-                        <h3>設計上の特長</h3>
-                        <ul>
-                            <li><strong>追加コンポーネント不要：</strong>ゲートウェイ、VPN、物理ハードウェアが不要。</li>
-                            <li><strong>障害点・ボトルネック排除：</strong>既存AWSインフラ上で直接通信するため高帯域・高可用性。</li>
-                            <li><strong>完全プライベート：</strong>常にAWS内部ネットワークを通過し高いセキュリティを保持。</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <span class="badge badge-orange">Scalability</span>
-                        <h3>接続可能なトポロジー</h3>
-                        <ul>
-                            <li>同一AWSアカウント内のVPC間接続</li>
-                            <li>別AWSアカウント所有のVPCとの接続</li>
-                            <li>異なるAWSリージョン間のVPC接続</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. 主なユースケース -->
-            <section class="section">
-                <h2>2. 主なユースケース</h2>
+                <h2>2. 主なユースケース <span class="tag-in">CLF-C02 範囲</span></h2>
                 <div class="grid-3">
                     <div class="card">
                         <span class="badge badge-dark">Multi-Tier</span>
-                        <h3>多層アプリケーション通信</h3>
-                        <p style="font-size: 0.92rem;">ウェブサーバー層とデータベースサーバー層など、異なるVPCに分散されたコンポーネント間で安全な直接通信を確立。</p>
+                        <h3>多層のアプリの通信</h3>
+                        <p style="font-size: 0.92rem;">Web サーバーとデータベースサーバーなど、別々の VPC に分かれた部品の間を、安全に直接つなぐ。</p>
                     </div>
                     <div class="card">
                         <span class="badge badge-dark">Sharing</span>
-                        <h3>組織・チーム間のリソース共有</h3>
-                        <p style="font-size: 0.92rem;">複数のチームやビジネスユニットが所有する個別のVPCやアカウントを相互接続し、シームレスなリソース共有を促進。</p>
+                        <h3>チームや部門の間のリソース共有</h3>
+                        <p style="font-size: 0.92rem;">チームや部門ごとに分かれた VPC やアカウントをつないで、リソースを共有する。</p>
                     </div>
                     <div class="card">
                         <span class="badge badge-dark">Hybrid Cloud</span>
-                        <h3>ハイブリッドクラウド構成</h3>
-                        <p style="font-size: 0.92rem;">オンプレミスネットワークをAWS VPCに接続する環境において、VPCピアリングを組み合わせて包括的な構成を実現。</p>
+                        <h3>ハイブリッドクラウド</h3>
+                        <p style="font-size: 0.92rem;">オンプレミスのネットワークを VPC につないだ環境で、VPC ピアリングも組み合わせて全体を構成する。</p>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. Amazon VPC エコシステム -->
             <section class="section">
-                <h2>3. Amazon VPC エコシステムおよび関連機能の全容</h2>
+                <h2>3. VPC の主な構成要素 <span class="tag-in">CLF-C02 範囲</span></h2>
                 <table>
                     <thead>
                         <tr>
-                            <th style="width: 24%;">カテゴリ</th>
-                            <th style="width: 30%;">主要機能・コンポーネント</th>
-                            <th style="width: 46%;">概要・役割</th>
+                            <th style="width: 28%;">構成要素</th>
+                            <th style="width: 72%;">役割</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>IP アドレス指定</strong></td>
-                            <td>CIDRブロック、マネージドプレフィックスリスト</td>
-                            <td>IPv4/IPv6アドレス割り当て、AWS IPアドレス範囲管理、顧客・AWS管理プレフィックスリストの共有。</td>
+                            <td><strong>サブネット</strong> <span class="add">補足</span></td>
+                            <td>VPC の中を区切ったネットワーク。インターネットゲートウェイへの経路があるのが<strong>パブリックサブネット</strong>、ないのが<strong>プライベートサブネット</strong>。</td>
                         </tr>
                         <tr>
-                            <td><strong>サブネット＆ルーティング</strong></td>
-                            <td>ルートテーブル、Route Server、ミドルボックスルーティング</td>
-                            <td>サブネット/ゲートウェイルートテーブル、BGP動的ルーティング（Route Server）、セキュリティアプライアンスへのリダイレクト。</td>
+                            <td><strong>ルートテーブル</strong></td>
+                            <td>サブネットからの通信を、どこへ送るかを決める。</td>
                         </tr>
                         <tr>
-                            <td><strong>外部・接続コンポーネント</strong></td>
-                            <td>インターネットゲートウェイ、NATゲートウェイ/インスタンス、Transit Gateway</td>
-                            <td>パブリック接続、プライベートサブネットからのアウトバウンド通信（NAT）、複数VPC・オンプレミス接続の集約。</td>
+                            <td><strong>インターネットゲートウェイ</strong></td>
+                            <td>VPC とインターネットをつなぐ出入口。</td>
                         </tr>
                         <tr>
-                            <td><strong>セキュリティ・保護</strong></td>
-                            <td>セキュリティグループ、ネットワークACL、VPC BPA</td>
-                            <td>ステートフル/ステートレスなトラフィックフィルタリング、AWS Organizations経由のSG共有、パブリックアクセスブロック。</td>
+                            <td><strong>NAT ゲートウェイ</strong></td>
+                            <td>プライベートサブネットから外への通信だけを通す。外から始まる接続は受け付けない。</td>
                         </tr>
                         <tr>
-                            <td><strong>モニタリング・分析</strong></td>
-                            <td>VPCフローログ、CloudWatch</td>
-                            <td>IPトラフィック収集（S3、CloudWatch Logs、Firehose発行、Athenaクエリ）、ネットワークコスト配分・使用状況レポート。</td>
+                            <td><strong>Transit Gateway</strong></td>
+                            <td>多くの VPC とオンプレミスのネットワークを、中央のハブでまとめてつなぐ。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>セキュリティグループ</strong></td>
+                            <td>インスタンス単位の通信の制御。許可のルールだけを作れる。戻りの通信は自動で許可される（<strong>ステートフル</strong>）。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ネットワーク ACL</strong></td>
+                            <td>サブネット単位の通信の制御。許可と拒否の両方を作れる。行きと帰りを別々に評価する（<strong>ステートレス</strong>）。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VPC フローログ</strong></td>
+                            <td>VPC の中の IP の通信の記録を集める。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VPC エンドポイント</strong> <span class="add">補足</span></td>
+                            <td>インターネットを通らずに、VPC から S3 などの AWS のサービスへ接続する。</td>
                         </tr>
                     </tbody>
                 </table>
             </section>
 
-            <!-- 4. Cookie設定とプライバシー管理 -->
             <section class="section">
-                <h2>4. WebサイトにおけるCookie設定とプライバシー管理</h2>
-                <div class="ref-note">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th style="width: 24%;">Cookie分類</th>
-                                <th style="width: 54%;">概要と目的</th>
-                                <th style="width: 22%;">制御・無効化</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Essential（必須）</strong></td>
-                                <td>サイト・サービス提供（サインイン、プライバシー設定、フォーム入力等）に不可欠。</td>
-                                <td>不可</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Performance（パフォーマンス）</strong></td>
-                                <td>サイト利用に関する匿名統計情報を収集し、パフォーマンス改善に利用（サードパーティによる独自目的利用は禁止）。</td>
-                                <td>拒否・カスタマイズ可</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Functional（機能性）</strong></td>
-                                <td>有用な機能の提供、ユーザー嗜好の記憶、関連コンテンツの表示。</td>
-                                <td>選択可（一部機能制限の可能性）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Advertising（広告）</strong></td>
-                                <td>広告パートナーによる、関連性の高いマーケティングコンテンツ配信。</td>
-                                <td>無効化可</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <ul>
-                        <li><strong>クロスコンテキスト行動広告の無効化：</strong>1つのサイト/アプリのデータを用いて別会社のプロパティで広告を行う手法。Web画面上の設定（「許可しない」の選択）またはEメールフォーム申請で無効化可能。</li>
-                        <li><strong>設定エラー時の動作：</strong>システムエラー等でCookie設定が保存できない場合、保護のため自動的に「不可欠なCookie（Essential）」のみを有効化して処理を確定。</li>
-                    </ul>
+                <h2>4. ネットワークをつなぐ方法の見分け方 <span class="tag-in">CLF-C02 範囲</span> <span class="add">補足</span></h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 26%;">方法</th>
+                            <th style="width: 40%;">何と何をつなぐか</th>
+                            <th style="width: 34%;">問題文の手がかり</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>VPC ピアリング</strong></td>
+                            <td>VPC と VPC を1対1で</td>
+                            <td>2つの VPC、別アカウント、別リージョン</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transit Gateway</strong></td>
+                            <td>多くの VPC とオンプレミスをハブで</td>
+                            <td>数十の VPC、ハブ、管理をシンプルに</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Site-to-Site VPN</strong></td>
+                            <td>オンプレミスと VPC を、インターネット経由の暗号化した通信路で</td>
+                            <td>すぐに用意、既存のインターネット回線、暗号化</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Direct Connect</strong></td>
+                            <td>オンプレミスと AWS を専用線で</td>
+                            <td>専用線、安定した帯域、インターネットを通らない</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="section out-scope">
+                <h2>CLF-C02 の範囲外（参考） <span class="tag-out">深入り不要</span></h2>
+                <p class="lead">元ページに載っていますが、CLF-C02 では問われない、または優先度が低いと判断した内容です。ネットワークの設計の細部は、アソシエイト以上の試験の範囲です。</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>IP アドレスとルーティングの細部</h3>
+                        <ul>
+                            <li>CIDR ブロック、IPv4 / IPv6 のアドレスの割り当て、AWS の IP アドレスの範囲の管理</li>
+                            <li>マネージドプレフィックスリスト（お客様が管理するもの、AWS が管理するもの、その共有）</li>
+                            <li>ゲートウェイのルートテーブル、Route Server（BGP による動的なルーティング）</li>
+                            <li>ミドルボックスルーティング（セキュリティのアプライアンスへの転送）</li>
+                            <li>NAT インスタンス（NAT ゲートウェイの古い代わりの方法）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>セキュリティと監視の細部</h3>
+                        <ul>
+                            <li>AWS Organizations を使ったセキュリティグループの共有</li>
+                            <li>VPC のパブリックアクセスのブロック（VPC BPA）</li>
+                            <li>フローログの出力先（S3、CloudWatch Logs、Firehose）と、Athena での問い合わせ</li>
+                            <li>ネットワークのコストの配分と、使用状況のレポート</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>AWS の Web サイトの Cookie 設定（AWS のサービスとは無関係）</h3>
+                        <ul>
+                            <li>必須（Essential）：サインイン、プライバシー設定、フォームの入力などに必要。無効にできない。</li>
+                            <li>パフォーマンス：匿名の統計を集めて改善に使う（第三者が独自の目的で使うことは禁止）。拒否できる。</li>
+                            <li>機能性：便利な機能、好みの記憶、関連するコンテンツの表示。選べる（拒否すると一部の機能が使えないことがある）。</li>
+                            <li>広告：広告パートナーによる関連性の高い広告。無効にできる。</li>
+                            <li>クロスコンテキスト行動広告は、画面の設定かメールのフォームで無効にできる。設定が保存できないときは、必須の Cookie だけが有効になる。</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
         </main>
