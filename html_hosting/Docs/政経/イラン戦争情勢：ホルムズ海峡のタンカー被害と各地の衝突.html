@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>イラン戦争情勢：ホルムズ海峡のタンカー被害と各地の衝突 分析報告書</title>
+    <style>
+        :root {
+            --primary-color: #991b1b;
+            --dark-color: #1e1b4b;
+            --accent-red: #ef4444;
+            --accent-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #fef2f2;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .summary-box strong {
+            color: var(--primary-color);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--dark-color);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--primary-color);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+
+        /* グリッドカード */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Iran war live: Houthi drones target Riyadh; 4 tankers ablaze in Hormuz</h1>
+        <p>〜 アルジャジーラ ライブブログ記事の分析報告書 〜</p>
+        <a href="https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz" class="source-link" target="_blank">
+            元記事を読む（Al Jazeera）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        本記事は、ホルムズ海峡周辺でのタンカー火災や海上地雷を巡るイランと米国の対立、サウジアラビアへのフーシ派によるドローン・ミサイル攻撃、および関連する中東情勢の2026年12月24日時点のライブ更新情報を伝えています。
+    </div>
+
+    <div class="section-title">1. ホルムズ海峡および周辺の海域情勢</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>主体・事象</th>
+                    <th>詳細・主張</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>イラン軍・革命防衛隊（IRGC）の発表</strong></td>
+                    <td>東部ホルムズ海峡などで、海上地雷の接触によりタンカーが複数火災に見舞われたと主張。また、米国のMQ-9ドローンなどを撃墜したと発表。</td>
+                </tr>
+                <tr>
+                    <td><strong>米国側の見解</strong></td>
+                    <td>スコット・ベッセント米国財務長官は、タンカーが地雷に触れたというIRGC側の主張を「嘘」と非難し、海峡はIRGCを除いて開かれていると主張。</td>
+                </tr>
+                <tr>
+                    <td><strong>オマーン沖等の被害</strong></td>
+                    <td>オマーンのシンラス付近でインド人乗組員13人を乗せたオイルタンカーが攻撃を受け、インド人3人が負傷、2人が行方不明。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 各地域の主要な動向と攻撃</div>
+    <div class="grid-3">
+        <div class="card">
+            <h3>サウジアラビア・湾岸</h3>
+            <p>サウジアラビア軍は、首都リヤドへ向かうフーシ派のドローン複数機および弾道ミサイルを迎撃したと発表。フーシ派はリヤドの発電所や紅海の港湾都市ヤンブーの製油所への攻撃を主張している。</p>
+        </div>
+        <div class="card">
+            <h3>イラク</h3>
+            <p>バグダッド南部（ジュルフ・アル・サハル付近など）でイラン系武装組織カタイブ・ヒズボラの車両に関連する爆発が発生し、6人が死亡したと報じられている。イラクのシーア派指導者ムクタダ・サルド氏は、イランに対し近隣諸国やイラク船籍への攻撃を停止するよう求めている。</p>
+        </div>
+        <div class="card">
+            <h3>米国の立場・トランプ大統領の発言</h3>
+            <p>ドナルド・トランプ米大統領は、イランとの戦争コストはベネズエラの石油輸出管理による利益によって相殺されていると述べ、イランに対し「より良く振る舞わなければ長くは持たない」と警告した。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 結論・今後の注目点</div>
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            ホルムズ海峡における船舶の安全確保や海上地雷の責任を巡る米イラン間の非難の応酬が続いており、サウジアラビアやイラクを含めた地域全体の緊張が継続しています。今後は、海上の安全保障体制や各国の軍事・外交的対応がどのように推移するか不安視されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
