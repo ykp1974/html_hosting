@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Lambda 概要と主要機能サマリー</title>
+    <style>
+        :root {
+            --aws-dark: #232f3e;
+            --aws-orange: #ff9900;
+            --aws-blue: #0073bb;
+            --safe-green: #15803d;
+            --safe-bg: #f0fdf4;
+            --safe-border: #bbf7d0;
+            --bg-light: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(35, 47, 62, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--aws-dark) 0%, #37475a 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+            border-bottom: 5px solid var(--aws-orange);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        main {
+            padding: 36px 40px;
+        }
+
+        .source-link {
+            display: block;
+            margin-bottom: 28px;
+            padding: 14px 18px;
+            background: #f0f9ff;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 6px;
+            text-decoration: none;
+            color: #0369a1;
+            font-weight: 600;
+            font-size: 0.94rem;
+            word-break: break-all;
+        }
+
+        .source-link:hover {
+            background: #e0f2fe;
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 38px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--aws-dark);
+            border-left: 5px solid var(--aws-orange);
+            padding-left: 12px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            color: var(--aws-blue);
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.96rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .kpi-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--aws-dark);
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .card ul {
+            padding-left: 18px;
+            font-size: 0.92rem;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .card-safe {
+            background: var(--safe-bg);
+            border: 1px solid var(--safe-border);
+            border-left: 5px solid var(--safe-green);
+        }
+
+        .card-safe h3 {
+            color: var(--safe-green);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--aws-dark);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f9fafb;
+        }
+
+        code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.85em;
+            word-break: break-all;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .badge-orange { background: #ffedd5; color: #c2410c; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-dark { background: #e2e8f0; color: #1e293b; }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            header, main { padding: 24px 20px; }
+            header h1 { font-size: 1.45rem; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AWS Lambda 概要と主要機能</h1>
+            <p>ブリーフィング・ドキュメント サマリー（基本指標・3つの実行フォームファクター・ユースケース・拡張機能・導入事例）</p>
+        </header>
+
+        <main>
+            <a href="https://aws.amazon.com/jp/lambda/" class="source-link" target="_blank" rel="noopener noreferrer">
+                情報源（AWS Lambda 公式ページ）：https://aws.amazon.com/jp/lambda/
+            </a>
+
+            <!-- エグゼクティブ・サマリー -->
+            <section class="section">
+                <h2>エグゼクティブ・サマリー</h2>
+                <div class="summary-box">
+                    <p><strong>AWS Lambda</strong> は、インフラストラクチャ管理ゼロであらゆる規模のコードを実行できるサーバーレスコンピューティングサービスです。3つの実行フォームファクター、I/O待機時間に課金しない「アクティブ CPU 課金」、長時間実行・高負荷向け拡張機能により、コスト効率と高速開発を両立します。</p>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-value">200万以上</div>
+                            <div class="kpi-label">アクティブカスタマー数</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value">18兆回以上</div>
+                            <div class="kpi-label">月間呼び出し回数（18T+）</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value">220以上</div>
+                            <div class="kpi-label">ネイティブ統合 AWS サービス</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value">32GB / 16vCPU</div>
+                            <div class="kpi-label">Lambda マネージドインスタンス上限</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value">最大90分（6倍）</div>
+                            <div class="kpi-label">非同期・ESM タイムアウト拡張</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. 3つの実行フォームファクター -->
+            <section class="section">
+                <h2>1. 3つの実行フォームファクター比較と選択指針</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 18%;">フォームファクター</th>
+                            <th style="width: 34%;">特徴と主なメリット</th>
+                            <th style="width: 26%;">最適なワークロード・適用場面</th>
+                            <th style="width: 22%;">課金・プログラミングモデル</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Lambda イベント関数</strong></td>
+                            <td>インフラ管理ゼロでコードを実行。220以上のAWSサービスとネイティブ統合。</td>
+                            <td>SQS、Kafka、DynamoDB Streams などのイベント処理、個別リクエスト処理。</td>
+                            <td>実行された分だけ支払う従量課金。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lambda Web 関数</strong></td>
+                            <td>Express、Hono、Fastify 等の標準 HTTP サーバーをコード変更なしでデプロイ可能。マルチ同時実行とグローバル配信に対応。</td>
+                            <td>フルスタック Web アプリ、SSR、REST / GraphQL API バックエンド。</td>
+                            <td><strong>アクティブ CPU 課金</strong>（I/O 待機時間には課金されない）。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lambda MicroVM</strong></td>
+                            <td>ユーザー/AI生成コードを VM レベルで分離したサンドボックスで実行。起動・一時停止・再開やセッション間状態保持が可能。</td>
+                            <td>テナント/セッションごとの完全分離、データ分析、ノートブック、信頼できないコード実行。</td>
+                            <td>アイドル時は自動一時停止しアクティブ使用のみ課金。ライフサイクルを自身で制御。</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="card card-safe" style="margin-top: 16px;">
+                    <span class="badge badge-green">Selection Guide</span>
+                    <h3>フォームファクター選択の指針</h3>
+                    <ul>
+                        <li>サンドボックス管理を Lambda に任せコードのみを管理する場合は <strong>イベント関数</strong> または <strong>Web 関数</strong> を選択。</li>
+                        <li>ライフサイクル制御、セッション間状態保持、未検証コードへの VM レベル分離が必要な場合は <strong>MicroVM</strong> を選択。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2. 主要ユースケース -->
+            <section class="section">
+                <h2>2. 主要なユースケースとアーキテクチャパターン</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="badge badge-blue">3.1 Web / SSR</span>
+                        <h3>Webアプリとサーバーサイドレンダリング</h3>
+                        <ul>
+                            <li>Node.js HTTP サーバー（Express、Hono 等）を単一コマンドでデプロイ。</li>
+                            <li>マルチリージョンエンドポイントによる最寄りリージョン自動ルーティングとアクティブ CPU 課金。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">3.2 Event-Driven</span>
+                        <h3>イベント駆動型アプリケーション</h3>
+                        <ul>
+                            <li>S3 配置、DynamoDB 更新、API 呼び出し等をトリガーに自動起動。</li>
+                            <li>220以上の AWS サービス連携とトラフィックに応じた自動スケーリング。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">3.3 API / Microservices</span>
+                        <h3>API バックエンドとマイクロサービス</h3>
+                        <ul>
+                            <li>REST / GraphQL API 向け。マルチ同時実行でバースト処理しコールドスタートを低減。</li>
+                            <li>下流 API や DB の応答待ち時間を課金対象から除外。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-orange">3.4 Isolation</span>
+                        <h3>分離されたコード実行</h3>
+                        <ul>
+                            <li>テナント・ユーザー・セッションごとの専用分離環境でカーネル/メモリ/状態の共有を遮断。</li>
+                            <li>3つのレベルの分離境界を選択可能。</li>
+                        </ul>
+                    </div>
+                    <div class="card card-safe">
+                        <span class="badge badge-green">3.5 Durable / AI Agents</span>
+                        <h3>AIエージェントのオーケストレーション・永続処理</h3>
+                        <ul>
+                            <li><strong>Lambda durable functions</strong> で分岐・並列・タイムアウトや数時間の長時間実行に対応。</li>
+                            <li>外部オーケストレーター不要でエージェント型 AI ループ、承認チェーン、Saga パターンに適用。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-dark">3.6 &amp; 3.7 Data / Analytics</span>
+                        <h3>リアルタイム処理・分析・ノートブック</h3>
+                        <ul>
+                            <li>Kinesis / Kafka / SQS / DynamoDB Streams 連携による1秒未満の処理。</li>
+                            <li>MicroVM によるセッション跨ぎのパッケージ・結果保持と非アクティブ時自動停止。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 高度なコンピュート機能と開発支援 -->
+            <section class="section">
+                <h2>3. 高度なコンピュート機能と開発支援</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="badge badge-orange">Managed Instances</span>
+                        <h3>4.1 Lambda マネージドインスタンス</h3>
+                        <ul>
+                            <li>大規模データ処理、メディアトランスコーディング、科学シミュレーション、AI 推論、バッチ向け。</li>
+                            <li>組み込みルーティング・ロードバランシング・マルチ同時実行を備えた専用 EC2 ベースキャパシティ。</li>
+                            <li>最大 <strong>32 GB メモリ / 16 vCPUs</strong>、非同期・ESM 呼び出しのタイムアウトが <strong>15分 → 90分（6倍）</strong> に拡大。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-blue">AI Agent Setup</span>
+                        <h3>4.2 AI コーディングエージェントのセットアップ</h3>
+                        <ul>
+                            <li>AI コーディングエージェントへ Lambda 構築のナレッジとガードレールを付与する手順を提供。</li>
+                            <li>設定リファレンス：<code>https://docs.aws.amazon.com/lambda/latest/dg/samples/aws-lambda-agent-setup.md</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 企業における導入事例と実証成果 -->
+            <section class="section">
+                <h2>4. 企業における導入事例と実証成果</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 16%;">企業名</th>
+                            <th style="width: 18%;">業界</th>
+                            <th style="width: 34%;">導入背景・アーキテクチャ</th>
+                            <th style="width: 32%;">主要成果・効果</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Scania</strong></td>
+                            <td>自動車</td>
+                            <td>ハイブリッドネットワーク全体でのトラックテレメトリ処理とコネクテッドビークル拡張。</td>
+                            <td>処理レイテンシーを <strong>80% 削減</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capital One</strong></td>
+                            <td>金融サービス</td>
+                            <td>エンタープライズプラットフォーム全体に AWS Lambda と Amazon ECS を採用。</td>
+                            <td>コスト効率、市場投入スピード、開発者体験を向上。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ZigZa</strong></td>
+                            <td>ゲーム</td>
+                            <td>主力モバイルゲームのバックエンドに採用。</td>
+                            <td>前年比 44% 成長に対応し最大 <strong>400万同時プレイヤー</strong> へスケール、インフラコスト <strong>70% 削減</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>KTO.com</strong></td>
+                            <td>メディア &amp; エンターテインメント</td>
+                            <td>サッカーワールドカップ期間中のトラフィック急増・決済対応で Lambda と EC2 へ移行。</td>
+                            <td>顧客体験を低下させることなく大量トラフィックを無停止処理。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LangGenius</strong></td>
+                            <td>ソフトウェア &amp; インターネット</td>
+                            <td>オープンソース LLM アプリ基盤（Dify）で自動スケーリング型プラグインサンドボックスを Lambda 実行。</td>
+                            <td>安全なマルチテナント環境下でエージェント・RAG ワークフローを分離実行。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CyberGRX</strong></td>
+                            <td>ソフトウェア &amp; インターネット</td>
+                            <td>AWS Step Functions と Lambda を組み合わせて ML ベースのサイバーリスクモデリングを実行。</td>
+                            <td>実行時間を <strong>8日から1時間</strong> へ短縮、コンピュートコスト <strong>90% 削減</strong>。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
