@@ -423,5 +423,12 @@
     "processed": 3,
     "failed": 0,
     "failures": []
+  },
+  {
+    "runAt": "2026-12-25T23:49:21.035Z",
+    "pending": 2,
+    "processed": 2,
+    "failed": 0,
+    "failures": []
   }
 ]

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1兆ドル超えの米国ホリデー商戦の背景と実態</title>
+    <style>
+        :root {
+            --win-blue: #1d4ed8;
+            --win-dark: #0f172a;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--win-dark), var(--win-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--win-blue);
+            border-color: var(--win-blue);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--win-blue);
+        }
+
+        .summary-box strong {
+            color: var(--win-blue);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--win-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--win-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--win-dark);
+            font-weight: bold;
+        }
+
+        /* グリッド */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        /* 効果一覧 */
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--win-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>What’s behind the $1 trillion US holiday shopping spree?</h1>
+        <p>〜 2026年米国ホリデー商戦における記録的消費の背景と分析報告書 〜</p>
+        <a href="https://www.aljazeera.com/economy/2026/12/24/whats-behind-the-record-1-trillion-us-holiday-shopping-spree" class="source-link" target="_blank">
+            Al Jazeera 記事元リンク
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        持続的なインフレや生活費の高騰に関する懸念があるにもかかわらず、2026年の米国ホリデーシーズンの支出は過去最高の1兆0100億ドル規模に達する見込みです。Visaの予測ではピーク期間中の売上高が5%増え、インフレ調整後でも小売売上高は1.7%増加しています。しかしその一方で、低所得層や若年層における貯蓄の取り崩しや高金利クレジットへの依存、家賃支払いの遅延といった深刻な家計のひっ迫も浮き彫りになっています。
+    </div>
+
+    <div class="section-title">1. 消費の規模と実態データ</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>調査機関・指標</th>
+                    <th>数値・内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>総支出額予測</strong></td>
+                    <td>全米小売業連盟（NRF）およびVisaの予測により、記録的な1兆0100億ドルに到達。</td>
+                </tr>
+                <tr>
+                    <td><strong>平均的なギフト支出</strong></td>
+                    <td>Gallup調査によると、平均的なアメリカ人は特別食や旅行を除いたギフト代だけで1,000ドル以上を支出。</td>
+                </tr>
+                <tr>
+                    <td><strong>売上高の伸び</strong></td>
+                    <td>2026年シーズンの最初の7週間は前年同期比で5%増（2025年は2.5%増）。インフレ調整後の小売売上高も1.7%増（前年は0.3%増）。</td>
+                </tr>
+                <tr>
+                    <td><strong>ガソリン価格の影響</strong></td>
+                    <td>11月以降のガソリン価格の下落により、消費者が自由裁量支出を増やすことが可能になった。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 主要な論点：誰が何を買っており、何が支えているか</div>
+    <div class="grid-3">
+        <div class="card c-orange">
+            <h3>若い世代が牽引する買い物動向</h3>
+            <p>Gen Z（18〜29歳）とミレニアル世代（30〜45歳）が初めてホリデー総支出の半分を占める。Gen Zは平均支出が50%以上増加すると予想。一方、年配世代の予算は減少。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>テクノロジーとAIの影響</h3>
+            <p>検索エンジン、ソーシャルメディア、生成AIの3つのツールを組み合わせて使用する消費者は、そうでない消費者と比較して約150%多く支出している。</p>
+        </div>
+        <div class="card c-red">
+            <h3>家計への負担と債務の発生</h3>
+            <p>LendingTree調査によると、アメリカ人はホリデーのために平均1,240ドルの負債を抱える見込み。Accredited Debt Reliefの調査では、Gen Zの約半数がホリデー支出のために住宅ローンの支払いを遅らせる・見送る事態が発生。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 結論・今後の注目点</div>
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            記録的なホリデー商戦の数字の裏では、第4四半期の消費者支出の年間成長率が約2%にとどまっており、第2・第3四半期の約4%から大きく減速しています。<br>
+            TD BankのエコノミストであるKsenia Bushmeneva氏が指摘するように、低所得世帯を中心に貯蓄や高金利のクレジットカードへの依存度が高まっており、見かけ上の好調な売上高の裏で消費全体の減速傾向が強まっています。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
