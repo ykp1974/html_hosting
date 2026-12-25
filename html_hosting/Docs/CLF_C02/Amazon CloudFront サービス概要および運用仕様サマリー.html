@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon CloudFront サービス概要および運用仕様サマリー</title>
+    <style>
+        :root {
+            --aws-dark: #232f3e;
+            --aws-orange: #ff9900;
+            --aws-blue: #0073bb;
+            --safe-green: #15803d;
+            --safe-bg: #f0fdf4;
+            --safe-border: #bbf7d0;
+            --bg-light: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(35, 47, 62, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--aws-dark) 0%, #37475a 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+            border-bottom: 5px solid var(--aws-orange);
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        main {
+            padding: 36px 40px;
+        }
+
+        .source-link {
+            display: block;
+            margin-bottom: 28px;
+            padding: 14px 18px;
+            background: #f0f9ff;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 6px;
+            text-decoration: none;
+            color: #0369a1;
+            font-weight: 600;
+            font-size: 0.94rem;
+            word-break: break-all;
+        }
+
+        .source-link:hover {
+            background: #e0f2fe;
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 38px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: var(--aws-dark);
+            border-left: 5px solid var(--aws-orange);
+            padding-left: 12px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            color: var(--aws-blue);
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid var(--aws-blue);
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-size: 0.96rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .kpi-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--aws-dark);
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .card ul {
+            padding-left: 18px;
+            font-size: 0.92rem;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .card-safe {
+            background: var(--safe-bg);
+            border: 1px solid var(--safe-border);
+            border-left: 5px solid var(--safe-green);
+        }
+
+        .card-safe h3 {
+            color: var(--safe-green);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--aws-dark);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f9fafb;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .badge-orange { background: #ffedd5; color: #c2410c; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-dark { background: #e2e8f0; color: #1e293b; }
+
+        .ref-note {
+            background: #f9fafb;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px 22px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .ref-note ul {
+            margin-top: 10px;
+            padding-left: 18px;
+        }
+
+        .ref-note li {
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            header, main { padding: 24px 20px; }
+            header h1 { font-size: 1.45rem; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Amazon CloudFront サービス概要および運用仕様</h1>
+            <p>ブリーフィング・ドキュメント サマリー（メリット・ユースケース・導入実績・学習リソース・プライバシー管理）</p>
+        </header>
+
+        <main>
+            <a href="https://aws.amazon.com/jp/cloudfront/" class="source-link" target="_blank" rel="noopener noreferrer">
+                情報源（AWS CloudFront 公式ページ）：https://aws.amazon.com/jp/cloudfront/
+            </a>
+
+            <!-- エグゼクティブ・サマリー -->
+            <section class="section">
+                <h2>エグゼクティブ・サマリー</h2>
+                <div class="summary-box">
+                    <p><strong>Amazon CloudFront</strong> は、低レイテンシーかつ高速な転送速度でコンテンツを安全に配信するコンテンツ配信ネットワーク（CDN）サービスです。自動化されたネットワークマッピングとインテリジェントルーティングにより、世界中のユーザーへミリ秒単位のアクセスを提供します。</p>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-value">750以上</div>
+                            <div class="kpi-label">グローバル Point of Presence (PoP)</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value">無料</div>
+                            <div class="kpi-label">AWS オリジン → CloudFront データ転送</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value">標準提供</div>
+                            <div class="kpi-label">AWS Shield Standard（追加料金なし）</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value">秒間10万件</div>
+                            <div class="kpi-label">Zalando でのトランザクション処理実績</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. 主要なメリット（4つの柱） -->
+            <section class="section">
+                <h2>1. Amazon CloudFront の主要なメリット</h2>
+                <div class="grid-4">
+                    <div class="card">
+                        <span class="badge badge-blue">Performance</span>
+                        <h3>レイテンシーの低減</h3>
+                        <ul>
+                            <li>世界750以上の PoP を経由して配信。</li>
+                            <li>自動化されたネットワークマッピングとインテリジェントルーティングを採用。</li>
+                        </ul>
+                    </div>
+                    <div class="card card-safe">
+                        <span class="badge badge-green">Security</span>
+                        <h3>セキュリティの向上</h3>
+                        <ul>
+                            <li>トラフィック暗号化とアクセス制御。</li>
+                            <li>VPC オリジン対応でセキュリティを強化。</li>
+                            <li>AWS Shield Standard による DDoS 防御を標準提供。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-orange">Cost</span>
+                        <h3>コストの削減</h3>
+                        <ul>
+                            <li>リクエスト統合とカスタマイズ可能な料金オプション。</li>
+                            <li>AWS オリジンから CloudFront へのデータ転送費用がゼロ（無料）。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-dark">Edge Compute</span>
+                        <h3>コードのカスタマイズ</h3>
+                        <ul>
+                            <li>CDN エッジでサーバーレスコードを実行可能。</li>
+                            <li>コスト・パフォーマンス・セキュリティのバランスを最適化。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 主なユースケース -->
+            <section class="section">
+                <h2>2. 主なユースケース</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">ユースケース</th>
+                            <th style="width: 70%;">概要および関連技術・機能</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>高速で安全なウェブサイト提供</strong></td>
+                            <td>内蔵データ圧縮、エッジコンピューティング、フィールドレベル暗号化により、世界中の視聴者にミリ秒単位で配信。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>動的コンテンツ配信と API の高速化</strong></td>
+                            <td>専用 AWS グローバルネットワークを活用。エッジターミネーション、gRPC、WebSockets をサポートし最適化。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ライブ／オンデマンド動画ストリーミング</strong></td>
+                            <td>AWS Media Services および AWS Elemental との統合により、迅速な開始・一貫した再生・高品質配信を実現。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>パッチやアップデートの配信</strong></td>
+                            <td>自動スケーリング機能により、ソフトウェア・ゲームのパッチや IoT の無線（OTA）アップデートを大規模かつ高速に配信。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 3. 導入実績 & 4. 学習・開発リソース -->
+            <section class="section">
+                <h2>3. 導入実績（主要顧客事例）および 4. リソース・学習コンテンツ</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="badge badge-blue">Case Studies</span>
+                        <h3>主要顧客事例</h3>
+                        <ul>
+                            <li><strong>Zalando：</strong>CloudFront を使用し、1秒あたり10万件のトランザクションを処理。</li>
+                            <li><strong>SuperCell：</strong>AWS エッジサービスで、2億5,000万人の月間ユーザーへ低レイテンシーなゲーム環境を提供。</li>
+                            <li><strong>NBCUniversal：</strong>大規模アクセスが集中したスーパーボウルのライブストリーミング配信を促進。</li>
+                            <li><strong>Atlassian：</strong>一連の AWS サービスを活用し、セキュリティとパフォーマンスを向上。</li>
+                            <li><strong>Fetch Rewards：</strong>意欲的な無料ライブイベントを実施。</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-orange">Resources &amp; SDKs</span>
+                        <h3>学習・トレーニングと開発ツール</h3>
+                        <ul>
+                            <li><strong>学習・トレーニング：</strong>
+                                <ul>
+                                    <li>「Amazon CloudFront の仕組みを知る」ガイド</li>
+                                    <li>ハンズオンチュートリアル</li>
+                                    <li>Immersion Days（トレーニングシリーズ）</li>
+                                </ul>
+                            </li>
+                            <li><strong>対応 SDK 言語 / 環境：</strong>.NET、Python、Java、PHP、JavaScript</li>
+                            <li><strong>情報メディア：</strong>Builders Center、builders.flash（AWS 公式ウェブマガジン）</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Cookie区分とプライバシー管理 -->
+            <section class="section">
+                <h2>5. プラットフォームにおける Cookie 区分とプライバシー管理</h2>
+                <div class="ref-note">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 26%;">Cookie 分類</th>
+                                <th style="width: 54%;">概要と目的</th>
+                                <th style="width: 20%;">制御・無効化</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Essential Cookie（必須）</strong></td>
+                                <td>サイト・サービス提供に不可欠（プライバシー設定選択、サインイン、フォーム入力など）。</td>
+                                <td>不可（常時許可）</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance Cookie（パフォーマンス）</strong></td>
+                                <td>匿名統計情報を収集し、サイト操作分析で体験と性能を改善（第三者の独自利用は不可）。</td>
+                                <td>選択可</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Functional Cookie（機能性）</strong></td>
+                                <td>有用な機能の提供、ユーザー嗜好の記憶、関連コンテンツ表示（拒否時は一部機能制限の可能性）。</td>
+                                <td>選択可</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Advertising Cookie（広告）</strong></td>
+                                <td>広告パートナーによる関連性の高いマーケティングコンテンツ配信（拒否時は関連性低下）。</td>
+                                <td>選択可</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul>
+                        <li><strong>クロスコンテキスト行動広告：</strong>別会社のサイト・アプリ上での関連広告表示について許可／非許可を選択可能。すべての無効化には Web フォームでの申請手段も用意。</li>
+                        <li><strong>変更・制限事項：</strong>Cookie 削除時や別ブラウザ・別デバイスからのアクセス時は再設定が必要。設定保存エラー時は緊急措置として Essential Cookie のみ保存される。</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
