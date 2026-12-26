@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a0b15">
+<title>機械学習の代表手法とアンサンブル学習｜G検定要点サマリー</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0b15;--panel:#121526;--line:#303653;--text:#f0f2ff;--muted:#a9aec8;--cyan:#72e3ef;--purple:#b6a0ff;--pink:#ff9ecb;--amber:#ffd27a;--green:#7be2b0;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#302659 0,transparent 34%),radial-gradient(ellipse at 0 28%,#10343c 0,transparent 27%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.7;letter-spacing:.012em}
+main{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:48px 0 60px}
+.hero{position:relative;overflow:hidden;padding:36px 38px;border-radius:26px;border:1px solid #4d4c75;background:linear-gradient(135deg,#191a32ee,#101624ee);box-shadow:0 18px 60px #0005}
+.eyebrow,.kicker{color:var(--cyan);font-weight:850;font-size:.73rem;letter-spacing:.14em}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.2;letter-spacing:-.03em;margin:14px 0 12px}
+.grad{background:linear-gradient(100deg,#f1f3ff,#79e8ef 48%,#c1a6ff);color:transparent;-webkit-background-clip:text;background-clip:text}
+.lede{color:var(--muted);font-size:1rem;margin:0;max-width:800px}
+.hero-call{margin-top:22px;padding:13px 16px;border:1px solid #72e3ef3b;border-radius:13px;background:#72e3ef0c;color:#dceaf3;font-size:.9rem}.hero-call b{color:var(--cyan)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+.map a{display:block;text-decoration:none;padding:12px 14px;border-radius:13px;background:#0b1220aa;border:1px solid #303953;color:#e0e6f6;font-size:.8rem}
+.map a b{display:block;font-size:.74rem;letter-spacing:.06em;margin-bottom:2px}
+.map a:nth-child(1) b{color:var(--cyan)}.map a:nth-child(2) b{color:var(--pink)}.map a:nth-child(3) b{color:var(--purple)}.map a:nth-child(4) b{color:var(--green)}
+.section{margin-top:46px}
+.sh{margin-bottom:16px}.sh h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.3;margin:4px 0 4px}.sh p{color:var(--muted);font-size:.88rem;margin:0}
+.grid{display:grid;gap:13px}.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.card{padding:19px;border-radius:var(--radius);background:linear-gradient(145deg,#151a2d,#101624);border:1px solid var(--line)}
+.card h3{font-size:.98rem;margin:0 0 6px}.card p,.card li{color:var(--muted);font-size:.84rem;margin:0}.card ul{margin:6px 0 0;padding-left:1.2em}.card li{margin:3px 0}
+.card .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;border:1px solid #39415d;color:#c7cde0;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.c-cyan{border-top:2px solid var(--cyan)}.c-pink{border-top:2px solid var(--pink)}.c-purple{border-top:2px solid var(--purple)}.c-amber{border-top:2px solid var(--amber)}.c-green{border-top:2px solid var(--green)}
+em{font-style:normal;color:#fff;font-weight:700}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px;font-size:.8rem}
+.flow span{padding:6px 11px;border-radius:10px;background:#0b1020;border:1px solid #2b3150;color:#dfe4f7}
+.flow i{font-style:normal;color:var(--muted)}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#dfd6ff;font-size:.82rem;background:#0b1020;border:1px solid #2b3150;padding:7px 10px;border-radius:9px;display:inline-block;margin:8px 0 2px}
+.warn{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #ff9ecb42;background:#ff9ecb0c;color:#ebdce7;font-size:.85rem}.warn b{color:#ffb6d4}
+.tip{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #7be2b042;background:#7be2b00c;color:#dcefe6;font-size:.85rem}.tip b{color:var(--green)}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.83rem;background:#0f1523;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid #ffffff10;text-align:left;vertical-align:top}
+thead th{color:var(--cyan);font-size:.76rem;letter-spacing:.06em;background:#121a2b}
+tbody th{color:#fff;white-space:nowrap}td{color:#cfd4e6}
+.quiz details{margin:8px 0;border:1px solid var(--line);border-radius:13px;background:#0f1523;padding:11px 15px}
+.quiz summary{cursor:pointer;font-size:.88rem;color:#e8ebf8}.quiz summary::marker{color:var(--cyan)}
+.quiz details p{margin:8px 0 0;color:var(--green);font-size:.86rem}
+footer{margin-top:44px;color:#6f7590;font-size:.75rem;text-align:center}
+@media (max-width:820px){.three,.map{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){main{width:calc(100% - 32px);padding-top:24px}.hero{padding:24px 20px}.two,.three,.map{grid-template-columns:1fr}h1{font-size:1.75rem}}
+</style>
+
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">G検定 ／ 02 機械学習の具体的手法</div>
+  <h1><span class="grad">機械学習の代表手法</span><br>とアンサンブル学習</h1>
+  <p class="lede">教師あり学習の代表的なアルゴリズムと、複数のモデルを組み合わせるアンサンブル学習。「手法名と特徴の組み合わせ」を問う問題が定番です。</p>
+  <div class="hero-call"><b>最重要の3点</b>：ロジスティック回帰は<em>名前に反して分類</em>／SVMは<em>マージン最大化とカーネル法</em>／<em>バギング＝並列でバリアンス減</em>、<em>ブースティング＝逐次でバイアス減</em>。</div>
+  <nav class="map">
+    <a href="#linear"><b>線形モデル</b>線形回帰・ロジスティック回帰</a>
+    <a href="#tree"><b>決定木と派生</b>RF・勾配ブースティング</a>
+    <a href="#others"><b>SVM・k近傍法など</b>カーネル法・ナイーブベイズ</a>
+    <a href="#ensemble"><b>アンサンブル</b>バギング・ブースティング・スタッキング</a>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="sh"><div class="kicker">BASICS</div><h2>回帰と分類</h2><p>教師あり学習は、出力が何かで2つに分かれる。</p></div>
+  <div class="grid two">
+    <div class="card c-cyan"><span class="tag">回帰</span><h3>連続した数値を予測</h3><p>例：住宅価格、気温、売上。評価はMSE・RMSE・MAE・決定係数など。</p></div>
+    <div class="card c-pink"><span class="tag">分類</span><h3>カテゴリ（クラス）を予測</h3><p>例：スパムかどうか、犬か猫か。評価は正解率・適合率・再現率・F値・AUCなど。</p></div>
+  </div>
+</section>
+
+<section class="section" id="linear">
+  <div class="sh"><div class="kicker">LINEAR MODELS</div><h2>線形モデル</h2></div>
+  <div class="grid two">
+    <div class="card c-cyan"><span class="tag">回帰</span><h3>線形回帰</h3><p>入力と出力の関係を<em>直線（平面）</em>で表す。予測値と実際の値の差（残差）の二乗和を最小にする<em>最小二乗法</em>で係数を求める。説明変数が1つなら単回帰、複数なら重回帰。過学習を防ぐために正則化を加えたものが<em>ラッソ回帰（L1）</em>・<em>リッジ回帰（L2）</em>。</p></div>
+    <div class="card c-pink"><span class="tag">分類</span><h3>ロジスティック回帰</h3><p>名前は「回帰」だが<em>分類</em>の手法。線形の式の結果を<em>シグモイド関数</em>に通して0〜1の<em>確率</em>に変換し、しきい値（通常0.5）で分類する。係数から各特徴の影響が読み取れる。多クラス分類には<em>ソフトマックス関数</em>を使う。</p></div>
+  </div>
+  <div class="tip"><b>周辺用語</b>：オッズ＝起こる確率÷起こらない確率。ロジスティック回帰は「オッズの対数（ロジット）」を線形の式で表すモデル。損失関数には交差エントロピー（対数損失）を使う。</div>
+</section>
+
+<section class="section" id="tree">
+  <div class="sh"><div class="kicker">TREES</div><h2>決定木とその発展</h2><p>表形式のデータでは今も主力の手法群。</p></div>
+  <div class="grid three">
+    <div class="card c-green"><span class="tag">回帰・分類</span><h3>決定木</h3><p>「年齢は30以上か？」のような条件で<em>データを繰り返し分割</em>し、木の形で予測する。分割の良さは<em>情報利得</em>（エントロピーの減り方）や<em>ジニ不純度</em>で測る。<br>長所：<em>結果の解釈がしやすい</em>、特徴量の標準化が不要。<br>短所：木を深くすると<em>過学習しやすい</em>（剪定で対策）。</p></div>
+    <div class="card c-purple"><span class="tag">バギング系</span><h3>ランダムフォレスト</h3><p>たくさんの決定木を作り、多数決（回帰なら平均）で予測する。各木は<em>ランダムに復元抽出したデータ</em>と、<em>ランダムに選んだ一部の特徴量</em>で学習するため、木どうしが似すぎない。過学習しにくく、<em>特徴量の重要度</em>も出せる。2001年、ブライマンが提案。</p></div>
+    <div class="card c-amber"><span class="tag">ブースティング系</span><h3>勾配ブースティング</h3><p>決定木を<em>1本ずつ順番に</em>追加し、新しい木は<em>前の木までの誤差（損失の勾配）</em>を補うように学習する。精度が非常に高く、データ分析コンペで定番。代表的な実装：<em>XGBoost、LightGBM、CatBoost</em>。</p></div>
+  </div>
+</section>
+
+<section class="section" id="others">
+  <div class="sh"><div class="kicker">OTHER METHODS</div><h2>SVM・k近傍法・ナイーブベイズ</h2></div>
+  <div class="card c-cyan">
+    <span class="tag">分類・回帰（SVR）</span>
+    <h3>SVM（サポートベクターマシン）</h3>
+    <ul>
+      <li><em>マージン最大化</em>：クラスを分ける境界線と、境界に最も近いデータとの距離（マージン）が<em>最大</em>になるように境界を決める。境界に最も近いデータを<em>サポートベクター</em>と呼び、境界はこれらだけで決まる。</li>
+      <li><em>ハードマージン</em>は誤分類を一切許さない。<em>ソフトマージン</em>はある程度の誤分類を許し、どれだけ許すかをパラメータCで調整する（スラック変数）。</li>
+      <li><em>カーネル法</em>：直線で分けられないデータを、<em>高次元の空間に写して</em>分けられるようにする。実際に高次元へ変換せず、<em>カーネル関数</em>で内積だけを計算して済ませる工夫を<em>カーネルトリック</em>という。代表例：RBF（ガウス）カーネル、多項式カーネル。</li>
+    </ul>
+  </div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card c-pink"><span class="tag">分類・回帰</span><h3>k近傍法（k-NN）</h3><p>予測したいデータに<em>最も近いk個</em>の学習データを探し、その<em>多数決</em>（回帰なら平均）で予測する。学習時は何もせずデータを覚えるだけの<em>怠惰学習</em>。<br>kが小さいと過学習気味、大きいと境界がぼやける。距離を使うので<em>特徴量のスケールをそろえる</em>必要がある。高次元では距離の意味が薄れる（次元の呪い）。</p></div>
+    <div class="card c-purple"><span class="tag">分類</span><h3>ナイーブベイズ</h3><p><em>ベイズの定理</em>で、特徴が与えられたときに各クラスである確率を計算する。各特徴が<em>互いに独立</em>だと「素朴に（naive）」仮定して計算を簡単にしている。仮定は現実的でないことが多いが、高速で、<em>スパムメールの判定</em>や文書分類でよく使われる。</p></div>
+  </div>
+  <div class="warn"><b>ひっかけ注意</b>：<b>k近傍法（k-NN）＝教師あり</b>の分類・回帰。<b>k-means＝教師なし</b>のクラスタリング。どちらも「k」が付くので混同しやすい。</div>
+</section>
+
+<section class="section" id="ensemble">
+  <div class="sh"><div class="kicker">ENSEMBLE</div><h2>アンサンブル学習</h2><p>複数のモデル（弱学習器）を組み合わせて、1つのモデルより高い精度を出す。</p></div>
+  <div class="grid three">
+    <div class="card c-cyan"><span class="tag">並列</span><h3>バギング</h3><p>学習データから<em>復元抽出（ブートストラップ）</em>で複数のデータセットを作り、それぞれでモデルを<em>並列に</em>学習。予測は多数決か平均。主に<em>バリアンス（ばらつき）を減らし</em>、過学習を抑える。<br>代表例：ランダムフォレスト</p></div>
+    <div class="card c-pink"><span class="tag">逐次</span><h3>ブースティング</h3><p>モデルを<em>順番に</em>学習し、前のモデルが<em>間違えたデータを重視</em>して次のモデルを作る。主に<em>バイアス（偏り）を減らす</em>。並列化しにくく、学習しすぎると過学習のおそれ。<br>代表例：AdaBoost（誤分類したデータの重みを上げる）、勾配ブースティング</p></div>
+    <div class="card c-purple"><span class="tag">階層</span><h3>スタッキング</h3><p>複数の異なる種類のモデルの<em>予測結果を入力</em>として、さらに別のモデル（<em>メタモデル</em>）が最終的な予測をする。精度は高いが構造が複雑になる。</p></div>
+  </div>
+  <div class="tw" style="margin-top:13px"><table>
+    <thead><tr><th>手法</th><th>学習の進め方</th><th>主に減らすもの</th><th>代表例</th></tr></thead>
+    <tbody>
+      <tr><th>バギング</th><td>並列（独立に学習）</td><td>バリアンス</td><td>ランダムフォレスト</td></tr>
+      <tr><th>ブースティング</th><td>逐次（前の誤りを補う）</td><td>バイアス</td><td>AdaBoost、XGBoost、LightGBM</td></tr>
+      <tr><th>スタッキング</th><td>2段階（予測を入力に再学習）</td><td>両方</td><td>メタモデルによる統合</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><b>単純な組み合わせ方</b>：複数モデルの多数決（ハード投票）や、予測確率の平均（ソフト投票）を<b>ボーティング</b>と呼ぶ。</div>
+</section>
+
+<section class="section">
+  <div class="sh"><div class="kicker">LEARNING TYPES</div><h2>その他の学習形態</h2><p>教師あり・教師なし・強化学習以外に問われる形態。</p></div>
+  <div class="grid three">
+    <div class="card c-amber"><h3>半教師あり学習</h3><p><em>少量のラベル付きデータ</em>と<em>大量のラベルなしデータ</em>を組み合わせて学習する。ラベル付けのコストを減らせる。例：自信の高い予測を仮のラベル（疑似ラベル）として使う。</p></div>
+    <div class="card c-green"><h3>自己教師あり学習</h3><p>データ自体から<em>自動で正解を作って</em>学習する。人手のラベル不要。例：BERTの隠した単語を当てるMLM、GPTの次の単語予測、画像の対照学習。事前学習でよく使われる。</p></div>
+    <div class="card c-cyan"><h3>トピックモデル（LDA）</h3><p>文書が<em>複数のトピックの混ざり合い</em>でできていると考え、各文書のトピックの割合と、各トピックに出やすい単語を推定する教師なし学習。LDA＝潜在的ディリクレ配分法。</p></div>
+  </div>
+  <div class="warn"><b>略語注意</b>：「LDA」は<b>潜在的ディリクレ配分法</b>（トピックモデル）と<b>線形判別分析</b>（次元削減・分類）の2つの意味がある。文脈で判断する。</div>
+</section>
+
+<section class="section">
+  <div class="sh"><div class="kicker">SUMMARY</div><h2>手法の早見表</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>手法</th><th>タスク</th><th>キーワード</th><th>長所</th><th>短所</th></tr></thead>
+    <tbody>
+      <tr><th>線形回帰</th><td>回帰</td><td>最小二乗法</td><td>単純で解釈しやすい</td><td>非線形な関係に弱い</td></tr>
+      <tr><th>ロジスティック回帰</th><td>分類</td><td>シグモイド、確率、オッズ</td><td>確率が出る、解釈しやすい</td><td>複雑な境界に弱い</td></tr>
+      <tr><th>決定木</th><td>両方</td><td>情報利得、ジニ不純度</td><td>解釈しやすい、前処理が楽</td><td>過学習しやすい</td></tr>
+      <tr><th>ランダムフォレスト</th><td>両方</td><td>バギング、特徴量のランダム選択</td><td>過学習しにくい</td><td>解釈性が下がる</td></tr>
+      <tr><th>勾配ブースティング</th><td>両方</td><td>残差（勾配）を逐次補正</td><td>精度が非常に高い</td><td>調整が必要、過学習注意</td></tr>
+      <tr><th>SVM</th><td>両方</td><td>マージン最大化、カーネル法</td><td>高次元・少データに強い</td><td>大規模データで遅い</td></tr>
+      <tr><th>k近傍法</th><td>両方</td><td>近いk個の多数決、怠惰学習</td><td>単純、学習が不要</td><td>予測が遅い、スケールに敏感</td></tr>
+      <tr><th>ナイーブベイズ</th><td>分類</td><td>ベイズの定理、独立性の仮定</td><td>高速、少データでも動く</td><td>独立の仮定が非現実的</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="section quiz">
+  <div class="sh"><div class="kicker">CHECK</div><h2>一問一答（タップで答え）</h2><p>隙間時間の確認用です。</p></div>
+  <details><summary>Q1. ロジスティック回帰は回帰と分類のどちらの手法？</summary><p>分類（シグモイド関数で確率を出して分類する）</p></details>
+  <details><summary>Q2. 決定木の分割の良さを測る指標を2つ。</summary><p>情報利得（エントロピー）と ジニ不純度</p></details>
+  <details><summary>Q3. ランダムフォレストで、木どうしを似せないための2つのランダム要素は？</summary><p>データの復元抽出（ブートストラップ）と、使う特徴量のランダム選択</p></details>
+  <details><summary>Q4. 前の木の誤差（損失の勾配）を補うように木を順番に追加する手法は？</summary><p>勾配ブースティング（XGBoost、LightGBMなど）</p></details>
+  <details><summary>Q5. SVMで、境界に最も近く境界を決めるデータを何と呼ぶ？</summary><p>サポートベクター</p></details>
+  <details><summary>Q6. 高次元へ実際に変換せず、カーネル関数で内積だけを計算する工夫は？</summary><p>カーネルトリック</p></details>
+  <details><summary>Q7. ある程度の誤分類を許すSVMのマージンは？</summary><p>ソフトマージン（許容度はパラメータCで調整）</p></details>
+  <details><summary>Q8. 学習時にデータを覚えるだけで、予測時に近いデータを探す手法は？</summary><p>k近傍法（怠惰学習）</p></details>
+  <details><summary>Q9. 特徴どうしの独立を仮定し、ベイズの定理で分類する手法は？</summary><p>ナイーブベイズ</p></details>
+  <details><summary>Q10. バギングとブースティング、主にバリアンスを減らすのは？</summary><p>バギング（ブースティングは主にバイアスを減らす）</p></details>
+  <details><summary>Q11. 誤分類したデータの重みを上げながら弱学習器を順に作る手法は？</summary><p>AdaBoost</p></details>
+  <details><summary>Q12. 複数モデルの予測を入力にして、メタモデルで最終予測する手法は？</summary><p>スタッキング</p></details>
+  <details><summary>Q13. 少量のラベル付きデータと大量のラベルなしデータを使う学習は？</summary><p>半教師あり学習</p></details>
+  <details><summary>Q14. 文書をトピックの混ざり合いとみなす教師なしのモデルは？</summary><p>トピックモデル（LDA：潜在的ディリクレ配分法）</p></details>
+</section>
+
+<footer>G検定対策 ／ 02 機械学習の具体的手法 ／ 作成 2026-12</footer>
+</main>
+</body>
+</html>

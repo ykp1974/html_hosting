@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a0b15">
+<title>強化学習・深層強化学習｜G検定要点サマリー</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0b15;--panel:#121526;--line:#303653;--text:#f0f2ff;--muted:#a9aec8;--cyan:#72e3ef;--purple:#b6a0ff;--pink:#ff9ecb;--amber:#ffd27a;--green:#7be2b0;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 86% 0%,#302659 0,transparent 34%),radial-gradient(ellipse at 0 28%,#10343c 0,transparent 27%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.7;letter-spacing:.012em}
+main{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:48px 0 60px}
+.hero{position:relative;overflow:hidden;padding:36px 38px;border-radius:26px;border:1px solid #4d4c75;background:linear-gradient(135deg,#191a32ee,#101624ee);box-shadow:0 18px 60px #0005}
+.eyebrow,.kicker{color:var(--cyan);font-weight:850;font-size:.73rem;letter-spacing:.14em}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.2;letter-spacing:-.03em;margin:14px 0 12px}
+.grad{background:linear-gradient(100deg,#f1f3ff,#79e8ef 48%,#c1a6ff);color:transparent;-webkit-background-clip:text;background-clip:text}
+.lede{color:var(--muted);font-size:1rem;margin:0;max-width:800px}
+.hero-call{margin-top:22px;padding:13px 16px;border:1px solid #72e3ef3b;border-radius:13px;background:#72e3ef0c;color:#dceaf3;font-size:.9rem}.hero-call b{color:var(--cyan)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+.map a{display:block;text-decoration:none;padding:12px 14px;border-radius:13px;background:#0b1220aa;border:1px solid #303953;color:#e0e6f6;font-size:.8rem}
+.map a b{display:block;font-size:.74rem;letter-spacing:.06em;margin-bottom:2px}
+.map a:nth-child(1) b{color:var(--cyan)}.map a:nth-child(2) b{color:var(--pink)}.map a:nth-child(3) b{color:var(--purple)}.map a:nth-child(4) b{color:var(--green)}
+.section{margin-top:46px}
+.sh{margin-bottom:16px}.sh h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.3;margin:4px 0 4px}.sh p{color:var(--muted);font-size:.88rem;margin:0}
+.grid{display:grid;gap:13px}.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.card{padding:19px;border-radius:var(--radius);background:linear-gradient(145deg,#151a2d,#101624);border:1px solid var(--line)}
+.card h3{font-size:.98rem;margin:0 0 6px}.card p,.card li{color:var(--muted);font-size:.84rem;margin:0}.card ul{margin:6px 0 0;padding-left:1.2em}.card li{margin:3px 0}
+.card .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;border:1px solid #39415d;color:#c7cde0;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.c-cyan{border-top:2px solid var(--cyan)}.c-pink{border-top:2px solid var(--pink)}.c-purple{border-top:2px solid var(--purple)}.c-amber{border-top:2px solid var(--amber)}.c-green{border-top:2px solid var(--green)}
+em{font-style:normal;color:#fff;font-weight:700}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px;font-size:.8rem}
+.flow span{padding:6px 11px;border-radius:10px;background:#0b1020;border:1px solid #2b3150;color:#dfe4f7}
+.flow i{font-style:normal;color:var(--muted)}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#dfd6ff;font-size:.82rem;background:#0b1020;border:1px solid #2b3150;padding:7px 10px;border-radius:9px;display:inline-block;margin:8px 0 2px}
+.warn{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #ff9ecb42;background:#ff9ecb0c;color:#ebdce7;font-size:.85rem}.warn b{color:#ffb6d4}
+.tip{margin-top:13px;padding:13px 16px;border-radius:14px;border:1px solid #7be2b042;background:#7be2b00c;color:#dcefe6;font-size:.85rem}.tip b{color:var(--green)}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.83rem;background:#0f1523;min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid #ffffff10;text-align:left;vertical-align:top}
+thead th{color:var(--cyan);font-size:.76rem;letter-spacing:.06em;background:#121a2b}
+tbody th{color:#fff;white-space:nowrap}td{color:#cfd4e6}
+.quiz details{margin:8px 0;border:1px solid var(--line);border-radius:13px;background:#0f1523;padding:11px 15px}
+.quiz summary{cursor:pointer;font-size:.88rem;color:#e8ebf8}.quiz summary::marker{color:var(--cyan)}
+.quiz details p{margin:8px 0 0;color:var(--green);font-size:.86rem}
+footer{margin-top:44px;color:#6f7590;font-size:.75rem;text-align:center}
+@media (max-width:820px){.three,.map{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){main{width:calc(100% - 32px);padding-top:24px}.hero{padding:24px 20px}.two,.three,.map{grid-template-columns:1fr}h1{font-size:1.75rem}}
+</style>
+
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">G検定 ／ 02 強化学習・10 深層強化学習</div>
+  <h1><span class="grad">強化学習</span>と<br>深層強化学習</h1>
+  <p class="lede">正解データの代わりに「報酬」を手がかりに、試行錯誤で最適な行動を学ぶ。基本用語からDQN、AlphaGo、ロボットへの応用（Sim2Real）までをつなげて覚えます。</p>
+  <div class="hero-call"><b>最重要の3点</b>：<em>探索と活用のジレンマ（ε-greedy）</em>／<em>Q学習</em>をニューラルネットで近似したのが<em>DQN（経験再生・ターゲットネットワーク）</em>／<em>AlphaGo Zeroは人間の棋譜を使わない</em>。</div>
+  <nav class="map">
+    <a href="#basic"><b>基本用語</b>エージェント・報酬・MDP</a>
+    <a href="#methods"><b>手法</b>Q学習・方策勾配・Actor-Critic</a>
+    <a href="#deep"><b>深層強化学習</b>DQNと改良</a>
+    <a href="#alpha"><b>応用</b>AlphaGo・Sim2Real</a>
+  </nav>
+</header>
+
+<section class="section" id="basic">
+  <div class="sh"><div class="kicker">BASICS</div><h2>強化学習の基本用語</h2><p>「エージェントが環境の中で行動し、報酬を受け取る」という枠組み。</p></div>
+  <div class="card c-cyan">
+    <div class="flow"><span>エージェント</span><i>→ 行動 a →</i><span>環境</span><i>→ 次の状態 s′ と 報酬 r →</i><span>エージェント</span><i>（繰り返し）</i></div>
+    <ul>
+      <li><em>エージェント</em>：学習して行動する主体（ゲームのプレイヤー、ロボットなど）。</li>
+      <li><em>環境</em>：エージェントが働きかける対象。<em>状態</em>（今の状況）を持つ。</li>
+      <li><em>行動</em>：エージェントが選ぶ動作。<em>報酬</em>：行動の結果として環境から返る評価値。</li>
+      <li><em>方策（ポリシー）π</em>：ある状態でどの行動を選ぶかのルール。強化学習の目的は<em>最適な方策</em>を見つけること。</li>
+      <li><em>収益（累積報酬）</em>：目先の報酬ではなく、将来にわたる報酬の合計を最大化する。将来の報酬ほど<em>割引率γ</em>（0〜1）を掛けて小さく見積もる。</li>
+    </ul>
+  </div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card c-purple"><h3>価値関数</h3><p><em>状態価値関数 V(s)</em>：状態sから始めたときに期待できる収益。<br><em>行動価値関数 Q(s, a)</em>：状態sで行動aを選んだときに期待できる収益（<em>Q値</em>）。<br>価値関数どうしの関係を表す式を<em>ベルマン方程式</em>という。</p></div>
+    <div class="card c-pink"><h3>マルコフ決定過程（MDP）</h3><p>強化学習の問題を表す数学的な枠組み。状態・行動・状態遷移確率・報酬・割引率の5要素で表す。次の状態が<em>現在の状態と行動だけで決まる</em>（過去の経緯によらない）という<em>マルコフ性</em>を仮定する。</p></div>
+  </div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="card c-amber"><span class="tag">ジレンマ</span><h3>探索と活用のトレードオフ</h3><p><em>活用</em>：今わかっている一番良い行動を選ぶ。<em>探索</em>：もっと良い行動があるかもしれないので、試したことのない行動も選ぶ。どちらかに偏ると最適な方策を見つけられない。</p></div>
+    <div class="card c-green"><span class="tag">対策</span><h3>ε-greedy法</h3><p>確率 <em>ε</em> でランダムに行動（探索）し、確率 <em>1−ε</em> で最も価値の高い行動（活用）を選ぶ。学習が進むにつれてεを小さくすることが多い。ほかに<em>UCB</em>（試行回数が少ない行動を優先）などの方法もある。</p></div>
+  </div>
+  <div class="tip"><b>バンディット問題（多腕バンディット）</b>：当たりの確率が分からない複数のスロットマシンから、限られた回数で報酬を最大にするにはどれを引くか、という問題。<b>状態が変化しない</b>最も単純な強化学習で、探索と活用のジレンマを説明する例として使われる。</div>
+</section>
+
+<section class="section" id="methods">
+  <div class="sh"><div class="kicker">METHODS</div><h2>強化学習の代表的な手法</h2><p>「価値を学ぶ」か「方策を直接学ぶ」か、その組み合わせか。</p></div>
+  <div class="grid three">
+    <div class="card c-cyan"><span class="tag">価値ベース</span><h3>Q学習</h3><p>行動価値 Q(s, a) を表（Qテーブル）で持ち、行動のたびに「得た報酬＋次の状態で最大のQ値」に近づくよう更新する。最後は各状態で<em>Q値が最大の行動</em>を選べばよい。実際に取る行動とは別に最大値で更新する<em>方策オフ型</em>。</p><div class="formula">Q(s,a) ← Q(s,a) + α[ r + γ・max Q(s′,a′) − Q(s,a) ]</div></div>
+    <div class="card c-pink"><span class="tag">方策ベース</span><h3>方策勾配法</h3><p>価値を経由せず、<em>方策そのもの</em>をパラメータで表し、収益が大きくなる方向（勾配）に直接更新する。ロボットの関節角度のような<em>連続的な行動</em>も扱いやすい。代表例：REINFORCE。</p></div>
+    <div class="card c-purple"><span class="tag">両方の組み合わせ</span><h3>Actor-Critic</h3><p>行動を決める<em>Actor（行動器）</em>と、その行動の良さを評価する<em>Critic（評価器）</em>の2つで学習する。Criticの評価を使ってActorの方策を改善する。方策勾配法の学習を安定させる。</p></div>
+  </div>
+  <div class="tip"><b>周辺知識</b>：<b>SARSA</b>は、実際に取った次の行動のQ値で更新する<b>方策オン型</b>（Q学習は最大値で更新する方策オフ型）。<b>モンテカルロ法</b>はエピソードの最後まで行ってから収益で更新し、<b>TD学習</b>（Q学習・SARSAなど）は1ステップごとに推定値で更新する。</div>
+</section>
+
+<section class="section" id="deep">
+  <div class="sh"><div class="kicker">DEEP RL</div><h2>深層強化学習</h2><p>状態が画像のように複雑だと、Qテーブルでは表しきれない。そこで価値関数や方策をディープラーニングで近似する。</p></div>
+  <div class="card c-cyan">
+    <span class="tag">2013〜2015 ／ DeepMind</span>
+    <h3>DQN（Deep Q-Network）</h3>
+    <p>Q学習のQ値を<em>CNN</em>で近似したもの。ゲーム画面の画素を入力に、Atari 2600のゲーム（49種類）で多くのゲームが人間並み以上のスコアを出した。学習を安定させる2つの工夫が頻出。</p>
+    <ul>
+      <li><em>経験再生（Experience Replay）</em>：過去の経験（状態・行動・報酬・次の状態）をメモリにためておき、<em>ランダムに取り出して</em>学習する。連続したデータどうしの<em>相関を減らし</em>、経験を何度も使えて効率もよい。</li>
+      <li><em>ターゲットネットワーク</em>：学習の目標値を計算するために、<em>一定期間重みを固定した別のネットワーク</em>を使う。目標が毎回動いて学習が不安定になるのを防ぐ。</li>
+      <li>そのほか、報酬を−1〜1に丸める<em>報酬クリッピング</em>も使われた。</li>
+    </ul>
+  </div>
+  <div class="grid three" style="margin-top:13px">
+    <div class="card c-pink"><span class="tag">2015</span><h3>Double DQN</h3><p>DQNはQ値を<em>過大評価</em>しがち。行動の<em>選択</em>と<em>評価</em>を別々のネットワークで行い、過大評価を抑える。</p></div>
+    <div class="card c-purple"><span class="tag">2015</span><h3>Dueling Network</h3><p>Q値を、状態そのものの価値 <em>V(s)</em> と、行動ごとの有利さ <em>アドバンテージ A(s, a)</em> に<em>分けて</em>推定してから合成する。</p></div>
+    <div class="card c-amber"><span class="tag">2016 ／ DeepMind</span><h3>A3C</h3><p>Asynchronous Advantage Actor-Critic。<em>複数のエージェントを並列に</em>動かし、それぞれが<em>非同期</em>に共通のネットワークを更新する。経験再生なしでも相関を減らせ、学習が速い。</p></div>
+  </div>
+  <div class="tip"><b>その他の発展</b>：<b>優先度付き経験再生</b>（学習効果の大きい経験を優先して取り出す）、<b>Rainbow</b>（DQNの改良を7つほど統合）、<b>PPO</b>（方策の更新幅を制限して安定させる。LLMのRLHFでも使用）。</div>
+</section>
+
+<section class="section" id="alpha">
+  <div class="sh"><div class="kicker">APPLICATIONS</div><h2>AlphaGo系と実世界への応用</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>モデル</th><th>年</th><th>対象</th><th>ポイント</th></tr></thead>
+    <tbody>
+      <tr><th>AlphaGo</th><td>2016</td><td>囲碁</td><td>イ・セドルに4勝1敗。<em>人間の棋譜で教師あり学習</em>した後、自己対局の強化学習で強化。方策ネットワークと価値ネットワークを<em>モンテカルロ木探索（MCTS）</em>と組み合わせる。</td></tr>
+      <tr><th>AlphaGo Zero</th><td>2017</td><td>囲碁</td><td><em>人間の棋譜を一切使わず</em>、ルールだけから<em>自己対局のみ</em>で学習。方策と価値を1つのネットワークに統合。AlphaGoに100戦100勝。</td></tr>
+      <tr><th>AlphaZero</th><td>2017</td><td>囲碁・チェス・将棋</td><td>AlphaGo Zeroの手法を<em>汎用化</em>し、1つのアルゴリズムで3種類のゲームを習得。</td></tr>
+      <tr><th>MuZero</th><td>2019</td><td>囲碁・チェス・将棋・Atari</td><td><em>ゲームのルールも与えず</em>、環境のモデル自体を学習する。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><b>ほかのゲームAI</b>：<b>AlphaStar</b>（DeepMind、StarCraft II）、<b>OpenAI Five</b>（OpenAI、Dota 2）。いずれも複数のプレイヤーが関わる複雑なゲームで人間のトップレベルに到達。</div>
+
+  <div class="grid two" style="margin-top:13px">
+    <div class="card c-green"><span class="tag">ロボット応用</span><h3>Sim2Real</h3><p>実機での試行錯誤は時間がかかり、壊れる危険もあるため、<em>シミュレーション上で学習</em>してから<em>現実のロボットに移す</em>方法。ただしシミュレーションと現実の差（<em>リアリティギャップ</em>）で性能が落ちることが課題。</p></div>
+    <div class="card c-cyan"><span class="tag">ギャップ対策</span><h3>ドメインランダマイゼーション</h3><p>シミュレーションの<em>見た目（色・質感・照明）や物理条件（摩擦・重さ）をランダムに変えて</em>学習させる。多様な環境に慣れさせることで、現実の環境も「その中の1つ」として扱えるようにする。</p></div>
+  </div>
+  <div class="grid three" style="margin-top:13px">
+    <div class="card"><h3>模倣学習</h3><p>人間などの<em>お手本の行動</em>をまねて方策を学ぶ。報酬の設計が難しい場面で有効。</p></div>
+    <div class="card"><h3>逆強化学習</h3><p>お手本の行動から、その背後にある<em>報酬関数</em>を推定する。</p></div>
+    <div class="card"><h3>オフライン強化学習</h3><p>環境と新たにやりとりせず、<em>過去に集めたデータだけ</em>で学習する。医療や自動運転など試行錯誤が危険な分野向け。</p></div>
+  </div>
+  <div class="warn"><b>ひっかけ注意</b>：「AlphaGo Zeroは人間の棋譜で事前学習した」は誤り（それは初代AlphaGo）。「経験再生は学習データの相関を<b>強める</b>」も誤りで、正しくは相関を<b>減らす</b>。</div>
+</section>
+
+<section class="section quiz">
+  <div class="sh"><div class="kicker">CHECK</div><h2>一問一答（タップで答え）</h2><p>隙間時間の確認用です。</p></div>
+  <details><summary>Q1. ある状態でどの行動を選ぶかのルールを何という？</summary><p>方策（ポリシー）</p></details>
+  <details><summary>Q2. 将来の報酬ほど小さく見積もるために掛ける値は？</summary><p>割引率 γ</p></details>
+  <details><summary>Q3. 次の状態が現在の状態と行動だけで決まる性質は？</summary><p>マルコフ性（それを仮定した枠組みがマルコフ決定過程）</p></details>
+  <details><summary>Q4. 確率εでランダムに行動し、それ以外は最善の行動を選ぶ方法は？</summary><p>ε-greedy法</p></details>
+  <details><summary>Q5. 状態が変化しない、スロットマシンを例にした問題は？</summary><p>（多腕）バンディット問題</p></details>
+  <details><summary>Q6. 行動価値を「報酬＋次の状態の最大Q値」に近づけて更新する手法は？</summary><p>Q学習（方策オフ型）</p></details>
+  <details><summary>Q7. 方策を直接パラメータ化して、勾配で更新する手法は？</summary><p>方策勾配法（例：REINFORCE）</p></details>
+  <details><summary>Q8. 行動を決める部分と評価する部分を組み合わせた手法は？</summary><p>Actor-Critic</p></details>
+  <details><summary>Q9. DQNで、過去の経験をためてランダムに取り出す工夫は？目的は？</summary><p>経験再生。データ間の相関を減らして学習を安定させる。</p></details>
+  <details><summary>Q10. DQNで、目標値の計算用に重みを一定期間固定する別のネットワークは？</summary><p>ターゲットネットワーク</p></details>
+  <details><summary>Q11. DQNのQ値の過大評価を抑えた手法は？</summary><p>Double DQN</p></details>
+  <details><summary>Q12. Q値を状態価値とアドバンテージに分けて推定する手法は？</summary><p>Dueling Network</p></details>
+  <details><summary>Q13. 複数のエージェントを並列・非同期に動かして学習する手法は？</summary><p>A3C</p></details>
+  <details><summary>Q14. 人間の棋譜を使わず、自己対局のみで学習した囲碁AIは？</summary><p>AlphaGo Zero（汎用化したのがAlphaZero）</p></details>
+  <details><summary>Q15. シミュレーションの条件をランダムに変え、現実への移行を助ける手法は？</summary><p>ドメインランダマイゼーション（Sim2Realの対策）</p></details>
+</section>
+
+<footer>G検定対策 ／ 強化学習・深層強化学習 ／ 作成 2026-12</footer>
+</main>
+</body>
+</html>
