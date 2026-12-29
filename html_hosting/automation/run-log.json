@@ -437,5 +437,14 @@
     "processed": 3,
     "failed": 0,
     "failures": []
+  },
+  {
+    "runAt": "2026-12-29T02:51:56.033Z",
+    "pending": 3,
+    "processed": 2,
+    "failed": 1,
+    "failures": [
+      "https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail?traffic_source=rss"
+    ]
   }
 ]
