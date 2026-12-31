@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米国のキューバ攻撃によるラテンアメリカの分断 分析報告書</title>
+    <style>
+        :root {
+            --latam-blue: #1e3a8a;
+            --latam-dark: #0f172a;
+            --accent-green: #059669;
+            --accent-orange: #d97706;
+            --accent-red: #dc2626;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, var(--latam-dark), var(--latam-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--latam-blue);
+            border-color: var(--latam-blue);
+        }
+
+        /* エグゼクティブ・サマリー */
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--latam-blue);
+        }
+
+        .summary-box strong {
+            color: var(--latam-blue);
+        }
+
+        /* セクション共通 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--latam-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--latam-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        /* テーブル構造 */
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--latam-dark);
+            font-weight: bold;
+        }
+
+        /* グリッドカード */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+        .c-green h3 { color: var(--accent-green); }
+
+        /* フッター */
+        footer {
+            background-color: var(--latam-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Cómo América Latina vuelve a dividirse por EE.UU. y Cuba</h1>
+        <p>〜 米国のキューバ攻撃をめぐるラテンアメリカ諸国の政治的分断に関する分析報告書 〜</p>
+        <a href="https://www.bbc.com/mundo/articles/crz99nlxkzp5o" class="source-link" target="_blank">
+            【BBC News Mundo】元記事を読む (外部サイト)
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        米国によるキューバへの軍事攻撃を契機に、ラテンアメリカ諸国間で長年の政治的・イデオロギー的分断が再び鮮明になっています。左派政権が攻撃を強く非難する一方、右派政権の一部は米国の行動を支持するなど、地域全体の結束や地域機関（Celacなど）でのコンセンサス形成が困難になっています。
+    </div>
+
+    <div class="section-title">1. 主要な論点：米国の軍事行動と各国の反応</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>立場・動向</th>
+                    <th>対象国・指導者</th>
+                    <th>主な主張・対応</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>攻撃への反対・非難</strong></td>
+                    <td>ブラジル（ルラ政権）、<br>メキシコ</td>
+                    <td>米国の軍事行動を「最も強烈な用語で非難」「 firme rechazo（強い拒絶）」を表明。ただしメキシコは米国との緊密な経済関係から慎重な姿勢も示す。</td>
+                </tr>
+                <tr>
+                    <td><strong>攻撃への支持</strong></td>
+                    <td>アルゼンチン（ミレイ大統領）、<br>コロンビア、<br>エルサルバドル（ブケレ大統領）など</td>
+                    <td>ドナルド・米大統領の行動を支持。ブケレ大統領は安全保障上の実力行使を評価し、ミレイ大統領はキューバを「地域における不安定化・テロの要因」と批判。</td>
+                </tr>
+                <tr>
+                    <td><strong>警戒とバランス外交</strong></td>
+                    <td>パナマ（ムリノ大統領）、<br>ペルー、チリ、ボリビアなど</td>
+                    <td>米国の行動に「深い懸念」を示し国際法や平和的解決を求める一方、米国の影響力を意識して対応に温度差や慎重な姿勢を見せる。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 地域機関と外交的バランスへの影響</div>
+    <div class="grid-3">
+        <div class="card c-orange">
+            <h3>Celacのコンセンサス不成立</h3>
+            <p>33カ国が加盟するラテンアメリカ・カリブ海諸国共同体（Celac）において、「平和の地域」の確認文書すら合意できないほど政治的極化が進行しています。</p>
+        </div>
+        <div class="card c-red">
+            <h3>トランプの安保同盟「盾の諸国」</h3>
+            <p>米国が推進する地域安保同盟「Escudo de las Américas」の会合（フロリダ）には一部の親米右派首脳が参加したものの、チリやコロンビアなど複数の首脳が参加を見送りました。</p>
+        </div>
+        <div class="card c-green">
+            <h3>歴史的背景との違い</h3>
+            <p>冷戦期や1962年のキューバ危機当時とは異なり、現在のキューバは経済危機と米国の石油封鎖に直面しており、かつてのような明確な軍事的脅威が存在しないため、地域での評価が割れています。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            米国のキューバに対する約70年ぶりとなる直接的な軍事攻撃は、ラテンアメリカにおけるイデオロギー的な亀裂を浮き彫りにしました。<br>
+            今後は、米国の圧力強化に対する各国（特に左右の政権間）の外交的アライアンスや、地域統合メカニズムへの影響が引き続き注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

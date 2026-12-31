@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ウクライナとロシア、第2次48時間停戦が発効 分析報告書</title>
+    <style>
+        :root {
+            --primary-color: #2b4c7e;
+            --dark-color: #1a2b4c;
+            --accent-blue: #3182ce;
+            --accent-green: #319795;
+            --accent-orange: #dd6b20;
+            --accent-red: #e53e3e;
+            --bg-light: #f7fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #edf2f7;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #ebf8ff;
+            border-bottom: 4px solid var(--accent-blue);
+        }
+
+        .summary-box strong {
+            color: var(--accent-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--dark-color);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--accent-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        .relation-box {
+            background: #fffaf0;
+            border: 1px solid #feebc8;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Second 48-hour ceasefire between Ukraine and Russia takes effect</h1>
+        <p>〜 ウクライナ・ロシア間の新年の停戦と和平交渉を巡る動向分析報告書 〜</p>
+        <a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo" class="source-link" target="_blank">
+            BBC News 記事原文を読む（外部サイト）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        モスクワとキエフの間で、1月1日の夕方まで有効な新年の48時間停戦が発効した。これはクリスマスと正月にわたって計画されている3つの一時停戦のうちの2番目であり、発効直前には双方による死傷者を伴う激しい攻撃や捕虜交換、米ロ首脳による電話会談などが行われている。
+    </div>
+
+    <div class="section-title">1. 停戦発効の背景と直前の攻防</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>事象・攻撃内容</th>
+                    <th>詳細・被害</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>ロシア側の攻撃（キエフ等）</strong></td>
+                    <td>モスクワによる大規模夜間攻撃により、キエフで1人が死亡、多数が負傷。数千世帯で電力や水道の供給が停止。</td>
+                </tr>
+                <tr>
+                    <td><strong>ウクライナ側の攻撃（クルスク州）</strong></td>
+                    <td>ロシアの国境地域クルスク州の町リゴフ（Lgov）へのウクライナ軍ドローン攻撃により、4歳の子どもを含む18人が死亡、40人が負傷（地域知事の発表）。</td>
+                </tr>
+                <tr>
+                    <td><strong>捕虜交換（ベラルーシ）</strong></td>
+                    <td>2日間で1,400人の捕虜を交換する計画の第1段階がベラルーシで実施され、700人が交換された。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 主要な論点ごとの状況</div>
+    <div class="grid-2">
+        <div class="card c-orange">
+            <h3>一時停戦に対するウクライナ市民の懐疑的な見方</h3>
+            <p>クリスマス中の第1次48時間停戦は大きな違反なく経過したものの、市民の間では恩恵に疑問の声が上がっている。停戦期間中も電力不足やライフラインの寸断が続き、市民生活は正常化していない。</p>
+        </div>
+        <div class="card c-red">
+            <h3>米ロ首脳会談とゼレンスキー大統領の反応</h3>
+            <p>プーチン露大統領とトランプ米大統領が今年8回目の電話会談を行い、1月にアブダビで戦争終結に向けた新たな交渉を行うことで協議。しかしゼレンスキー大統領は、プーチン氏が戦争終結を望んでいるというトランプ氏の主張を否定し、ロシアの真の意図は苦痛を与えることだと批判した。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 停戦を巡る思惑と市民の見解</div>
+    <div class="relation-box">
+        <strong>⚠️ 停戦に対するキエフ市民の疑念</strong>
+        <p style="margin: 10px 0 0; font-size: 0.95rem;">
+            多くの市民は、クレムリンが自国の利益（ロシア国民への休息、ホワイトハウスからの評価獲得、部隊の再編成）のために停戦に合意していると疑っている。住宅、交通網、エネルギーインフラに対する容赦ないミサイルおよびドローン攻撃こそがロシアの真の意図を示していると受け止められている。
+        </p>
+    </div>
+
+    <div class="section-title">4. 今後の予定と世論調査</div>
+    <div class="effect-flex">
+        <div class="effect-item">
+            <strong>今後の停戦スケジュール</strong>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">正教会（オルソドックス）のクリスマスを記念して、1月6日と7日に3回目で最後となる2日間の停戦が予定されている。</p>
+        </div>
+        <div class="effect-item">
+            <strong>ウクライナ国民の和平交渉に対する意識</strong>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">キエフ国際社会学研究所（Kyiv International Institute of Sociology）によると、現在の交渉が持続的な和平につながると信じていないウクライナ人は80%に達し、2026年3月から9%増加している。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            2026年を通じて様々な和平交渉が行われたものの、もたらされたのは3つの停戦と大規模な捕虜交換のみであり、進展の兆候は乏しい。<br>
+            モスクワの最大主義的かつ不退転の要求と、約5年間の戦争を経てウクライナ側が譲歩できる範囲との間には依然として大きな溝があり、ロシアによる本格的な侵攻から5周年の節目（2月）を前に、和平は依然として遠い見通しとなっている。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
