@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英オブジェムの新価格上限適用でエネルギー料金が上昇</title>
+    <style>
+        :root {
+            --primary-color: #b91c1c;
+            --dark-color: #1e293b;
+            --accent-orange: #f59e0b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #fef2f2;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .summary-box strong {
+            color: var(--primary-color);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--dark-color);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--primary-color);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+        }
+
+        .step-box {
+            background: var(--dark-color);
+            color: #e2e8f0;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .step-item {
+            margin-bottom: 20px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Energy bills rise for millions as new price cap kicks in</h1>
+        <p>〜 イングランド、スコットランド、ウェールズにおけるエネルギー価格上限引き上げの概要 〜</p>
+        <a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo" class="source-link" target="_blank">
+            BBC News 記事元リンク
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        イングランド、スコットランド、ウェールズにおいて、規制当局Ofgemの新価格上限が適用され、変動料金制を利用する家庭の国内エネルギーコストが26%上昇しました。イラン戦争の影響等による卸売ガス価格の高騰が背景にあり、政府は2000万世帯超に対して1回限りの100ポンドの給付金を支給する方針ですが、チャリティ団体や専門家からは負担増に対する懸念が示されています。
+    </div>
+
+    <div class="section-title">1. 価格上限の引き上げと新料金の仕組み</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th>詳細・数値</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>価格上昇率</strong></td>
+                    <td>変動制料金を利用する世帯の国内エネルギーコストが26%上昇</td>
+                </tr>
+                <tr>
+                    <td><strong>対象地域</strong></td>
+                    <td>イングランド、スコットランド、ウェールズ（北アイルランドは異なる規制）</td>
+                </tr>
+                <tr>
+                    <td><strong>適用時期</strong></td>
+                    <td>1月1日発効（価格上限は3ヶ月ごとに設定）</td>
+                </tr>
+                <tr>
+                    <td><strong>標準的使用量の年間請求額の変化</strong></td>
+                    <td>口座振替の場合、年間1,723ポンドから2,166ポンドへ上昇（Ofgem推計）</td>
+                </tr>
+                <tr>
+                    <td><strong>月別の追加負担の目安</strong></td>
+                    <td>1月から4月初旬にかけて月最大80ポンドの追加負担となる可能性</td>
+                </tr>
+                <tr>
+                    <td><strong>新単価（電気）</strong></td>
+                    <td>平均単価が1キロワット時あたり26.32pから32.69pへ上昇。日額基本料金は54.77p</td>
+                </tr>
+                <tr>
+                    <td><strong>新単価（ガス）</strong></td>
+                    <td>平均単価が1キロワット時あたり7.97pから10.96pへ上昇（ウクライナ侵攻後より高水準）。日額基本料金は29.65p</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 主要な論点と社会的影響</div>
+    <div class="grid-3">
+        <div class="card">
+            <h3>背景と要因</h3>
+            <p>気温の低下と時を同じくしてコストが上昇。主にイラン戦争の影響による卸売ガス価格の高騰が引き金となっています。</p>
+        </div>
+        <div class="card">
+            <h3>家計・借金の悪化懸念</h3>
+            <p>National Debtlineによると、相談者がエネルギー料金の滞納で負っている金額は平均2,505ポンドで、前年から12%増加。チャリティ団体は借金や疾病のリスク増を警告しています。</p>
+        </div>
+        <div class="card">
+            <h3>固定契約と対象外</h3>
+            <p>固定契約を結んでいる世帯は契約期間終了まで影響を受けませんが、100ポンドの支援金支給対象には含まれます。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 政府の支援策とその評価</div>
+    <div class="step-box">
+        <div class="step-item">
+            <span class="step-num">01</span> <strong>100ポンドの給付金支給</strong><br>
+            月曜日から、イングランド等のカウンシル・タックス（評議会税）のバンドAからDに該当する2,000万世帯超に対し、1回限りの100ポンドの支払いが開始されます。通常はカウンシル・タックスの口座振替口座へ自動的に振り込まれます。
+        </div>
+        <div class="step-item">
+            <span class="step-num">02</span> <strong>その他の支援・割引制度</strong><br>
+            受給資格を持つ600万世帯を対象とした「ウォーム・ホーム・ディスカウント（150ポンドの割引）」や、年金受給者向けの冬季燃料費支給も行われます。
+        </div>
+        <div class="step-item">
+            <span class="step-num">03</span> <strong>業界およびキャンペーン側の指摘</strong><br>
+            業界団体（Energy UK等）は、今回の支援策や電気料金のVAT（付加価値税）引き下げについて「意図は良いがターゲティングが不十分であり、より困窮している層へ正確に大規模な支援を行うべき」と疑問を呈しています。
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            エネルギーコンサルタント会社コルウォール・インサイトの最新予測では、4月に価格上限は下落するものの1%未満にとどまると見られており、それ以降の予測は極めて不透明です。<br>
+            多くの家計が貯蓄を取り崩して支払い対応を迫られる中、政府・業界・消費者が一体となった冬場の対応と、Ogemによる管理不能な債務の償却に関する今後の協議が注目されます。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米国、カナダ産自動車の関税を25%から35%に引き上げ</title>
+    <style>
+        :root {
+            --primary-blue: #1d4ed8;
+            --dark-color: #0f172a;
+            --accent-red: #dc2626;
+            --accent-green: #16a34a;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--primary-blue);
+        }
+
+        .summary-box strong {
+            color: var(--primary-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--dark-color);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--primary-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-red h3 { color: var(--accent-red); }
+        .c-blue h3 { color: var(--primary-blue); }
+
+        .relation-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+      }
+
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1.25fr; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>US raises tariffs on Canadian autos from 25 to 35 percent</h1>
+        <p>〜 カナダ産自動車・部品に対する米国関税引き上げの分析報告書 〜</p>
+        <a href="https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent" class="source-link" target="_blank">
+            Al Jazeera 記事元リンク
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        米国政府は、カナダ産の自動車および自動車部品に対する輸入関税をこれまでの25%から35%へと引き上げることを発表しました。ドナルド・トランプ大統領はカナダが長年米国の利益を損ねてきたと主張する一方、カナダのマーク・カーニー首相はこの関税を「正当性がない」と強く批判し、報復措置を示唆しています。
+    </div>
+
+    <div class="section-title">1. 関税引き上げの概要と背景</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>項目</th>
+                    <th>内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>対象品目</strong></td>
+                    <td>カナダ産の車両および自動車部品</td>
+                </tr>
+                <tr>
+                    <td><strong>税率の変更</strong></td>
+                    <td>25% から <strong>35%</strong> へ引き上げ（8月にトランプ大統領が示唆していた50%よりは低い水準）</td>
+                </tr>
+                <tr>
+                    <td><strong>適用時期</strong></td>
+                <td>商務省の連邦官報（Federal Register）への掲載から1週間以内</td>
+                </tr>
+                <tr>
+                    <td><strong>例外規定</strong></td>
+                    <td>米国・メキシコ・カナダ協定（USMCA）の下で優遇措置の資格を持つカナダ製車両については、非米国産部品の価値に対してのみ関税が適用される</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-title">2. 各国の主張と主要な論点</div>
+    <div class="grid-2">
+        <div class="card c-red">
+            <h3>米国の立場（トランプ大統領）</h3>
+            <p>カナダが長年にわたり米国の労働者を不利にする貿易障壁を利用してきたと非難。「カナダは何年も我々から搾取してきたが、これ以上は続かせない」と主張し、関税が米国製造業を復活させたと位置づけている。</p>
+            <small style="color: #666;">（2025年の対カナダ貿易赤字は約483億ドル、両国間の総貿易額は8,723億ドル）</small>
+        </div>
+        <div class="card c-blue">
+            <h3>カナダの立場（カーニー首相）</h3>
+            <p>関税は「完全に不当」であり既存の貿易協定に違反すると批判。北米の自動車産業（カナダ125,000人、メキシコ800,000人、米国100万人の労働者を雇用）全体に害を及ぼすと警告し、カナダの労働者と企業を守るための適切な報復措置を検討している。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. 米・加・メキシコ間の産業構造とこれまでの経緯</div>
+    <div class="relation-box">
+        <strong>⚠️ 緊密なサプライチェーンと摩擦の歴史</strong>
+        <p style="margin-top: 10px; font-size: 0.95rem;">
+            米国、メキシコ、カナダは、年間約2,800億ドル規模の高度に統合された国境を越えた自動車産業を共有しており、ある国で製造された部品が別の国での車両組み立てに使われています。<br><br>
+            トランプ大統領の第2次政権（2025年発足）以降、国境を越えた移民や麻薬密売への対策を迫る手段として関税の脅威が使われてきました。2025年8月には、カナダ側の自動車部品に関する関税などの対立から貿易交渉が一時決裂し、トランプ大統領は50%の関税をちらつかせていました。
+        </p>
+    </div>
+
+    <div class="section-title">4. 関税政策をめぐる国内情勢と今後の注目点</div>
+    <div class="effect-flex">
+        <div class="effect-item">
+            <strong>世論および法的・政治的動向</strong><br>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">ピュー・リサーチ・センターの2月調査では、回答者の60%がトランプ大統領の関税キャンペーンに反対しています。また、関税は複数の法的な課題に直面しています。</p>
+        </div>
+        <div class="effect-item">
+            <strong>議会の動向</strong><br>
+            <p style="font-size: 0.9rem; margin: 5px 0 0;">民主党は、1月3日に議会の両院を掌握次第、トランプ大統領の関税を抑制することを誓約しています。</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 15px 0 0; font-size: 1.05rem;">
+            商務省の官報掲載後1週間以内に35%への関税引き上げが発効する予定です。<br>
+            カナダ側がどのような報復措置に出るのか、また、1月3日に議会を掌握する民主党がトランプ大統領の関税政策に対してどのような抑制の動きを見せるのかが今後の最大の焦点となります。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
