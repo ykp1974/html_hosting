@@ -469,5 +469,14 @@
     "processed": 5,
     "failed": 0,
     "failures": []
+  },
+  {
+    "runAt": "2027-01-02T01:08:08.862Z",
+    "pending": 4,
+    "processed": 3,
+    "failed": 1,
+    "failures": [
+      "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss"
+    ]
   }
 ]

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>なぜ映画制作は東欧からタイへ移動しているのか 分析報告書</title>
+    <style>
+        :root {
+            --th-blue: #1e3a8a;
+            --th-dark: #0f172a;
+            --accent-green: #059669;
+            --accent-orange: #d97706;
+            --accent-red: #dc2626;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--th-dark), var(--th-blue));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .source-link {
+            margin-top: 18px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .source-link:hover {
+            background: var(--th-blue);
+            border-color: var(--th-blue);
+        }
+
+        .summary-box {
+            padding: 30px;
+            background-color: #eff6ff;
+            border-bottom: 4px solid var(--th-blue);
+        }
+
+        .summary-box strong {
+            color: var(--th-blue);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 40px 30px 20px;
+            color: var(--th-dark);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 22px;
+            background-color: var(--th-blue);
+            margin-right: 12px;
+            border-radius: 3px;
+        }
+
+        .table-wrapper {
+            margin: 0 30px 30px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--th-dark);
+            font-weight: bold;
+        }
+
+        .mechanism-sub {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            margin: -10px 30px 30px;
+            border-radius: 8px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 30px 40px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .c-blue h3 { color: var(--th-blue); }
+        .c-orange h3 { color: var(--accent-orange); }
+
+        .relation-box {
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .relation-flex {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .relation-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid #fed7aa;
+            flex: 1;
+            min-width: 240px;
+            text-align: left;
+        }
+
+        .step-box {
+            background: var(--th-dark);
+            color: #e2e8f0;
+            padding: 25px;
+            margin: 0 30px 40px;
+            border-radius: 12px;
+        }
+
+        .step-item {
+            margin-bottom: 20px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            color: #60a5fa;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .effect-flex {
+            display: flex;
+            gap: 20px;
+            padding: 0 30px 40px;
+            flex-wrap: wrap;
+        }
+
+        .effect-item {
+            flex: 1;
+            min-width: 280px;
+            border-left: 5px solid var(--accent-green);
+            background: #f0fdf4;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background-color: var(--th-dark);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .conclusion-badge {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 { grid-template-columns: 1fr; }
+            .relation-flex { flex-direction: column; }
+            .section-title { font-size: 1.1rem; }
+            header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Why runaway film productions are moving from Eastern Europe to Thailand</h1>
+        <p>〜 なぜ映画制作は東欧からタイへ移動しているのかに関する概要説明資料 〜</p>
+        <a href="https://thethaiger.com/news/business/film-productions-leaving-eastern-europe-for-thailand" class="source-link" target="_blank">
+            元記事を読む（The Thaiger）
+        </a>
+    </header>
+
+    <div class="summary-box">
+        <strong>エグゼクティブ・サマリー：</strong><br>
+        ハリウッドが米国国外での撮影を加速させる中、タイは2026年に外国の映画およびテレビ制作から約3億800万ドルを獲得する見込みです。低価格なクルーの人件費、競争力のあるキャッシュリベート、そしてハリウッド水準の制作能力が、東欧からタイへのシフトを強力に駆動しています。
+    </div>
+
+    <div class="section-title">1. タイにおける外国映画制作の経済規模と背景</div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>指標・期間</th>
+                    <th>数値・実績</th>
+                    <th>備考</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>2026年予測</strong></td>
+                    <td>約3億800万ドル</td>
+                    <td>外国の映画・テレビ制作から獲得見込み</td>
+                </tr>
+                <tr>
+                    <td><strong>2025年実績（1〜9月）</strong></td>
+                    <td>約2億3,100万ドル</td>
+                    <td>チェコ共和国を上回るペース</td>
+                </tr>
+                <tr>
+                    <td><strong>成長の比較</strong></td>
+                    <td>ハンガリーの10年前の水準</td>
+                    <td>現在の成長ペースなら10年未満でハンガリーを追い抜く見込み</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mechanism-sub">
+        <strong>💡 制作移動を駆動する3つの要素</strong><br>
+        Stagerunner（ジェイソン・フィッシャー氏創設）によると、タイは「White Lotus」の撮影地に続き、世界で最も競争力のあるキャッシュリベートプログラムを導入しています。過去30年間にわたりハリウッド基準で訓練されたタイのクルーと、アメリカ主導の制作サービス会社が支えています。
+    </div>
+
+    <div class="section-title">2. 主要な論点：コストと地域別の特徴</div>
+    <div class="grid-3">
+        <div class="card c-blue">
+            <h3>圧倒的な人件費の安さ</h3>
+            <p>非組合員の週給を13カ国で比較した結果、タイのクルー賃金は米国より<strong>平均67%安く</strong>、比較国の中で最も低い水準です。リベート適用後では、米国で500ドルかかるコストがタイでは115ドル（77%安）になります。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>東欧との位置づけの違い</h3>
+            <p>英語圏（英国やアイルランド）は米国より高く、東欧（チェコ53%安、ハンガリー56%安、ブルガリア60%安）は中間に位置します。また東欧には冬があり通年撮影ができないのに対し、タイには冬がありません。</p>
+        </div>
+        <div class="card c-orange">
+            <h3>他国競合（南アフリカ）の課題</h3>
+            <p>南アフリカはリベート後で米国より75%安くタイに近いコストですが、治安の懸念があり、リベートの支払い凍結（2024年以降）の噂があるためプロデューサーが敬遠する傾向にあります。</p>
+        </div>
+    </div>
+
+    <div class="section-title">3. ロケーションの多様性とセット構築力</div>
+    <div class="relation-box">
+        <strong>🌍 世界各地への「代役（ダブル）」としての機能</strong>
+        <div class="relation-flex">
+            <div class="relation-item">
+                <span style="color: var(--th-blue); font-weight: bold;">実在の場所の再現</span><br>
+                <small>ロサンゼルス、ジャマイカ、東京、アフガニスタン、ダッカ、カラチ、ドバイ、中米、スリナム、古代インドなどをタイ国内で撮影・再現。</small>
+            </div>
+            <div class="relation-item">
+                <span style="color: var(--accent-orange); font-weight: bold;">ゼロからのセット構築・架空都市</span><br>
+                <small>「Shantaram」のムンバイのスラム街や、「Alien: Earth」の未来都市、スタースリーナイトの惑星カッシークなどをバックロットやスタジオで実現。</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">4. 結論・今後の注目点</div>
+    <footer>
+        <div class="conclusion-badge">結論・今後の注目点</div>
+        <p style="margin: 0; font-size: 1.05rem;">
+            タイは圧倒的な低コスト、通年撮影可能な気候、高度なロケーション対応力、そして魅力的なリベートを武器に、東欧などの競合地域からハリウッド作品の制作拠点を急速に奪いつつあります。<br>
+            2026年に向けた3億800万ドルの獲得目標の達成や、ハンガリーなどの既存の映画制作大国との勢力図の変化に今後も注目が集まります。
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
